@@ -14,13 +14,14 @@ track_log_key = "kml/v1/2012/11/2012-11-26-fly-delta-jets.kml"
 bounds = {sw = [33.629, -122.309], ne = [47.448, -84.415]}
 cover = "es-2225-013"
 cover_cdn_key = "img/v1/2012/11/es-2225-013"
+cover_alt = "A blurry, out-of-focus night view through glass showing a glowing red “FLY DELTA JETS” neon sign, with the faint silhouette of a person and scattered points of colored bokeh light behind it at Hartsfield-Jackson Atlanta International Airport."
 +++
 
 I have two hours in Atlanta and then south, south, south!
 
 <!-- more -->
 
-{{ es_cdn_image(id = "es-2225-013", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2225-013", caption = "Passengers walk through the reflection of the iconic Delta sign at Atlanta’s airport.") }}
+{{ es_cdn_image(id = "es-2225-013", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2225-013", caption = "Passengers walk through the reflection of the iconic Delta sign at Atlanta’s airport.", alt = "A blurry, out-of-focus night view through glass showing a glowing red “FLY DELTA JETS” neon sign, with the faint silhouette of a person and scattered points of colored bokeh light behind it at Hartsfield-Jackson Atlanta International Airport.") }}
 
 Update, just before departure:
 

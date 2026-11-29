@@ -42,7 +42,7 @@ Cuenca, being a very, very Catholic community (96% according to my tour guide) w
 
 {{ es_cdn_image(id = "es-2303-020", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2303-020", caption = "Cuenca, Ecuador") }}
 
-{{ es_cdn_image(id = "es-2303-024a", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2303-024a", title = "Selling Flowers", caption = "Cuenca, Ecuador") }}
+{{ es_cdn_image(id = "es-2303-024a", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2303-024a", title = "Selling Flowers", caption = "Cuenca, Ecuador", alt = "A black-and-white portrait of an older indigenous woman in Cuenca, Ecuador, wearing a wide-brimmed felt hat and an embroidered traditional blouse with lace trim. She gazes toward the camera with a slight smile, and another person in a similar hat appears blurred in the background.") }}
 
 I'm back in Quito tonight, having taken a late-afternoon flight back north. My hotel in Quito asked a mere US$30 to extend my checkout time from noon to 9pm tomorrow. That, my friends, is what I call a No-Brainer. My flight from Quito to Atlanta leaves the next "morning" at 12:30am, thus the unusual checkout time request.
 

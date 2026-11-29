@@ -14,7 +14,7 @@ track_log_key = "kml/v1/2016/02/2016-02-17a.kml"
 bounds = {sw = [7.210, 79.826], ne = [7.242, 79.846]}
 cover = "es-3112-042"
 cover_cdn_key = "img/v1/2016/02/es-3112-042"
-cover_alt = "A group of fishermen gather around colorful wooden fishing boats on a sandy beach, with one bright orange and green boat marked 'OFRP-A-4189 NBO' in the foreground. Beyond the calm sea a sailing boat is visible, with birds in the hazy blue sky and a white egret standing at the water’s edge."
+cover_alt = "A group of fishermen gather around colorful wooden fishing boats on a sandy beach, with one bright orange and green boat marked “OFRP-A-4189 NBO” in the foreground. Beyond the calm sea a sailing boat is visible, with birds in the hazy blue sky and a white egret standing at the water’s edge."
 +++
 
 We're beginning a two-week exploration of Sri Lanka and India today. We arrived yesterday after a day and a half of flying from Seattle to Colombo. This morning we started with a tour of the Negombo Fish Market, which was rich with sights and smells.
@@ -47,5 +47,5 @@ We're beginning a two-week exploration of Sri Lanka and India today. We arrived 
 
 {{ es_cdn_image(id = "es-3112-041", cdn_version = "v1", cdn_key = "img/v1/2016/02/es-3112-041", caption = "Negombo Fish Market, Negombo, Western Province, Sri Lanka", alt = "A group of fishermen in colorful shirts and sun hats gather around a green and yellow fishing boat on a sandy beach beside the sea, with floats, nets, and woven baskets piled on the sand and a bird flying in the cloudy blue sky.") }}
 
-{{ es_cdn_image(id = "es-3112-042", cdn_version = "v1", cdn_key = "img/v1/2016/02/es-3112-042", caption = "Negombo Fish Market, Negombo, Sri Lanka", alt = "A group of fishermen gather around colorful wooden fishing boats on a sandy beach, with one bright orange and green boat marked 'OFRP-A-4189 NBO' in the foreground. Beyond the calm sea a sailing boat is visible, with birds in the hazy blue sky and a white egret standing at the water’s edge.") }}
+{{ es_cdn_image(id = "es-3112-042", cdn_version = "v1", cdn_key = "img/v1/2016/02/es-3112-042", caption = "Negombo Fish Market, Negombo, Sri Lanka", alt = "A group of fishermen gather around colorful wooden fishing boats on a sandy beach, with one bright orange and green boat marked “OFRP-A-4189 NBO” in the foreground. Beyond the calm sea a sailing boat is visible, with birds in the hazy blue sky and a white egret standing at the water’s edge.") }}
 

@@ -14,6 +14,7 @@ track_log_key = "kml/v1/2013/01/2013-01-10-recap.kml"
 bounds = {sw = [-50.489, -122.309], ne = [47.449, -38.001]}
 cover = "es-2295-020"
 cover_cdn_key = "img/v1/2012/12/es-2295-020"
+cover_alt = "Shafts of sunlight break through heavy grey storm clouds over Lago Todos los Santos, falling as visible curtains of light and rain onto dark, forested mountain ridges, with a few snow patches on the higher peaks and calm water in the foreground."
 +++
 
 I’m back from my amazing trip to South America. Having had a few days to rest and catch up, I thought I’d share some reflections on how it went.

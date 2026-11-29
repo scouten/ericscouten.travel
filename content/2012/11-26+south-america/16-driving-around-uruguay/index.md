@@ -14,6 +14,7 @@ track_log_key = "kml/v1/2012/12/2012-12-11-driving-around-uruguay.kml"
 bounds = {sw = [-34.967, -56.310], ne = [-34.134, -54.574]}
 cover = "es-2269-004"
 cover_cdn_key = "img/v1/2012/12/es-2269-004"
+cover_alt = "A cluster of whitewashed cottages with weathered red corrugated-metal roofs along a dirt road in Punta Colorada, Uruguay, with blooming blue agapanthus flowers and white posts bordering the lane and green hills in the background under an overcast sky."
 +++
 
 We've spent the last few days driving around and exploring various parts of rural Uruguay before winding up in the coastal resort community of Punta del Este.
@@ -30,7 +31,7 @@ There's an interesting halo effect, though, in that the coastal communities for 
 
 {{ es_cdn_image(id = "es-2269-001", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2269-001", caption = "Punta Colorada, Uruguay") }}
 
-{{ es_cdn_image(id = "es-2269-004", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2269-004", caption = "Punta Colorada, Uruguay") }}
+{{ es_cdn_image(id = "es-2269-004", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2269-004", caption = "Punta Colorada, Uruguay", alt = "A cluster of whitewashed cottages with weathered red corrugated-metal roofs along a dirt road in Punta Colorada, Uruguay, with blooming blue agapanthus flowers and white posts bordering the lane and green hills in the background under an overcast sky.") }}
 
 {{ es_cdn_video(id = "es-2270-004", cdn_version = "v1", cdn_key = "vid/v1/2012/12/es-2270-004", caption = "Punta Colorada, Uruguay") }}
 
@@ -40,7 +41,7 @@ There's an interesting halo effect, though, in that the coastal communities for 
 
 The lighthouse picture above was taken in the quiet fishing village of José Ignacio, about 30 km / 20 miles northeast of Punta del Este. I joked to Tara, "Welcome to Mendocino," as we drove into town (a reference to Mendocino, California, one of our favorite hangouts when we can find a bit of extra time in the Golden State). I've since learned that José Ignacio leads a double life as a [celebrity/socialite getaway](https://www.nytimes.com/2008/11/09/travel/09next.html) in January, but there was almost no sign of that in early December.
 
-{{ es_cdn_image(id = "es-2272-001a", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2272-001a", title = "Forever Is Composed of Nows", caption = "Faro Punto José Ignacio, José Ignacio, Uruguay") }}
+{{ es_cdn_image(id = "es-2272-001a", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2272-001a", title = "Forever Is Composed of Nows", caption = "Faro Punto José Ignacio, José Ignacio, Uruguay", alt = "A tall tapering brick lighthouse with a railed lantern gallery and round porthole windows stands against a dramatic, cloud-filled sky in this black-and-white infrared photograph, with a white keeper’s building, a flag on a pole, and a rough stone pillar fence in the foreground.") }}
 
 {{ es_cdn_image(id = "es-2273-008", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2273-008", caption = "Garlic shrimp for lunch · Lo de Charlie, Manantiales, Uruguay") }}
 

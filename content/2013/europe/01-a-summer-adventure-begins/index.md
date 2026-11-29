@@ -14,6 +14,7 @@ track_log_key = "kml/v1/2013/06/2013-06-06-a-summer-adventure-begins.kml"
 bounds = {sw = [47.230, -122.713], ne = [67.507, 10.011]}
 cover = "es-2367-014"
 cover_cdn_key = "img/v1/2013/06/es-2367-014"
+cover_alt = "A wide panoramic view of the Hamburg harbor across the Elbe river, with shipyard dry docks, numerous construction cranes, and container gantry cranes lining the far shore under a bright blue sky with scattered clouds. In the foreground a wooden jetty juts into the choppy grey-blue water while a small boat crosses to the right."
 +++
 
 I've arranged to work extra-remotely this summer. Adobe has kindly arranged for me to work with a team from its office in Hamburg, Germany, and for my family to tag along.
@@ -24,7 +25,7 @@ Last weekend, we made the long flight over from Seattle to Hamburg, and got ours
 
 This is the view from where I'm sitting in the Hamburg office. (OK, I have to look over one of my colleague's desks to see this, but still ...)
 
-{{ es_cdn_image(id = "es-2367-014", cdn_version = "v1", cdn_key = "img/v1/2013/06/es-2367-014", caption = "Adobe, Hamburg, Germany") }}
+{{ es_cdn_image(id = "es-2367-014", cdn_version = "v1", cdn_key = "img/v1/2013/06/es-2367-014", caption = "Adobe, Hamburg, Germany", alt = "A wide panoramic view of the Hamburg harbor across the Elbe river, with shipyard dry docks, numerous construction cranes, and container gantry cranes lining the far shore under a bright blue sky with scattered clouds. In the foreground a wooden jetty juts into the choppy grey-blue water while a small boat crosses to the right.") }}
 
 And this is just part of my (walking) commute home. Not bad, eh?
 

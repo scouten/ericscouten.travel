@@ -33,4 +33,4 @@ Now on the way home, here is the ferry coming in for a (very fast) landing.
 
 Later on the evening, I went for a walk around the neighborhood where I'm staying. Love this view across Binnenalster:
 
-{{ es_cdn_image(id = "es-2678-042", cdn_version = "v1", cdn_key = "img/v1/2014/09/es-2678-042", caption = "Binnenalster, Hamburg, Germany") }}
+{{ es_cdn_image(id = "es-2678-042", cdn_version = "v1", cdn_key = "img/v1/2014/09/es-2678-042", caption = "Binnenalster, Hamburg, Germany", alt = "A rowing eight glides across the Binnenalster lake in Hamburg at dusk, with the tall Alster fountain shooting up behind it and illuminated historic buildings and a church spire lining the far shore under an overcast grey sky.") }}

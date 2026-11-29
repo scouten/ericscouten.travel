@@ -14,6 +14,7 @@ track_log_key = "kml/v1/2012/11/2012-11-28-last-minuteness-dois-irmaos.kml"
 bounds = {sw = [-22.990, -43.228], ne = [-22.913, -43.170]}
 cover = "es-2229-012"
 cover_cdn_key = "img/v1/2012/11/es-2229-012"
+cover_alt = "A broad sandy beach at Leblon in Rio de Janeiro under an overcast, hazy sky, with a few sunbathers under blue umbrellas and waves breaking along the shore to the left. The twin-peaked Dois Irmãos mountain rises behind, with a hillside favela and modern beachfront buildings clustered at its base."
 +++
 
 So it turns out that just showing up in Brazil without a rock solid-plan for what you are going to do and where you're going to stay is ... not great. 
@@ -32,8 +33,8 @@ I'll stay tomorrow night in a new part of Rio, then I'm headed north to Salvador
 
 <!-- more -->
 
-{{ es_cdn_image(id = "es-2229-005", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2229-005", caption = "Ipanema, Rio de Janeiro, Brazil") }}
+{{ es_cdn_image(id = "es-2229-005", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2229-005", caption = "Ipanema, Rio de Janeiro, Brazil", alt = "Two stand-up paddleboarders hold their paddles as they ride the swell off the beach at Ipanema in Rio de Janeiro, with foamy breaking waves in the foreground and the distant Cagarras Islands rising from the hazy blue sea behind them.") }}
 
-{{ es_cdn_image(id = "es-2229-012", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2229-012", caption = "The “Two Brothers” mountains on the west end of Ipanema beach. · Leblon, Ipanema, Rio de Janeiro, Brazil") }}
+{{ es_cdn_image(id = "es-2229-012", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2229-012", caption = "The “Two Brothers” mountains on the west end of Ipanema beach. · Leblon, Ipanema, Rio de Janeiro, Brazil", alt = "A broad sandy beach at Leblon in Rio de Janeiro under an overcast, hazy sky, with a few sunbathers under blue umbrellas and waves breaking along the shore to the left. The twin-peaked Dois Irmãos mountain rises behind, with a hillside favela and modern beachfront buildings clustered at its base.") }}
 
-{{ es_cdn_image(id = "es-2229-014", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2229-014", caption = "Leblon, Rio de Janiero, Brazil") }}
+{{ es_cdn_image(id = "es-2229-014", cdn_version = "v1", cdn_key = "img/v1/2012/11/es-2229-014", caption = "Leblon, Rio de Janiero, Brazil", alt = "A long curving stretch of sandy beach backed by dense high-rise buildings along the shoreline of Leblon in Rio de Janeiro, with white waves breaking onto the sand and a few swimmers in the dark blue ocean under a bright, hazy sky.") }}

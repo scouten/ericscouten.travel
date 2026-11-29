@@ -35,13 +35,13 @@ Later, my hotel placed a bit of Christmas cheer on my door!
 
 Earlier today, I took a long guided driving/walking tour of the city. Lots of historic buildings to view:
 
-{{ es_cdn_image(id = "es-2299-001", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2299-001", caption = "Parque San Sebastian, Cuenca, Ecuador") }}
+{{ es_cdn_image(id = "es-2299-001", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2299-001", caption = "Parque San Sebastian, Cuenca, Ecuador", alt = "A black-and-white infrared photograph of a colonial church facade with an arched wooden double door topped by a cross, flanked by an arched window, beneath a long clay-tiled roof where pigeons perch; a brick plaza and steps spread out in front.") }}
 
 {{ es_cdn_image(id = "es-2300-003", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2300-003", caption = "Cuenca, Ecuador") }}
 
 {{ es_cdn_image(id = "es-2300-006", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2300-006", caption = "Cuenca, Ecuador") }}
 
-{{ es_cdn_image(id = "es-2299-008", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2299-008", caption = "Cuenca, Ecuador") }}
+{{ es_cdn_image(id = "es-2299-008", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2299-008", caption = "Cuenca, Ecuador", alt = "A weathered wooden double door set within an arched stone doorway, topped by a half-round fanlight with a radiating spoke design and metal bars, with the number 12-60 above it, in a colonial-era building in Cuenca, Ecuador. The black-and-white infrared photograph emphasizes the heavily textured, carved stone facade and the tiled floor at the threshold.") }}
 
 And, of course, a farmers' market:
 
@@ -53,7 +53,7 @@ And, of course, a farmers' market:
 
 {{ es_cdn_video(id = "es-2300-014", cdn_version = "v1", cdn_key = "vid/v1/2012/12/es-2300-014", caption = "Mercado 10 de Agosto, Cuenca, Ecuador") }}
 
-{{ es_cdn_image(id = "es-2299-014a", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2299-014a", title = "Something Old, Something New", caption = "Plaza de San Francisco, Cuenca, Ecuador") }}
+{{ es_cdn_image(id = "es-2299-014a", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2299-014a", title = "Something Old, Something New", caption = "Plaza de San Francisco, Cuenca, Ecuador", alt = "The blue-tiled domes and cross-topped spires of the New Cathedral of Cuenca rise against a dramatic sky filled with billowing clouds, rendered in high-contrast black-and-white infrared where the clouds glow white and the sky darkens.") }}
 
 We then went to a high point in the city for some panoramic views.
 
@@ -71,6 +71,6 @@ Later we toured a hat factory, where the would-be hats were soaking in some kind
 
 I love the disembodied legs that make the Ecuadorian sign for pedestrian crossing:
 
-{{ es_cdn_image(id = "es-2301-002", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2301-002", title = "Cruce", caption = "Cuenca, Ecuador") }}
+{{ es_cdn_image(id = "es-2301-002", cdn_version = "v1", cdn_key = "img/v1/2012/12/es-2301-002", title = "Cruce", caption = "Cuenca, Ecuador", alt = "A worn round yellow pedestrian-crossing sign reading “CRUCE” and “POLICIA NACIONAL” with a black figure of a walking person, mounted on a pole along a narrow street in Cuenca, Ecuador, where pedestrians walk on the sidewalk and cars and a truck line the road past old and modern buildings.") }}
 
 Cuenca’s old city retains a lot of its historical flavor, both in its building and also in its people. I especially enjoyed the _chollas,_ older women of the traditional communities surrounding Cuenca who come into the city to sell various handmade goods and produce. I regret that I didn’t quite capture a suitable picture of a cholla. (A few that I saw were reluctant to have photos taken.) The woman above was working in a market, but wasn't quite dressed in that traditional style.

@@ -412,7 +412,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2016/12/es-3372-037"
     title = "Into the Storm"
     caption = "Caribbean Ocean, south of Martinique, France"
-    drive = false) }}
+    drive = false
+    alt = "A dramatic black-and-white seascape over the Caribbean off Martinique, with a dark, brooding sky of towering storm clouds dominating the frame above a low horizon where small landmasses are faintly visible across choppy open water.") }}
 
 {{ es_country(
     seq = 48
@@ -422,7 +423,8 @@ My first visit to Africa.
     image = "es-3359-003"
     cdn_key = "img/v1/2016/11/es-3359-003"
     caption = "Micoud Highway, La Ressource, Saint Lucia"
-    drive = true) }}
+    drive = true
+    alt = "A tall coconut palm rises above a lush, misty valley of tropical rainforest along the Micoud Highway in Saint Lucia, with low clouds drifting across the green hillsides and a rugged mountain peak partly veiled under an overcast sky.") }}
 
 {{ es_country(
     seq = 47
@@ -482,7 +484,8 @@ My first visit to Africa.
     title = "Dance of the Masks"
     caption = "Ourém, Portugal"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A fog-shrouded cobblestone lane in Ourém, Portugal, bordered by a moss- and ivy-covered stone wall on the right and a whitewashed house on the left, leading toward a small white chapel topped with a cross barely visible in the mist.") }}
 
 {{ es_country(
     seq = 42
@@ -501,7 +504,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2015/11/es-2948-007"
     caption = "El Pas de la Casa, Andorra"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A rugged mountain range with partially snow-dusted rocky peaks rising above golden, grassy slopes under a bright blue sky scattered with wispy clouds near El Pas de la Casa, Andorra.") }}
 
 {{ es_country(
     seq = 40
@@ -523,7 +527,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2014/09/es-2691-002"
     caption = "Mauren, Liechtenstein"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A tall, slender poplar tree silhouetted against a dramatic sky filled with billowing white and grey clouds, with a rugged alpine mountain ridge rising above green valley hills and low-lying clouds clinging to the slopes in Mauren, Liechtenstein.") }}
 
 {{ es_country(
     seq = 38
@@ -534,7 +539,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2014/09/es-2689-003"
     caption = "Beidweiler, Luxembourg"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A whitewashed village church with a tall slate-covered spire and steep grey roof in Beidweiler, Luxembourg, set behind a landscaped garden with manicured lawns, trimmed hedges, pampas grass, purple flowers and a weeping tree formed into an arch. Pink and cream houses stand to the left under a bright blue sky with large white clouds.") }}
 
 {{ es_country(
     seq = 37
@@ -546,7 +552,8 @@ My first visit to Africa.
     title = "Palace of Westminster"
     caption = "London, England, 2013"
     drive = true
-    country_term = "England") }}
+    country_term = "England"
+    alt = "The Palace of Westminster and the illuminated clock tower of Big Ben glow golden against a deep blue twilight sky, with their warm lights reflecting on the River Thames and a dark silhouetted boat moored in the foreground.") }}
 
 {{ es_country(
     seq = 36
@@ -557,7 +564,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2013/08/es-2477-004"
     caption = "Lugano, Switzerland, 2013"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A wide panorama of Lake Lugano under a clear blue sky, with a tall water jet fountain shooting up from the lakefront on the left near a town with buildings along the shore, and forested mountains rising around the lake. In the foreground, a waterfront promenade with a white tented terrace sits on the left while a marina with moored boats appears on the right.") }}
 
 {{ es_country(
     seq = 35
@@ -568,7 +576,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2013/08/es-2472-028"
     caption = "Venice, Italy, 2013"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "Three people row standing up in a traditional blue Venetian boat on the hazy green waters of the Venice lagoon, with the island of San Giorgio Maggiore and its tall bell tower visible in the misty background.") }}
 
 {{ es_country(
     seq = 34
@@ -579,7 +588,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2013/08/es-2465-010"
     caption = "Dovje, Slovenia, 2013"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A small alpine village of red-roofed houses nestled in a green valley near Dovje, Slovenia, with forested mountain slopes rising on either side and jagged Julian Alps peaks in the hazy distance under a blue sky dotted with white clouds.") }}
 
 {{ es_country(
     seq = 33
@@ -621,7 +631,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2013/07/es-2458-160"
     caption = "Prague, Czechia, 2013"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A narrow canal winds between historic buildings with red tile roofs in Prague, including a pale yellow building, a light blue house, and an old water wheel, framed by leafy green trees under a partly cloudy evening sky.") }}
 
 {{ es_country(
     seq = 29
@@ -633,7 +644,8 @@ My first visit to Africa.
     title = "What Lies Beneath"
     caption = "Pamięcin, Poland, 2013"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "An old red brick barn with a weathered, moss-tinged corrugated roof and large grey wooden plank doors, with narrow slit openings in the brickwork on either side and a strip of green grass in the foreground.") }}
 
 {{ es_country(
     seq = 28
@@ -644,7 +656,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2013/07/es-2427-087"
     caption = "Stockholm, Sweden"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A view across the water of a wooded Stockholm island, featuring an old wooden windmill with a dark tower and shingled cap, alongside a traditional Swedish falu-red building with white-trimmed windows and a tiled roof. Two people walk along a path by the rocky shoreline under a bright summer sky.") }}
 
 {{ es_country(
     seq = 27
@@ -668,7 +681,8 @@ My first visit to Africa.
     title = "Swirling About"
     caption = "Lago Todos los Santos, near Puerto Varas, Chile"
     country_term = true
-    drive = false) }}
+    drive = false
+    alt = "A dramatic black-and-white infrared photograph of a symmetrical, snow-capped volcanic cone rising beyond the dark waters of Lago Todos los Santos, with a sweeping, turbulent cloud-filled sky dominating the frame above it.") }}
 
 {{ es_country(
     seq = 25
@@ -680,7 +694,8 @@ My first visit to Africa.
     title = "Broken Promises"
     caption = "La Boca, Buenos Aires, Argentina"
     country_term = true
-    drive = false) }}
+    drive = false
+    alt = "A black-and-white infrared photograph of a weathered wall mural in La Boca, Buenos Aires, featuring stencil-style figures of a bride and groom in formal wedding attire alongside a smaller figure in a hat, with the graffiti text “Broken Trauma Promises” in bold bubble letters. Two barred windows and patchy grass at the base complete the gritty urban scene.") }}
 
 {{ es_country(
     seq = 24
@@ -692,7 +707,8 @@ My first visit to Africa.
     title = "Let’s Drive Like We’re Young Again"
     caption = "Colonia del Sacramento, Uruguay"
     country_term = true
-    drive = true) }}
+    drive = true
+    alt = "A weathered vintage car with Uruguayan license plate LCA 7326 parked on a cobblestone street in Colonia del Sacramento, framed by a whitewashed colonial house with a wrought-iron street lamp and lush foliage rendered bright white by infrared.") }}
 
 {{ es_country(
     seq = 23
@@ -704,7 +720,8 @@ My first visit to Africa.
     title = "Iguaçu Falls"
     caption = "Foz do Iguaçu National Park, Paraná, Brazil"
     country_term = true
-    drive = false) }}
+    drive = false
+    alt = "A sweeping view of the Iguazu Falls, where numerous cascades of white water plunge over cliffs lined with lush green vegetation, sending up clouds of mist under a bright blue sky dotted with white clouds. A viewing platform crowded with tourists is visible at the lower right edge.") }}
 
 {{ es_country(
     seq = 22
@@ -856,7 +873,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2013/06/es-2372-017"
     caption = "Copenhagen, Denmark, 2013"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "Crowds of tourists stroll along the cobblestone quay at Nyhavn in Copenhagen, lined with colorful townhouses and outdoor cafés on the left, while tall-masted wooden sailing boats are moored along the canal on the right under a bright, partly cloudy sky.") }}
 
 {% es_country(
     seq = 8
@@ -868,7 +886,8 @@ My first visit to Africa.
     title = "Periscope Up"
     caption = "Hamburg, Germany, 2014"
     drive = true
-    country_term = true) %}
+    country_term = true
+    alt = "The silhouettes of several tall harbor cranes line the bottom of the frame against a dramatic sky of billowing white and grey clouds, with the sun glowing brightly behind a towering cloud bank over the Port of Hamburg.") %}
 
 I lived in Hamburg during the summer of 2013.
 
@@ -931,7 +950,8 @@ I lived in Hamburg during the summer of 2013.
     title = "Tall Tales"
     caption = "Pacific Ocean, near Cabo San Lucas, Mexico, 2015"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A whale’s tail fluke rises above the rippling surface of the Pacific Ocean near Cabo San Lucas, water dripping from its edges, beneath a wide sky streaked with wispy cirrus clouds, rendered in black and white.") }}
 
 {% es_country(
     seq = 2
@@ -958,7 +978,8 @@ I visited all 10 provinces as of 2000.
     title = "Snow Cap Root Beer Stand"
     caption = "Seligman, Arizona, 2011"
     drive = true
-    link = "/state") %}
+    link = "/state"
+    alt = "Black-and-white view of the Delgadillo’s Snow Cap Drive-In on historic Route 66 in Seligman, Arizona, with hand-painted signs reading “Snow Cap,” “Creamy Root Beer,” “Malts” and “Shakes,” ice cream cone cutouts on the roof, and whimsical painted decorations and seating along the storefront under leafy trees.") %}
 
 I visited all 48 mainland states as of 1994.
 
