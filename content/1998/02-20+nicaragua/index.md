@@ -11,6 +11,7 @@ markers = "markers.js"
 bounds = {sw = [11.987, -87.038], ne = [12.834, -86.167]}
 cover = "es-0316-001"
 cover_cdn_key = "img/v1/1998/02/es-0316-001"
+cover_alt = "A woman stands with her back to the camera inside a dark, rustic adobe kitchen, holding a glowing lantern in one hand that casts warm orange light across the rough earthen walls, clay pots, and cooking vessels around her."
 +++
 
 Over the last two weeks, I've been introduced to a whole new world — the country that we (the United States) invaded in the 1980s. To visit Nicaragua in the post-war world is a surreal experience. So much has changed in the years since ... and yet, our presence there can not be forgotten.
@@ -27,11 +28,11 @@ As an American visiting in this time, I was encouraged to use my ears more than 
 
 {{ es_cdn_image(id = "es-0309-005", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-005", caption = "Managua, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0309-007", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-007", caption = "Acahualinca, Managua, Nicaragua") }}
+{{ es_cdn_image(id = "es-0309-007", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-007", caption = "Acahualinca, Managua, Nicaragua", alt = "A child wearing a red Santa-style hat rests inside a yellow and blue hand cart on a vast open garbage dump, while a lean brown horned ox walks past across the trash-strewn ground, with a tree line and distant power pylons under a clear sky in the background.") }}
 
 {{ es_cdn_image(id = "es-0309-008", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-008", caption = "Acahualinca, Managua, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0309-019", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-019", caption = "Managua, Nicaragua") }}
+{{ es_cdn_image(id = "es-0309-019", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-019", caption = "Managua, Nicaragua", alt = "A large dark silhouette statue of a man wearing a wide-brimmed hat stands tall against a bright blue sky dotted with white cumulus clouds, overlooking palm trees and a distant hazy lake in Managua, Nicaragua.") }}
 
 {{ es_cdn_image(id = "es-0309-027", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-027", caption = "Batahola Norte, Managua, Nicaragua") }}
 
@@ -39,7 +40,7 @@ As an American visiting in this time, I was encouraged to use my ears more than 
 
 {{ es_cdn_image(id = "es-0309-029", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-029", caption = "Batahola Norte, Managua, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0309-031", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-031", caption = "Batahola Norte, Managua, Nicaragua") }}
+{{ es_cdn_image(id = "es-0309-031", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-031", caption = "Batahola Norte, Managua, Nicaragua", alt = "A close-up of a palm frond, its slender green leaflets radiating from a central rib with sunlight catching the diagonal stem and a few glowing highlights amid the deep green shadows. The image was taken in Batahola Norte, Managua, Nicaragua.") }}
 
 {{ es_cdn_image(id = "es-0309-036", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0309-036", caption = "Batahola Norte, Managua, Nicaragua") }}
 
@@ -61,7 +62,7 @@ As an American visiting in this time, I was encouraged to use my ears more than 
 
 {{ es_cdn_image(id = "es-0310-025", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0310-025", caption = "León, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0310-026", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0310-026", caption = "León, Nicaragua") }}
+{{ es_cdn_image(id = "es-0310-026", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0310-026", caption = "León, Nicaragua", alt = "A dense cluster of variegated aucuba leaves, speckled and splashed with bright golden yellow against glossy dark green, filling the entire frame in a shrub seen in León, Nicaragua.") }}
 
 {{ es_cdn_image(id = "es-0311-011", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0311-011", caption = "León, Nicaragua") }}
 
@@ -81,9 +82,9 @@ As an American visiting in this time, I was encouraged to use my ears more than 
 
 {{ es_cdn_image(id = "es-0314-016", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-016", caption = "Poneloya, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0314-017", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-017", caption = "Poneloya, Nicaragua") }}
+{{ es_cdn_image(id = "es-0314-017", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-017", caption = "Poneloya, Nicaragua", alt = "A twilight beach scene at Poneloya, Nicaragua, with a dramatic purple and pink sky streaked with clouds glowing over a dark coastline, silhouetted rocks, distant palm trees, and a faint line of surf breaking along the shore.") }}
 
-{{ es_cdn_image(id = "es-0314-019", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-019", caption = "Poneloya, Nicaragua") }}
+{{ es_cdn_image(id = "es-0314-019", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-019", caption = "Poneloya, Nicaragua", alt = "A twilight sky over a coastal beach, with purple and lavender clouds above a band of pink and orange glow near the horizon where the sun has set over the ocean. The dark silhouettes of rocks, trees, and distant shoreline buildings with faint lights line the bottom of the frame.") }}
 
 {{ es_cdn_image(id = "es-0314-020", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-020", caption = "Tres de Julio, León, Nicaragua") }}
 
@@ -91,7 +92,7 @@ As an American visiting in this time, I was encouraged to use my ears more than 
 
 {{ es_cdn_image(id = "es-0314-025", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-025", caption = "Santa Rosa del Piñon, León, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0314-031", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-031", caption = "Santa Rosa del Piñon, Nicaragua") }}
+{{ es_cdn_image(id = "es-0314-031", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0314-031", caption = "Santa Rosa del Piñon, Nicaragua", alt = "An extreme close-up of a backlit green leaf, with sunlight glowing through the translucent surface to reveal a central midrib and branching veins. The vivid green tones shade into bright yellow-green highlights, with the right edge falling into deep shadow.") }}
 
 {{ es_cdn_image(id = "es-0315-004", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0315-004", caption = "Santa Rosa del Piñon, Nicaragua") }}
 
@@ -105,11 +106,11 @@ As an American visiting in this time, I was encouraged to use my ears more than 
 
 {{ es_cdn_image(id = "es-0315-018", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0315-018", caption = "Road to Talolinga, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0316-001", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0316-001", title = "Doña Angela Cooking", caption = "In this remote mountain village, life is still much as it was centuries ago. Doña Angela prepared dinner for us holding a lantern in one hand and stirring beans with the other. · Talolinga, Nicaragua") }}
+{{ es_cdn_image(id = "es-0316-001", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0316-001", title = "Doña Angela Cooking", caption = "In this remote mountain village, life is still much as it was centuries ago. Doña Angela prepared dinner for us holding a lantern in one hand and stirring beans with the other. · Talolinga, Nicaragua", alt = "A woman stands with her back to the camera inside a dark, rustic adobe kitchen, holding a glowing lantern in one hand that casts warm orange light across the rough earthen walls, clay pots, and cooking vessels around her.") }}
 
-{{ es_cdn_image(id = "es-0316-002", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0316-002", title = "Doña Angela Closeup", caption = "Talolinga, Nicaragua") }}
+{{ es_cdn_image(id = "es-0316-002", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0316-002", title = "Doña Angela Closeup", caption = "Talolinga, Nicaragua", alt = "A woman holds her hand near the warm glow of an oil lamp inside a dimly lit earthen-walled dwelling, the flame casting amber light across her face and clothing while the rest of the room falls into deep shadow.") }}
 
-{{ es_cdn_image(id = "es-0316-006", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0316-006", title = "Fireside Cat", caption = "A cat sleeps in the warmth of the kitchen in this remote Nicaraguan mountain village. This scene was lit only by the light of the kitchen fire. · Talolinga, Nicaragua") }}
+{{ es_cdn_image(id = "es-0316-006", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0316-006", title = "Fireside Cat", caption = "A cat sleeps in the warmth of the kitchen in this remote Nicaraguan mountain village. This scene was lit only by the light of the kitchen fire. · Talolinga, Nicaragua", alt = "A tabby cat sits dozing with its eyes closed beside a worn metal bucket and basin against a rough plaster wall, the whole scene bathed in the warm orange glow of a kitchen fire in a remote Nicaraguan mountain village.") }}
 
 {{ es_cdn_image(id = "es-0316-030", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0316-030", caption = "Talolinga, Nicaragua") }}
 
@@ -117,7 +118,7 @@ As an American visiting in this time, I was encouraged to use my ears more than 
 
 {{ es_cdn_image(id = "es-0317-002", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0317-002", caption = "Santa Rosa del Piñon, León, Nicaragua") }}
 
-{{ es_cdn_image(id = "es-0317-013", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0317-013", caption = "León, Nicaragua") }}
+{{ es_cdn_image(id = "es-0317-013", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0317-013", caption = "León, Nicaragua", alt = "A cluster of slender, pointed red Ixora flower buds rising from a reddish stem, set against a dark background, with a glossy green leaf below holding several water droplets.") }}
 
 {{ es_cdn_image(id = "es-0317-016", cdn_version = "v1", cdn_key = "img/v1/1998/02/es-0317-016", caption = "León, Nicaragua") }}
 

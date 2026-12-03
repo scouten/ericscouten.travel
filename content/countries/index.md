@@ -743,7 +743,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2007/12/es-1258-019"
     title = "Warm Thoughts"
     caption = "Malolo Lailai Island, Fiji"
-    drive = false) }}
+    drive = false
+    alt = "A single coconut palm tree viewed from directly below, its slender trunk arcing up into a crown of green fronds with clusters of coconuts, set against a bright blue sky scattered with wispy clouds at Plantation Island Resort in Fiji.") }}
 
 {{ es_country(
     seq = 20
@@ -754,7 +755,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2007/12/es-1234-010"
     title = "Lake Rotorua Sunset"
     caption = "Rotorua, New Zealand"
-    drive = true) }}
+    drive = true
+    alt = "A golden sunset over Lake Rotorua, with the sun low on the horizon reflecting a shimmering path of light across the water, silhouetted hills and a dark foreground of trees, beneath a dramatic cloud-filled sky.") }}
 
 {{ es_country(
     seq = 19
@@ -766,7 +768,8 @@ My first visit to Africa.
     title = "Baby Caiman"
     caption = "La Fortuna, Costa Rica, 2007"
     drive = false
-    country_term = true) }}
+    country_term = true
+    alt = "A young caiman rests on wet dark rocks, its mottled green-brown body and scaly hide clearly visible as its toothy snout presses against a lichen-covered boulder. Its eye catches the morning light while its clawed foot grips the stone in the lush surroundings of Hotel Los Lagos in La Fortuna, Costa Rica.") }}
 
 {{ es_country(
     seq = 18
@@ -777,7 +780,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2005/09/es-0955-003"
     title = "Mykonos Village"
     caption = "Mykonos, Greece"
-    drive = true) }}
+    drive = true
+    alt = "A sunny harbor on Mykonos with small wooden fishing boats, some painted red, moored in the shallow water and pulled up onto the sandy shore, backed by a whitewashed town climbing the hillside under a blue sky with a large white cloud. A domed church with a terracotta-red roof and waterfront cafés line the quay where people gather.") }}
 
 {{ es_country(
     seq = 17
@@ -787,7 +791,8 @@ My first visit to Africa.
     image = "es-0945-001p"
     cdn_key = "img/v1/2005/09/es-0945-001p"
     caption = "Patmos, Greece"
-    drive = false) }}
+    drive = false
+    alt = "A wide panoramic view across calm blue water toward the rugged, hilly coastline of Patmos, Greece, with scattered white buildings dotting the brown-green slopes and a cluster of whitewashed village houses on the right. Towering white cumulus clouds rise into a deep blue sky above the island.") }}
 
 {{ es_country(
     seq = 16
@@ -797,7 +802,8 @@ My first visit to Africa.
     image = "es-0936-025p"
     cdn_key = "img/v1/2005/09/es-0936-025p"
     caption = "Bodrum, Turkey"
-    drive = false) }}
+    drive = false
+    alt = "A wide panoramic view over a calm blue bay at Bodrum, Turkey, with wooden gulet boats and yachts anchored in the water and a sprawl of white buildings climbing the hillsides along the shore under a bright sky with scattered clouds.") }}
 
 {{ es_country(
     seq = 15
@@ -808,7 +814,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2005/09/es-0920-017"
     title = "Istanbul Skyline at Night"
     caption = "Bosporus, Istanbul, Turkey"
-    drive = false) }}
+    drive = false
+    alt = "A twilight view across the Bosporus toward the Istanbul skyline, where the illuminated dome and floodlit minarets of the Hagia Sophia glow above a tree-covered hillside, with a lamp-lit waterfront building and ferries moored along the quay below.") }}
 
 {{ es_country(
     seq = 14
@@ -819,7 +826,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2003/09/es-0692-019c"
     title = "Church on Gloomy Afternoon"
     caption = "Akranes, Iceland"
-    drive = true) }}
+    drive = true
+    alt = "A small white church with a steeple topped by a cross stands on a grassy rise beside a graveyard, framed by a low stone wall in the foreground and misty mountains behind under a heavy, overcast sky. The moody black-and-white treatment heightens the lonely, somber atmosphere of the coastal Icelandic scene.") }}
 
 {{ es_country(
     seq = 13
@@ -849,7 +857,8 @@ My first visit to Africa.
     cdn_key = "img/v1/2000/06/es-0429-035"
     caption = "Covehead Harbour Lighthouse, Covehead Harbour, Prince Edward Island, Canada"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "The white wooden Covehead Harbour Lighthouse, trimmed in red with a red shingled roof and railing, stands on a grassy rise against a deep blue summer sky, with a red maple leaf painted on its upper tower and a Canadian Coast Guard sign on its side.") }}
 
 {{ es_country(
     seq = 10
@@ -862,7 +871,8 @@ My first visit to Africa.
     title = "Flower Path"
     caption = "Keukenhof Gardens, Lisse, The Netherlands, 2008"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "A dreamy, soft-focus view of spring flower beds at Keukenhof Gardens, where a winding river of blue grape hyacinths flows between borders of red, orange, and pink tulips and masses of yellow daffodils beneath blurred trees.") }}
 
 {{ es_country(
     seq = 9
@@ -902,7 +912,8 @@ I lived in Hamburg during the summer of 2013.
     cdn_key = "img/v1/2006/08/es-1045-004"
     title = "Steller Sea Lions"
     caption = "Chiswell Islands, near Seward, Alaska, 2006"
-    drive = true) }}
+    drive = true
+    alt = "Several tan-colored Steller sea lions resting and dozing on a barnacle- and mussel-encrusted rocky outcrop, with a gray stone cliff rising behind them in the Chiswell Islands near Seward, Alaska.") }}
 
 {{ es_country(
     seq = 6
@@ -914,7 +925,8 @@ I lived in Hamburg during the summer of 2013.
     title = "Doña Angela Cooking"
     caption = "Talolinga, Nicaragua"
     drive = false
-    country_term = true) }}
+    country_term = true
+    alt = "A woman stands with her back to the camera inside a dark, rustic adobe kitchen, holding a glowing lantern in one hand that casts warm orange light across the rough earthen walls, clay pots, and cooking vessels around her.") }}
 
 {{ es_country(
     seq = 5
@@ -926,7 +938,8 @@ I lived in Hamburg during the summer of 2013.
     title = "Pinnacles"
     caption = "Nambung National Park, Western Australia"
     drive = true
-    country_term = true) }}
+    country_term = true
+    alt = "Weathered limestone pillars rise from a vast expanse of golden sand across a desert plain, with a low rocky outcrop on the left horizon and a clear blue sky overhead in warm early-morning light.") }}
 
 {{ es_country(
     seq = 4
@@ -938,7 +951,8 @@ I lived in Hamburg during the summer of 2013.
     title = "Akaka Falls"
     caption = "Akaka Falls State Park, Hilo, Hawaii, 2003"
     drive = true
-    state_term = true) }}
+    state_term = true
+    alt = "A tall, slender waterfall plunges down a sheer moss-covered cliff into a dark pool at the base of a deep, lush gorge, surrounded by dense green tropical rainforest with broad-leafed foliage in the foreground.") }}
 
 {{ es_country(
     seq = 3
@@ -962,7 +976,8 @@ I lived in Hamburg during the summer of 2013.
     cdn_key = "img/v1/1998/08/es-0351-001"
     caption = "Tagish Lake, Carcross, Yukon, Canada, 1998"
     drive = true
-    country_term = true) %}
+    country_term = true
+    alt = "A broad subarctic landscape at Tagish Lake near Carcross, Yukon, with a dark blue lake backed by a long rugged mountain ridge and a boreal forest of spruce and aspen showing early autumn gold and green tones in the foreground under a cloudy sky.") %}
 
 I visited all 10 provinces as of 2000.
 

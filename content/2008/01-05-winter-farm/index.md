@@ -12,6 +12,7 @@ markers = "markers.js"
 bounds = {sw = [45.856, -120.775], ne = [45.876, -120.755]}
 cover = "es-1262-036"
 cover_cdn_key = "img/v1/2008/01/es-1262-036"
+cover_alt = "A red barn with a metal roof and a smaller gray weathered shed stand in a snow-dusted field near Goldendale, Washington, backed by dense evergreen forest on a hillside under an overcast winter sky."
 +++
 
 I decided to take this weekend and drive to winter (i.e. that part of Washington that actually gets snow in winter).
@@ -20,4 +21,4 @@ I decided to take this weekend and drive to winter (i.e. that part of Washington
 
 north of Goldendale, Washington
 
-{{ es_cdn_image(id = "es-1262-036", cdn_version = "v1", cdn_key = "img/v1/2008/01/es-1262-036") }}
+{{ es_cdn_image(id = "es-1262-036", cdn_version = "v1", cdn_key = "img/v1/2008/01/es-1262-036", alt = "A red barn with a metal roof and a smaller gray weathered shed stand in a snow-dusted field near Goldendale, Washington, backed by dense evergreen forest on a hillside under an overcast winter sky.") }}
