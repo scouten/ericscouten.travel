@@ -256,15 +256,24 @@
     const pinTop = parseFloat(getComputedStyle(stage).top) || 0;
     root.classList.toggle('es-split-pinned', box.top <= pinTop + 1 && box.bottom > pinTop);
 
+    show(sceneAtReadingLine());
+    watchStage();
+  }
+
+  // The scene whose text has reached the reading line: the last one to start above it.
+  function sceneAtReadingLine() {
     const y = innerHeight * READING_LINE;
     let k = 0;
     for (let i = 1; i < scenes.length; i++) {
       if (scenes[i].start.getBoundingClientRect().top > y) break;
       k = i;
     }
-    show(k);
-    watchStage();
+    return k;
   }
+
+  // The track map follows the stage's photo rather than its own guess from the column, which moves on a little
+  // sooner, halfway between one chip and the next.
+  window.esTrackMapCurrentPhoto = () => root.classList.contains('es-split') ? scenes[sceneAtReadingLine()].media : null;
 
   let ticking = false;
   function onScroll() {
