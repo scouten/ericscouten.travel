@@ -1,6 +1,7 @@
 +++
 title = "South Africa Day 3: Around Stellenbosch"
 date = 2026-02-25T18:54:32.214+02:00
+template = "split_page.html"
 updated = 2026-03-20T11:14:52-07:00
 
 [taxonomies]

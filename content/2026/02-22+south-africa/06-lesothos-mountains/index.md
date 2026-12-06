@@ -1,6 +1,7 @@
 +++
 title = "South Africa and Lesotho Day 6: Lesotho’s Mountains"
 date = 2026-02-28T16:46:25+02:00
+template = "split_page.html"
 updated = 2026-03-28T14:50:37-07:00
 
 [taxonomies]

@@ -1,6 +1,7 @@
 +++
 title = "South Africa and Lesotho Day 8: Thaba Bosiu"
 date = 2026-03-02T22:03:51+02:00
+template = "split_page.html"
 updated = 2026-04-01T09:17:44-07:00
 
 [taxonomies]

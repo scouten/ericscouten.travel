@@ -1,6 +1,7 @@
 +++
 title = "South Africa and Lesotho Day 10: Safari, Part 2"
 date = 2026-03-04T18:58:58.5+02:00
+template = "split_page.html"
 updated = 2026-04-05T19:10:14-07:00
 
 [taxonomies]

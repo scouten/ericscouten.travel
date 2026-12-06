@@ -1,6 +1,7 @@
 +++
 title = "South Africa and Lesotho Day 12: Robben Island"
 date = 2026-03-06T18:00:39+02:00
+template = "split_page.html"
 updated = 2026-04-18T22:46:36-07:00
 
 [taxonomies]

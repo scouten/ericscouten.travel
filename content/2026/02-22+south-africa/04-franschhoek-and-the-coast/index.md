@@ -1,6 +1,7 @@
 +++
 title = "South Africa Day 4: Franschhoek and the Coast"
 date = 2026-02-26T18:32:17+02:00
+template = "split_page.html"
 updated = 2026-03-24T19:49:37-07:00
 
 [taxonomies]
