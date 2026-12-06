@@ -1,0 +1,24 @@
+{#-
+  An experimental page layout, chosen per page with `template = "split_page.html"` in its front matter.
+
+  On a wide screen (a laptop, or an iPad held sideways), the top of the page reads as the regular page: the title,
+  then the summary above `<!-- more -->`. Below that, the story's photos and videos hold still on a stage that fills
+  the left of the window while the text scrolls past in a column on the right. The stage shows the photo that the
+  text in view is leading up to, and the corner map sits at the foot of the text column, clear of the stage.
+  Narrower screens, and browsers without JavaScript, get the usual page unchanged.
+
+  The page's markup is the regular page's: static/split-page.js builds the stage from it as the content loads, and
+  sass/split.scss lays it out only while that script has the layout switched on.
+-#}
+{% extends "page.html" -%}
+
+{% block extraheaders -%}
+{{ super() }}
+<link rel="stylesheet" href="/split.css">
+{% endblock extraheaders -%}
+
+{% block after_content -%}
+<div id="split-stage" class="split-stage"></div>
+<script src="/split-page.js"></script>
+{{ super() }}
+{%- endblock after_content -%}

@@ -1,0 +1,296 @@
+// The split layout (templates/split_page.html, static/split-page.js): the story's photos on a stage at the left of
+// the window, its text scrolling past on the right. Every rule here waits for the script to switch the layout on
+// with the `es-split` class, which it does only on a wide screen; otherwise the page is the regular one.
+
+$stage-background: #0b0b0d;
+$chip-accent: #f2a65a;  // The track map's traveled amber.
+$fade: .6s;
+$rule-color: #111114;  // The dividers between the summary, the stage, the text, and the map: the header's own color.
+$rule-width: 2px;
+$settle: .45s;  // How long the map takes to slide in as the split view takes over.
+
+#split-stage, .split-rule, .split-tail { display: none; }
+
+// Outside the split layout, the story's box is transparent to the page's layout.
+.split-story { display: contents; }
+
+.es-split {
+  // The text column's width, and how far below the window's top the stage holds still: just clear of the site
+  // header, which fades in over the top of the page as the reader scrolls.
+  --split-col: clamp(25rem, 33vw, 38rem);
+  --split-top: 5.75rem;
+
+  section.section { padding: 0 !important; }
+
+  // Everything outside the story (the title above it; the map's own slot, the end mark, the links to the next and
+  // previous pages, and the comments below it) runs the full width, as on the regular page, with its gutter.
+  .page > :not(.split-story) {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .page > #next_prev, .page > .comments {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  // The story's text lays itself out in the story's grid: the summary across the full width, as on the regular
+  // page, then the rest in the column at the right, beside the stage. The script numbers the rows.
+  .split-story {
+    display: grid;
+    border-bottom: $rule-width solid $rule-color;
+    grid-template-columns:
+      [stage-start] minmax(0, 1fr)
+      [stage-end] 2rem
+      [text-start] calc(var(--split-col) - 4rem)
+      [text-end] 2rem;
+  }
+
+  .split-story > #es-content { display: contents; }
+
+  #es-content > * {
+    grid-column: text;
+    font-size: 92%;
+  }
+
+  #es-content > .split-intro {
+    grid-column: 1 / -1;
+    font-size: 100%;
+  }
+
+  #es-content > .split-intro-end { margin-bottom: 3rem; }
+
+  // A line across the window, a shade darker than the page, sets the split view off from the summary above it. It
+  // sits right on the stage's top edge; the story's own foot (below) marks the way back to the full width.
+  .split-rule {
+    display: block;
+    grid-column: 1 / -1;
+    border-top: $rule-width solid $rule-color;
+  }
+
+  // The column's first lines start a little way down, so the first photo stays on the stage a while before the text
+  // moves on from it.
+  #es-content > .split-first { margin-top: 20vh; }
+
+  // Room at the column's foot for the last lines to scroll up clear of the map.
+  .split-tail {
+    display: block;
+    grid-column: text;
+    height: 45vh;
+  }
+
+  // The stage scrolls up with the page and holds still just below the site header, never sliding under it, so its
+  // photo moves only one way and needs no room kept clear for the header. It scrolls away with the story's end.
+  .split-story > #split-stage {
+    display: block;
+    grid-column: stage;
+    align-self: start;
+    position: sticky;
+    top: var(--split-top);
+    height: calc(100vh - var(--split-top));
+    height: calc(100dvh - var(--split-top));
+    overflow: hidden;
+    background: $stage-background;
+
+    // The divider between the stage and the text column.
+    border-right: $rule-width solid $rule-color;
+  }
+}
+
+// ------------------------------------------------------------ the stage
+// The scene in view fades in over the one before, which stays put until it is covered, so the stage never dips to
+// black between photos.
+//
+// The photo rests in the middle of the stage.
+.split-frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s linear $fade, visibility 0s linear $fade;
+
+  &.is-current {
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity $fade ease;
+  }
+}
+
+// A blurred, darkened copy of the photo fills the stage around it, so a photo of any shape sits in its own light.
+.split-backdrop {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  filter: blur(32px) brightness(.38) saturate(1.15);
+}
+
+.split-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+.split-frame .video-wrapper {
+  position: relative;
+  width: min(100%, calc((100dvh - var(--split-top)) * 16 / 9));
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  background: #000;
+
+  .video-js {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ------------------------------------------------------------ the text column
+// The text of the scenes the reader has already passed fades back, as their chips do; the text ahead stays bright,
+// since the reader may already be reading it.
+.es-split #es-content > :not(.split-chip):not(.split-intro) { transition: opacity .4s ease; }
+.es-split #es-content > .is-past:not(.split-chip) { opacity: .45; }
+
+// ------------------------------------------------------------ the chips in the text column
+// Each photo, in the text, shrinks to a chip that marks its place and lights up while it's on the stage.
+.es-split .split-chip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .9rem;
+  max-width: 40rem;
+  width: 100%;
+  margin: 1.2rem auto;
+  padding: .45rem;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .3s ease;
+
+  img {
+    flex: none;
+    width: 5.5rem;
+    height: 3.6rem;
+    max-height: none;
+    object-fit: cover;
+    border-radius: 4px;
+    opacity: .5;
+    transition: opacity .3s ease, box-shadow .3s ease;
+  }
+
+  .caption {
+    margin: 0;
+    font-size: 72%;
+    line-height: 1.35;
+    opacity: .65;
+    transition: opacity .3s ease;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, .04);
+
+    img { opacity: .8; }
+  }
+
+  &.is-current {
+    background-color: rgba(255, 255, 255, .06);
+
+    img {
+      opacity: 1;
+      box-shadow: 0 0 0 2px $chip-accent;
+    }
+
+    .caption { opacity: .9; }
+  }
+}
+
+// A video's chip, once its player has moved to the stage: its poster, with a small play mark over it.
+.split-chip-poster { display: none; }
+
+.es-split .split-chip.es_video {
+  justify-content: flex-start;
+
+  .caption { text-align: left; }
+}
+
+.es-split .split-chip-poster {
+  position: relative;
+  display: block;
+  flex: none;
+
+  img { display: block; }
+
+  &::after {
+    content: "▶";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: .8rem;
+    text-shadow: 0 0 6px rgba(0, 0, 0, .8);
+    pointer-events: none;
+  }
+}
+
+// ------------------------------------------------------------ the map
+// The corner map sits at the foot of the text column, the column's full width, clear of the stage. It never fades
+// there: what passes under it is text and chips, not photos.
+//
+// It arrives with the split view: until the story has scrolled up to fill the window, the page reads as the regular
+// one, with no map over it.
+.es-split .es-track-widget.is-corner {
+  left: auto;
+  right: 0;
+  bottom: 0;
+  width: var(--split-col);
+  border-radius: 0;
+
+  // The divider above the map, across the text column. Its left edge meets the stage's divider, which runs on down
+  // beside it.
+  border-style: solid;
+  border-color: $rule-color;
+  border-width: $rule-width 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, .35);
+  background: var(--es-track-panel-solid);
+  transition: transform $settle ease, opacity .35s ease;
+
+  .es-track-map { height: clamp(140px, 24vh, 270px); }
+
+  &.over-photo:not(:hover):not(:focus-within) { opacity: 1; }
+}
+
+.es-split:not(.es-split-engaged) .es-track-widget.is-corner {
+  transform: translateY(110%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-frame, .split-frame.is-current, .es-split .es-track-widget.is-corner { transition: none; }
+}
+
+// The divider between the stage and the text column runs on up behind the header while the stage is pinned beneath
+// it, fading with the header's own foot. Behind the header, it never crosses the page title.
+.es-split.es-split-pinned .split-story::before {
+  content: '';
+  position: fixed;
+  z-index: 1;  // Under the header (z-index 800).
+  top: 0;
+  height: var(--split-top);
+  right: var(--split-col);
+  width: $rule-width;
+  background: $rule-color;
+  pointer-events: none;
+}

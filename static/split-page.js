@@ -1,0 +1,375 @@
+// The split layout (templates/split_page.html): on a wide screen, the story's photos and videos hold still on a
+// stage at the left of the window while its text scrolls past on the right.
+//
+// The top of the page reads as the regular page: the title, then the summary above `<!-- more -->` across the full
+// width. The split view starts below the summary, so it scrolls up into place and takes over the window as the
+// reader moves into the story. The corner map arrives with it.
+//
+// The rest of the story is read as a run of scenes. A scene is one photo or video together with the text that leads
+// up to it, since a page's text usually introduces the photo that follows ("First up, lions!"). The stage shows a
+// scene's photo from the moment the first line of its text reaches the reading line, 45% of the way down the window
+// (where the track map takes the reader's place, too). Text after the last photo stays with that photo.
+//
+// In the text column, each photo shrinks to a small chip (its thumbnail and caption) that marks its place in the
+// story, lights up while its photo is on the stage, and brings the photo back when clicked. The chips are the
+// page's own photo elements, which the track map follows, so the map and the stage keep the same place in the story.
+//
+// The text stays in the page's own `#es-content`, which the track map reads, and is laid out in the story's grid
+// row by row. This runs as soon as the content is parsed, so the page never draws in its narrow layout first.
+// Videos move to the stage only once the deferred scripts have run: the track map finds each photo by its id when
+// it loads, and must find a video's in the text column, where its chip is.
+
+(function () {
+  'use strict';
+
+  const WIDE = '(min-width: 1000px) and (min-aspect-ratio: 5/4)';
+  const READING_LINE = 0.45;
+
+  // Each scene keeps its photo on the stage for at least this much of the window's height of scrolling, measured
+  // from the top of the scene's text to the top of the next scene's, so a short scene's photo isn't gone before
+  // the reader has taken it in.
+  const MIN_SCENE = 0.4;
+
+  // A video plays as its scene comes onto the stage, and pauses when the reader moves on. It plays with sound when
+  // the browser allows that, which is once the reader has clicked or tapped on the page, and muted otherwise.
+  const AUTOPLAY = true;
+
+  // The split view has taken over once the story's top is this far up the window, and the map comes in.
+  const ENGAGED_LINE = 0.25;
+
+  const root = document.documentElement;
+  const content = document.getElementById('es-content');
+  const stage = document.getElementById('split-stage');
+  const page = content && content.closest('.page');
+  if (!content || !stage || !page || content.parentNode !== page) return;
+
+  const wide = matchMedia(WIDE);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The 400 px rendition of a CDN photo, for the blurred backdrop behind it.
+  function smallSrc(img) {
+    const first = (img.getAttribute('srcset') || '').split(',')[0].trim().split(/\s+/)[0];
+    return first || img.currentSrc || img.src;
+  }
+
+  function makeFrame(kind) {
+    const frame = document.createElement('figure');
+    frame.className = 'split-frame is-' + kind;
+    return frame;
+  }
+
+  function addBackdrop(frame, src) {
+    if (!src) return;
+    const back = document.createElement('img');
+    back.className = 'split-backdrop';
+    back.alt = '';
+    back.decoding = 'async';
+    back.src = src;
+    frame.appendChild(back);
+  }
+
+  // A photo's frame shows a copy of the page's own image, with the same sources and sizes, so the browser draws it
+  // from the file it already fetched for the page. The copy is decoration: the original, in the text column, keeps
+  // its alt text for screen readers.
+  function photoFrame(img) {
+    const frame = makeFrame('photo');
+    frame.setAttribute('aria-hidden', 'true');
+    addBackdrop(frame, smallSrc(img));
+
+    const photo = img.cloneNode(false);
+    photo.removeAttribute('id');
+    photo.className = 'split-photo';
+    photo.alt = '';
+    photo.decoding = 'async';
+    frame.appendChild(photo);
+
+    return frame;
+  }
+
+  // ------------------------------------------------------------ the summary, and the scenes after it
+  const isMedia = el => el.matches('.es_image, .es_video');
+  const isDrawn = el => !el.matches('script, style, link, template');
+  const isText = el => isDrawn(el) && el.textContent.trim() !== '';
+
+  const children = Array.from(content.children);
+  const more = content.querySelector('#continue-reading');
+  const summaryEnd = more ? more.closest('#es-content > *') : null;
+  const introCount = summaryEnd ? children.indexOf(summaryEnd) + 1 : 0;
+  const intro = children.slice(0, introCount).filter(isDrawn);
+  const rest = children.slice(introCount).filter(isDrawn);
+
+  const scenes = [];
+  let lead = null;
+  let pending = [];  // The text since the last photo: the next scene's, or the last scene's if no photo follows.
+  for (const el of rest) {
+    if (isMedia(el)) {
+      let frame, videoId = null, videoEl = null;
+      if (el.matches('.es_video')) {
+        frame = makeFrame('video');
+        const video = el.querySelector('video');
+        const poster = video && video.getAttribute('poster');
+        videoId = video && video.id;
+        videoEl = video;
+        addBackdrop(frame, poster);
+
+        // The chip shows the video's poster, with a play mark over it, once the player has moved to the stage.
+        if (poster) {
+          const thumb = document.createElement('span');
+          thumb.className = 'split-chip-poster';
+          const img = document.createElement('img');
+          img.alt = '';
+          img.decoding = 'async';
+          img.src = poster;
+          thumb.appendChild(img);
+          el.insertBefore(thumb, el.querySelector('.caption'));
+        }
+      } else {
+        const img = el.querySelector('img');
+        if (!img) continue;
+        frame = photoFrame(img);
+      }
+      el.classList.add('split-chip');
+      scenes.push({ start: lead || el, media: el, els: pending.concat(el), frame, videoId, videoEl, wrapper: el.querySelector('.video-wrapper') });
+      lead = null;
+      pending = [];
+    } else {
+      if (!lead && isText(el)) lead = el;
+      pending.push(el);
+    }
+  }
+  if (!scenes.length) return;
+  scenes[scenes.length - 1].els.push(...pending);
+
+  // ------------------------------------------------------------ the story's grid
+  // The story (the text and the stage) gets a box of its own, so the stage holds still only until the story ends
+  // and then scrolls away with it. Outside the split layout, the box is transparent to the page's layout, and the
+  // rows numbered here mean nothing to the text's own (flex) layout.
+  const story = document.createElement('div');
+  story.className = 'split-story';
+  page.insertBefore(story, content);
+  story.append(stage, content);
+
+  const rule = document.createElement('div');
+  rule.className = 'split-rule';
+  const tail = document.createElement('div');
+  tail.className = 'split-tail';
+  story.append(rule, tail);
+
+  let row = 1;
+  intro.forEach(el => {
+    el.classList.add('split-intro');
+    el.style.gridRow = row++;
+  });
+  if (intro.length) intro[intro.length - 1].classList.add('split-intro-end');
+
+  rule.style.gridRow = row++;
+
+  const firstRow = row;
+  rest.forEach(el => { el.style.gridRow = row++; });
+  if (rest.length) rest[0].classList.add('split-first');
+  tail.style.gridRow = row++;
+  stage.style.gridRow = firstRow + ' / ' + row;
+
+  scenes.forEach((s, i) => {
+    s.frame.dataset.scene = i;
+    stage.appendChild(s.frame);
+  });
+
+  // ------------------------------------------------------------ the scene in view
+  let current = -1;
+
+  function show(k) {
+    if (k === current) return;
+    const prev = scenes[current];
+    current = k;
+    scenes.forEach((s, i) => {
+      s.frame.classList.toggle('is-current', i === k);
+      s.media.classList.toggle('is-current', i === k);
+
+      // The text of the scenes already behind the reader fades back, as their chips do.
+      s.els.forEach(el => el.classList.toggle('is-past', i < k));
+    });
+
+    // A video stops when the reader moves on from it, and starts when the reader arrives at it.
+    if (prev && prev.videoId) pauseVideo(prev);
+    if (AUTOPLAY && scenes[k].videoId) playVideo(scenes[k]);
+  }
+
+  // ------------------------------------------------------------ videos
+  // The Video.js player for a scene's video, once the page has set it up.
+  const playerOf = s => (window.videojs && window.videojs.getPlayer(s.videoId)) || null;
+
+  // Whether the stage is in the window at all: it scrolls away above the story's end and below its start.
+  const stageInView = () => {
+    const r = stage.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  };
+
+  // Whether a scene's video may play in the split layout: only while it's on the stage and the stage is in view.
+  const mayPlay = s => scenes[current] === s && stageInView();
+
+  // Pauses whether or not the player says it's playing: a play that is still waiting for the video to load reads as
+  // paused, and would start anyway once it had.
+  function pauseVideo(s) {
+    const player = playerOf(s);
+    if (player) player.pause();
+    if (s.videoEl) s.videoEl.pause();
+  }
+
+  // Plays the scene's video if it is still the scene on the stage, with sound if the browser allows it. A player
+  // that isn't set up yet starts when it is (see the `setup` hook below).
+  function playVideo(s) {
+    if (!root.classList.contains('es-split') || !mayPlay(s)) return;
+    const player = playerOf(s);
+    if (!player) return;
+    player.ready(() => {
+      if (!mayPlay(s) || !player.paused()) return;
+      const tried = player.play();
+      if (!tried || !tried.catch) return;
+      tried.catch(err => {
+        if (!err || err.name !== 'NotAllowedError' || !mayPlay(s)) return;
+        player.muted(true);
+        const again = player.play();
+        if (again && again.catch) again.catch(() => {});
+      });
+    });
+  }
+
+  // A video stops when the stage scrolls out of the window, and starts again when it comes back.
+  let stageWasInView = null;
+  function watchStage() {
+    const inView = stageInView();
+    if (inView === stageWasInView) return;
+    stageWasInView = inView;
+    const s = scenes[current];
+    if (!s || !s.videoId) return;
+    if (!inView) pauseVideo(s);
+    else if (AUTOPLAY) playVideo(s);
+  }
+
+  function update() {
+    if (!root.classList.contains('es-split')) return;
+    root.classList.toggle('es-split-engaged', story.getBoundingClientRect().top < innerHeight * ENGAGED_LINE);
+
+    // While the stage reaches up to the header, its edge runs on up behind the header to the top of the window.
+    const box = stage.getBoundingClientRect();
+    const pinTop = parseFloat(getComputedStyle(stage).top) || 0;
+    root.classList.toggle('es-split-pinned', box.top <= pinTop + 1 && box.bottom > pinTop);
+
+    const y = innerHeight * READING_LINE;
+    let k = 0;
+    for (let i = 1; i < scenes.length; i++) {
+      if (scenes[i].start.getBoundingClientRect().top > y) break;
+      k = i;
+    }
+    show(k);
+    watchStage();
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      update();
+    });
+  }
+
+  // ------------------------------------------------------------ switching the layout on and off
+  let videosReady = document.readyState !== 'loading';
+
+  function placeVideos(onStage) {
+    if (!videosReady) return;
+    scenes.forEach(s => {
+      if (!s.wrapper) return;
+      if (onStage && s.wrapper.parentNode !== s.frame) {
+        s.frame.appendChild(s.wrapper);
+      } else if (!onStage && s.wrapper.parentNode !== s.media) {
+        s.media.insertBefore(s.wrapper, s.media.firstChild);
+      }
+    });
+  }
+
+  // Room after a short scene's chip, so the next scene starts no sooner than `MIN_SCENE` below this one's start.
+  function pace() {
+    scenes.forEach(s => { s.media.style.marginBottom = ''; });
+    if (!root.classList.contains('es-split')) return;
+
+    const min = innerHeight * MIN_SCENE;
+    const tops = scenes.map(s => s.start.getBoundingClientRect().top);
+    const extra = scenes.map((s, i) => i + 1 < scenes.length ? Math.max(0, min - (tops[i + 1] - tops[i])) : 0);
+    scenes.forEach((s, i) => {
+      if (!extra[i]) return;
+      s.media.style.marginBottom = (parseFloat(getComputedStyle(s.media).marginBottom) + extra[i]) + 'px';
+    });
+  }
+
+  let paceTimer = 0;
+  function repace() {
+    clearTimeout(paceTimer);
+    paceTimer = setTimeout(() => {
+      pace();
+      onScroll();
+    }, 150);
+  }
+
+  function apply() {
+    const on = wide.matches;
+    root.classList.toggle('es-split', on);
+    if (!on) root.classList.remove('es-split-pinned');
+    if (!on) root.classList.remove('es-split-engaged');
+    placeVideos(on);
+    pace();
+    if (on) {
+      current = -1;
+      update();
+    }
+  }
+
+  // Whatever starts a video (a play still waiting on the video to load, the reader, the browser), it doesn't play off
+  // the stage in the split layout.
+  scenes.forEach(s => {
+    if (!s.videoEl) return;
+    s.videoEl.addEventListener('play', () => {
+      if (root.classList.contains('es-split') && !mayPlay(s)) pauseVideo(s);
+    });
+  });
+
+  // A chip brings its photo back to the stage, at the reading line.
+  scenes.forEach(s => {
+    s.media.addEventListener('click', e => {
+      if (!root.classList.contains('es-split')) return;
+      if (e.target.closest('a, button, video, .video-js')) return;
+      const top = s.media.getBoundingClientRect().top + scrollY - innerHeight * READING_LINE + 2;
+      scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  });
+
+  apply();
+  wide.addEventListener('change', apply);
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => {
+    onScroll();
+    repace();
+  });
+
+  // The text's height settles once its web fonts have loaded.
+  if (document.fonts) document.fonts.ready.then(repace);
+  addEventListener('load', repace);
+  if (!videosReady) {
+    document.addEventListener('DOMContentLoaded', () => {
+      videosReady = true;
+      placeVideos(root.classList.contains('es-split'));
+      repace();
+
+      // The page sets up each player shortly after this; one whose scene is already on the stage starts then.
+      if (AUTOPLAY && window.videojs && window.videojs.hook) {
+        window.videojs.hook('setup', player => {
+          const s = scenes[current];
+          if (s && s.videoId && player.id() === s.videoId) playVideo(s);
+        });
+      }
+    });
+  }
+})();
