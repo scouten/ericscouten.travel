@@ -81,6 +81,10 @@ $settle: .45s;  // How long the map takes to slide in as the split view takes ov
 
   // The stage scrolls up with the page and holds still just below the site header, never sliding under it, so its
   // photo moves only one way and needs no room kept clear for the header. It scrolls away with the story's end.
+  //
+  // Once it holds still, its backdrop reaches on up behind the header (see `.split-backdrop`), so the header fades
+  // into the photo's own light rather than into a strip of the page. The clip, not `overflow`, keeps that reach
+  // hidden until then.
   .split-story > #split-stage {
     display: block;
     grid-column: stage;
@@ -89,12 +93,29 @@ $settle: .45s;  // How long the map takes to slide in as the split view takes ov
     top: var(--split-top);
     height: calc(100vh - var(--split-top));
     height: calc(100dvh - var(--split-top));
-    overflow: hidden;
+    clip-path: inset(0);
     background: $stage-background;
+    box-shadow: 0 calc(-1 * var(--split-top)) 0 0 $stage-background;
 
-    // The divider between the stage and the text column.
-    border-right: $rule-width solid $rule-color;
+    // The divider between the stage and the text column. It's drawn over the stage, not as a border, because the
+    // clip (unlike `overflow`) lets the backdrop's overhang cover the stage's own border.
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: $rule-width;
+      background: $rule-color;
+      pointer-events: none;
+    }
   }
+
+  // The scenes stop short of the divider, so it hides none of the photo.
+  .split-frame { right: $rule-width; }
+
+  &.es-split-pinned .split-story > #split-stage { clip-path: inset(calc(-1 * var(--split-top)) 0 0 0); }
 }
 
 // ------------------------------------------------------------ the stage
@@ -122,12 +143,14 @@ $settle: .45s;  // How long the map takes to slide in as the split view takes ov
   }
 }
 
-// A blurred, darkened copy of the photo fills the stage around it, so a photo of any shape sits in its own light.
+// A blurred, darkened copy of the photo fills the stage around it, so a photo of any shape sits in its own light. It
+// reaches up past the stage's top by the header's height, for the stage to show once it holds still below the header.
 .split-backdrop {
   position: absolute;
-  inset: -8%;
+  top: calc(-8% - var(--split-top));
+  left: -8%;
   width: 116%;
-  height: 116%;
+  height: calc(116% + var(--split-top));
   max-width: none;
   object-fit: cover;
   filter: blur(32px) brightness(.38) saturate(1.15);
