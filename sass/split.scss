@@ -8,8 +8,11 @@ $fade: .6s;
 $rule-color: #111114;  // The dividers between the summary, the stage, the text, and the map: the header's own color.
 $rule-width: 2px;
 $settle: .45s;  // How long the map takes to slide in as the split view takes over.
+$next-background: $rule-color;  // The next-story link's ground: the dividers' (and the header's) dark.
+$next-background-hover: #1c1c21;
+$next-height: 4.5rem;
 
-#split-stage, .split-rule, .split-tail { display: none; }
+#split-stage, .split-stage-track, .split-rule, .split-tail, .split-next { display: none; }
 
 // Outside the split layout, the story's box is transparent to the page's layout.
 .split-story { display: contents; }
@@ -79,16 +82,94 @@ $settle: .45s;  // How long the map takes to slide in as the split view takes ov
     height: 45vh;
   }
 
+  // The link to the next story closes the split view under the stage, set apart by a darker ground and drawn in the
+  // site's header face. It stops at the divider, so the corner map, which keeps to the text column, never covers it.
+  //
+  // It holds at the foot of the window, out of sight below it until the last photo arrives on the stage; then it
+  // slides up, the stage's photo making room for it, and rides there until the story's end brings it to its place.
+  .split-next {
+    display: flex;
+    grid-column: stage;
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    box-sizing: border-box;
+    height: $next-height;
+    align-items: center;
+    gap: .6rem;
+    padding: 0 2rem;
+    background: $next-background;
+    color: #e6e6ea;
+    font-family: expo-sans-pro, sans-serif;  // The Adobe Fonts kit serves it at 200, 400, and 600 only.
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    text-decoration: none;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: background .2s ease, transform $settle ease, visibility 0s linear $settle;
+
+    &:hover, &:focus-visible { background: $next-background-hover; }
+
+    &:focus-visible {
+      outline: 2px solid $chip-accent;
+      outline-offset: -4px;
+    }
+  }
+
+  &.es-split-last .split-next {
+    transform: none;
+    visibility: visible;
+    transition: background .2s ease, transform $settle ease;
+  }
+
+  // The label and the title share one line of text, so they share its baseline; only that line and the arrow are
+  // centered in the bar.
+  .split-next-text {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .split-next-arrow { flex-shrink: 0; }
+
+  .split-next-label {
+    margin-right: .35em;
+    color: $chip-accent;
+    font-weight: 600;
+    font-size: .8em;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .split-next-arrow {
+    margin-left: auto;
+    padding-left: 1rem;
+    color: $chip-accent;
+    font-size: 1.4em;
+    line-height: 1;
+    transition: transform .2s ease;
+  }
+
+  .split-next:hover .split-next-arrow, .split-next:focus-visible .split-next-arrow { transform: translateX(.3rem); }
+
+  // The stage's track spans the rows the stage holds still over, from the summary's rule to the column's foot. A
+  // sticky box holds still only within its parent, so the track (not the whole story) is what lets the stage scroll
+  // away above the next-story link rather than sliding down over it.
+  .split-stage-track {
+    display: block;
+    grid-column: stage;
+  }
+
   // The stage scrolls up with the page and holds still just below the site header, never sliding under it, so its
-  // photo moves only one way and needs no room kept clear for the header. It scrolls away with the story's end.
+  // photo moves only one way and needs no room kept clear for the header. It scrolls away with its track's end.
   //
   // Once it holds still, its backdrop reaches on up behind the header (see `.split-backdrop`), so the header fades
   // into the photo's own light rather than into a strip of the page. The clip, not `overflow`, keeps that reach
   // hidden until then.
-  .split-story > #split-stage {
+  .split-stage-track > #split-stage {
     display: block;
-    grid-column: stage;
-    align-self: start;
     position: sticky;
     top: var(--split-top);
     height: calc(100vh - var(--split-top));
@@ -114,8 +195,9 @@ $settle: .45s;  // How long the map takes to slide in as the split view takes ov
 
   // The scenes stop short of the divider, so it hides none of the photo.
   .split-frame { right: $rule-width; }
+  &.es-split-last .split-frame { bottom: $next-height; }
 
-  &.es-split-pinned .split-story > #split-stage { clip-path: inset(calc(-1 * var(--split-top)) 0 0 0); }
+  &.es-split-pinned .split-stage-track > #split-stage { clip-path: inset(calc(-1 * var(--split-top)) 0 0 0); }
 }
 
 // ------------------------------------------------------------ the stage
@@ -133,13 +215,13 @@ $settle: .45s;  // How long the map takes to slide in as the split view takes ov
   z-index: 1;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0s linear $fade, visibility 0s linear $fade;
+  transition: opacity 0s linear $fade, visibility 0s linear $fade, bottom $settle ease;
 
   &.is-current {
     z-index: 2;
     opacity: 1;
     visibility: visible;
-    transition: opacity $fade ease;
+    transition: opacity $fade ease, bottom $settle ease;
   }
 }
 
@@ -301,7 +383,7 @@ $settle: .45s;  // How long the map takes to slide in as the split view takes ov
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .split-frame, .split-frame.is-current, .es-split .es-track-widget.is-corner { transition: none; }
+  .split-frame, .split-frame.is-current, .es-split .es-track-widget.is-corner, .split-next, .split-next-arrow { transition: none; }
 }
 
 // The divider between the stage and the text column runs on up behind the header while the stage is pinned beneath

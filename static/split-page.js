@@ -141,13 +141,16 @@
   scenes[scenes.length - 1].els.push(...pending);
 
   // ------------------------------------------------------------ the story's grid
-  // The story (the text and the stage) gets a box of its own, so the stage holds still only until the story ends
-  // and then scrolls away with it. Outside the split layout, the box is transparent to the page's layout, and the
-  // rows numbered here mean nothing to the text's own (flex) layout.
+  // The story (the text and the stage) gets a box of its own, and the stage a track within it, so the stage holds
+  // still only until the column's foot and then scrolls away. Outside the split layout, both boxes are transparent
+  // to the page's layout, and the rows numbered here mean nothing to the text's own (flex) layout.
   const story = document.createElement('div');
   story.className = 'split-story';
   page.insertBefore(story, content);
-  story.append(stage, content);
+  const track = document.createElement('div');
+  track.className = 'split-stage-track';
+  track.appendChild(stage);
+  story.append(track, content);
 
   const rule = document.createElement('div');
   rule.className = 'split-rule';
@@ -168,7 +171,16 @@
   rest.forEach(el => { el.style.gridRow = row++; });
   if (rest.length) rest[0].classList.add('split-first');
   tail.style.gridRow = row++;
-  stage.style.gridRow = firstRow + ' / ' + row;
+
+  // The link to the next story (when there is one) closes the split view, beside the map, over the foot of the
+  // stage's track: the stage ends with it, so the photo, which makes room for it, always meets it. It holds at the
+  // foot of the window from the last photo on (see split.scss).
+  const next = document.getElementById('split-next');
+  if (next) {
+    story.appendChild(next);
+    next.style.gridRow = row++;
+  }
+  track.style.gridRow = firstRow + ' / ' + row;
 
   scenes.forEach((s, i) => {
     s.frame.dataset.scene = i;
@@ -189,6 +201,9 @@
       // The text of the scenes already behind the reader fades back, as their chips do.
       s.els.forEach(el => el.classList.toggle('is-past', i < k));
     });
+
+    // The link to the next story comes up as the last photo arrives.
+    root.classList.toggle('es-split-last', !!next && k === scenes.length - 1);
 
     // A video stops when the reader moves on from it, and starts when the reader arrives at it.
     if (prev && prev.videoId) pauseVideo(prev);
@@ -327,7 +342,7 @@
     const on = wide.matches;
     root.classList.toggle('es-split', on);
     if (!on) root.classList.remove('es-split-pinned');
-    if (!on) root.classList.remove('es-split-engaged');
+    if (!on) root.classList.remove('es-split-engaged', 'es-split-last');
     placeVideos(on);
     pace();
     if (on) {

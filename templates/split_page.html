@@ -19,6 +19,24 @@
 
 {% block after_content -%}
 <div id="split-stage" class="split-stage"></div>
+
+{#- The next story, as the theme's next_prev.html picks it, for a link at the foot of the split view. -#}
+{%- if config.extra.reverse_next_prev -%}
+{%- set_global next_story = page.higher -%}
+{%- else -%}
+{%- set_global next_story = page.lower -%}
+{%- endif -%}
+{%- if next_story and not page.extra.hide_from_section %}
+{#- The last page of a trip leads on to the next trip. A trip is the first two parts of a page's path: a one-page
+    trip is a page of the year (2025/03-24-golden-spike-national-historical-park), a longer one a section of the
+    year with a page per day (2026/02-22+south-africa/01-to-cape-town). The trips' sections are transparent, so the
+    pages' ancestors are the site's root alike and can't tell the trips apart. -#}
+{%- set next_label = "Next" -%}
+{%- if next_story.components | slice(end=2) | join(sep="/") != page.components | slice(end=2) | join(sep="/") -%}
+{%- set next_label = "Next trip" -%}
+{%- endif %}
+<a id="split-next" class="split-next" href="{{ next_story.permalink | safe }}"><span class="split-next-text"><span class="split-next-label">{{ next_label }}:</span> {{ next_story.title }}</span><span class="split-next-arrow" aria-hidden="true">&rarr;</span></a>
+{%- endif %}
 <script src="/split-page.js"></script>
 {{ super() }}
 {%- endblock after_content -%}
