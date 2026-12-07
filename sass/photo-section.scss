@@ -151,6 +151,12 @@ $rule-width: 6px;
 
       h1.title {
         margin: 0;
+
+        // The shift for the first letter's built-in space (see the script) moves the title, not its box, so it
+        // never changes how wide its block measures.
+        position: relative;
+        left: calc(var(--ps-lead, 0) * -1em);
+
         color: #fff;
         font-family: expo-sans-pro, sans-serif;
         font-weight: 400;
@@ -280,6 +286,12 @@ $rule-width: 6px;
 
         .title {
           margin: 0;
+
+          // The shift for the first letter's built-in space (see the script) moves the title, not its box, so it
+          // never changes how wide its block measures.
+          position: relative;
+          left: calc(var(--ps-lead, 0) * -1em);
+
           font-family: expo-sans-pro, sans-serif;
           font-weight: 400;
           font-size: clamp(2.4rem, 4.6vw, 4.25rem);

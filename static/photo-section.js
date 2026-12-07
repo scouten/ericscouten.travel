@@ -239,6 +239,21 @@
       update();
     }
   }
+  // A big title's first letter sits visibly in from the smaller lines beside it, by the space Expo Sans builds in
+  // before it. Each title moves left by that space, in ems so it holds at any size, to line up with them. The
+  // spaces were measured from the font once, since browsers don't agree on measuring a letter's ink (Safari's canvas
+  // reports none).
+  const LEAD = {
+    A: .009, B: .103, C: .055, D: .103, E: .103, F: .103, G: .055, H: .103, I: .103, J: .003, K: .103, L: .103,
+    M: .059, N: .103, O: .055, P: .103, Q: .055, R: .103, S: .031, T: .009, U: .103, V: .024, W: .023, X: .017,
+    Y: .005, Z: .036, 0: .037, 1: .057, 2: .043, 3: .037, 4: .02, 5: .039, 6: .043, 7: .027, 8: .041, 9: .038,
+  };
+
+  document.querySelectorAll('.ps-hero h1.title, .ps-story .card-header .title').forEach(el => {
+    const lead = LEAD[el.textContent.trim().charAt(0)];
+    if (lead) el.style.setProperty('--ps-lead', lead);
+  });
+
   apply();
   WIDE.addEventListener('change', apply);
   addEventListener('scroll', onScroll, { passive: true });
