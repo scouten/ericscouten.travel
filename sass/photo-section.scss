@@ -1,0 +1,426 @@
+// The photo-forward section layout (templates/section.html, static/photo-section.js): the section opens on a
+// window-filling photo under its title, and each story after it fills a window of its own, its photo the whole
+// canvas and its few lines of text laid over it. Every rule for that waits on the `es-photo-section` class, which the
+// script sets only on a wide screen; elsewhere, the rules at the foot keep the theme's own list of cards.
+
+$ink: #0b0b0d;
+$accent: #f2a65a;  // The track map's traveled amber, as in the split layout.
+$text: #f3f3f5;
+$reveal: .9s;
+$rule-color: #111114;  // The header's color, as in the split layout's divider.
+$rule-width: 6px;
+
+.ps-hero-photos, .ps-rail { display: none; }
+
+// ------------------------------------------------------------ the fallback (narrow screens)
+// The parts the script gathers into a panel fall back into the card in the theme's order: its header, its photo,
+// then its summary.
+.ps-story {
+  display: flex;
+  flex-direction: column;
+
+  .ps-panel { display: contents; }
+  .card-header { order: 1; }
+  .card-image { order: 2; }
+  .card-content { order: 3; }
+}
+
+.ps-meta, .ps-next { display: none; }
+
+// ------------------------------------------------------------ the photo-forward layout (wide screens)
+.es-photo-section {
+  section.section { padding: 0 !important; }
+  div.section { padding: 0; }
+
+  .ps-meta {
+    display: block;
+    margin: 0 0 .6rem;
+    color: $accent;
+    font-family: expo-sans-pro, sans-serif;
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+  }
+
+  // A chevron at the foot of each window, bobbing gently: there's more below. It takes the reader to the next story.
+  .ps-next {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 2rem;
+    width: 3rem;
+    height: 3rem;
+    margin-left: -1.5rem;
+    padding: 0;
+    border: 1.5px solid rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    cursor: pointer;
+    animation: ps-bob 2.6s ease-in-out infinite;
+    transition: background .2s ease, border-color .2s ease;
+
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover, &:focus-visible {
+      background: rgba(255, 255, 255, .16);
+      border-color: #fff;
+      animation-play-state: paused;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 3px;
+    }
+  }
+
+  // ---------------------------------------------------------- the opening
+  // The section's title over its cover (or its stories' covers, in turn), filling what the site's introduction
+  // leaves of the first window.
+  .ps-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: var(--ps-hero-height, 100svh);
+    min-height: 28rem;
+    overflow: hidden;
+    background: $ink;
+    color: $text;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to top, rgba(8, 8, 10, .85) 0%, rgba(8, 8, 10, .4) 35%, rgba(8, 8, 10, 0) 65%),
+        linear-gradient(to right, rgba(8, 8, 10, .45), rgba(8, 8, 10, 0) 55%);
+    }
+  }
+
+  .ps-hero-photos {
+    display: block;
+    position: absolute;
+    inset: 0;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 2.2s ease, transform 9s ease-out;
+
+      // The photo shown settles slowly as it fades in.
+      &.is-shown {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+
+  .ps-hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: min(56rem, 70vw);
+    padding: 0 6vw 13vh;
+
+    .title-assembly {
+      margin: 0;
+
+      h1.title {
+        margin: 0;
+        color: #fff;
+        font-family: expo-sans-pro, sans-serif;
+        font-weight: 400;
+        font-size: clamp(3.5rem, 8vw, 7.5rem);
+        line-height: .95;
+        letter-spacing: -.01em;
+        text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+      }
+
+      .breadcrumb {
+        margin-bottom: .5rem;
+
+        a, li::before { color: rgba(255, 255, 255, .75); }
+        a:hover { color: #fff; }
+      }
+    }
+
+    > p:not(.ps-meta), > div:not(.title-assembly) > p {
+      max-width: 40rem;
+      margin-top: 1.25rem;
+      color: rgba(255, 255, 255, .9);
+      font-size: 1.2rem;
+      line-height: 1.5;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
+    }
+
+    .subsections a { color: rgba(255, 255, 255, .85); }
+  }
+
+  // ---------------------------------------------------------- the stories
+  ul.ps-stories {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ps-story {
+    display: block;
+    position: relative;
+    height: 100svh;
+    min-height: 32rem;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    box-shadow: none;
+    background: $ink;
+    color: $text;
+
+    // A band of the header's color between one story and the next.
+    & + .ps-story { border-top: $rule-width solid $rule-color; }
+
+    // A shade over the photo's foot and left, for the text.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to top, rgba(8, 8, 10, .85) 0%, rgba(8, 8, 10, .45) 30%, rgba(8, 8, 10, 0) 58%),
+        linear-gradient(to right, rgba(8, 8, 10, .35), rgba(8, 8, 10, 0) 50%);
+    }
+
+    // The photo, a little taller than the window, drifts against the scroll (see --ps-drift in the script).
+    .card-image {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+
+      figure {
+        position: absolute;
+        inset: -7% 0;
+        padding: 0;
+        margin: 0;
+      }
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        transform: translate3d(0, calc(var(--ps-drift, 0) * 6%), 0);
+        will-change: transform;
+      }
+    }
+
+    // The story's text, rising into place as its photo takes the window.
+    .ps-panel {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      left: 6vw;
+      bottom: 12vh;
+      max-width: min(40rem, 52vw);
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition: opacity $reveal ease, transform $reveal ease;
+    }
+
+    &.is-current .ps-panel {
+      opacity: 1;
+      transform: none;
+    }
+
+    .card-header {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: none;
+
+      .card-header-title {
+        padding: 0;
+        color: #fff;
+
+        a { color: #fff; }
+        a:hover { color: $accent; }
+
+        .breadcrumb {
+          padding: 0 0 .35rem;
+          opacity: .75;
+        }
+
+        .title {
+          margin: 0;
+          font-family: expo-sans-pro, sans-serif;
+          font-weight: 400;
+          font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+          line-height: 1;
+          letter-spacing: -.01em;
+          text-shadow: 0 2px 20px rgba(0, 0, 0, .5);
+        }
+
+        // The date runs above the title (.ps-meta) instead.
+        .date { display: none; }
+      }
+    }
+
+    .card-content {
+      padding: 0;
+      margin-top: 1.1rem;
+      background: none;
+      font-size: 1.15rem;
+
+      .content {
+        margin: 0;
+        color: rgba(255, 255, 255, .9);
+      }
+
+      // A few lines of the summary, no more: the story itself is a click away.
+      .content > p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        margin: 0;
+        font-size: 1.15rem !important;
+        line-height: 1.5;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, .55);
+      }
+
+      .content > p ~ p { display: none; }
+
+      // The link to the story (or the trip's stories), as an amber-outlined pill that fills in on hover.
+      .read-more {
+        margin: 1.4rem 0 0;
+        text-align: left;
+        font-family: expo-sans-pro, sans-serif;
+        font-weight: 600;
+        font-size: .85rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+
+        a {
+          display: inline-block;
+          padding: .55rem 1.15rem .5rem;
+          border: 1.5px solid $accent;
+          border-radius: 999px;
+          background: rgba(10, 10, 12, .35);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          color: $accent;
+          transition: background .2s ease, color .2s ease;
+        }
+
+        a:hover, a:focus-visible {
+          background: $accent;
+          color: $ink;
+        }
+      }
+    }
+  }
+
+  // ---------------------------------------------------------- the rail
+  // A dot for each story down the window's left edge, the current one lit; each names its story on hover.
+  .ps-rail {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    position: fixed;
+    z-index: 650;
+    left: 1.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+
+    &.is-shown {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    a {
+      position: relative;
+      display: block;
+      width: 9px;
+      height: 9px;
+      border: 1.5px solid rgba(255, 255, 255, .7);
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(0, 0, 0, .5);
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+
+      &::after {
+        content: attr(title);
+        position: absolute;
+        left: 1.3rem;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: .25rem .55rem;
+        border-radius: 4px;
+        background: rgba(10, 10, 12, .75);
+        color: #fff;
+        font-family: expo-sans-pro, sans-serif;
+        font-size: .8rem;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+      }
+
+      &:hover::after, &:focus-visible::after { opacity: 1; }
+
+      &:hover { border-color: #fff; }
+
+      &.is-current {
+        background: $accent;
+        border-color: $accent;
+        transform: scale(1.3);
+      }
+    }
+  }
+
+  // The corner map keeps to the right, clear of the stories' text.
+  // It is always over a photo here, so it dims less than the theme's corner map does over one.
+  .es-track-widget.is-corner {
+    left: auto;
+    right: 16px;
+
+    &.over-photo:not(:hover):not(:focus-within) { opacity: .57; }
+  }
+}
+
+@keyframes ps-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(.4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-photo-section {
+    .ps-next { animation: none; }
+    .ps-hero-photos img, .ps-story .ps-panel { transition: none; }
+  }
+}
