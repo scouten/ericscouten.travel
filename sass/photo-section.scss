@@ -25,7 +25,7 @@ $rule-width: 6px;
   .card-content { order: 3; }
 }
 
-.ps-meta, .ps-next { display: none; }
+.ps-meta, .ps-next, .ps-summary { display: none; }
 
 // ------------------------------------------------------------ the photo-forward layout (wide screens)
 .es-photo-section {
@@ -178,6 +178,8 @@ $rule-width: 6px;
     }
 
     .subsections a { color: rgba(255, 255, 255, .85); }
+
+    .ps-summary { display: block; }
   }
 
   // ---------------------------------------------------------- the stories

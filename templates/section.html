@@ -51,6 +51,11 @@
 {%- set trip_dates = to_date -%}
 {%- endif -%}
 {%- endif %}
+{%- if is_trip and not section.content | trim and first_day.summary %}
+{#- A trip with no words of its own opens on its first day's summary, as its card on its year's page does. The
+    small-screen layout leaves it out, as it does the rest of the opening's extras. #}
+<div class="ps-summary">{{ first_day.summary | safe }}</div>
+{%- endif %}
 <script src="/photo-section.js"
   data-noun="{% if is_trip %}travel story{% else %}trip{% endif %}"
   {%- if trip_dates %}
