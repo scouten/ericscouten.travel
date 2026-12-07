@@ -7,7 +7,8 @@ aliases = ["log"]
 hide_date = true
 hide_from_section = true
 country_map = true
-cover_abs = "/countries/es-3359-003.jpg"
+cover = "es-3359-003"
+cover_cdn_key = "img/v1/2016/11/es-3359-003"
 +++
 
 I'll admit it. I'm a travel addict.
