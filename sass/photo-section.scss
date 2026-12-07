@@ -127,11 +127,14 @@ $rule-width: 6px;
       object-fit: cover;
       opacity: 0;
       transform: scale(1.06);
-      transition: opacity 2.2s ease, transform 9s ease-out;
+
+      // The photo going out holds its scale as it fades, and only resets once it's out of sight.
+      transition: opacity 2.2s ease, transform 0s linear 2.2s;
 
       // The photo shown settles slowly as it fades in.
       &.is-shown {
         opacity: 1;
+        transition: opacity 2.2s ease, transform 9s ease-out;
         transform: scale(1);
       }
     }

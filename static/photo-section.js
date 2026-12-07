@@ -122,9 +122,21 @@
     fullSize(img, c.base, c.fallback);
     img.src = c.base + '-1500w.jpg';
     if (i > 0) img.loading = 'lazy';
-    if (i === 0) img.classList.add('is-shown');
     stage.append(img);
   });
+
+  // The first photo, too, fades in and settles once it has loaded, as the rest do in turn.
+  const first = stage.firstElementChild;
+
+  if (first) {
+    const show = () => requestAnimationFrame(() => requestAnimationFrame(() => first.classList.add('is-shown')));
+
+    if (first.complete && first.naturalWidth) {
+      show();
+    } else {
+      first.addEventListener('load', show, { once: true });
+    }
+  }
   if (!covers.length) hero.classList.add('ps-no-photo');
 
   const intro = document.createElement('div');
