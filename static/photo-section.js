@@ -100,9 +100,9 @@
   });
 
   // ------------------------------------------------------------ the opening
-  // The section's title, breadcrumbs, and introduction open the page over the stories' covers, in turn. (The
-  // section's own cover, if it has one, is for its social preview.) With the site's introduction above it, the
-  // opening fills the rest of the first window.
+  // The section's title, breadcrumbs, and introduction open the page over its own cover, if it has one, and then
+  // the stories' covers in turn. With the site's introduction above it, the opening fills the rest of the first
+  // window.
   const hero = document.createElement('div');
   hero.className = 'ps-hero';
   const stage = document.createElement('div');
@@ -110,6 +110,12 @@
   stage.setAttribute('aria-hidden', 'true');
 
   const covers = cards.map(c => coverOf(c.querySelector('.card-image img'))).filter(Boolean);
+  const own = me.dataset.cover;
+
+  if (own) {
+    const fallback = own.replace(/[^/]+$/, id => 'cover-' + id + '-1000w.jpg');
+    covers.splice(0, covers.length, { base: own, fallback }, ...covers.filter(c => c.base !== own));
+  }
   covers.forEach((c, i) => {
     const img = document.createElement('img');
     img.alt = '';
@@ -155,7 +161,7 @@
   }
   addEventListener('resize', () => { if (WIDE.matches) fitHero(); });
 
-  // The opening shows the stories' covers in turn.
+  // The opening shows its covers in turn.
   if (covers.length > 1 && !RM.matches) {
     const shots = [...stage.children];
     let at = 0;

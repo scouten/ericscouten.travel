@@ -28,7 +28,7 @@
 {%- endfor -%}
 {%- if photo_forward -%}
 {#- A trip (a section at least `section_chronological_depth` deep) lists its days; a year, its trips. The opening
-    shows the stories' covers in turn; the section's own cover stays in its social preview. -#}
+    shows the section's own cover first, when it has one, then the stories' covers in turn. -#}
 {%- set chrono_depth = config.extra | get(key="section_chronological_depth", default=0) -%}
 {%- set is_trip = chrono_depth > 0 and section.components | length >= chrono_depth -%}
 {#- A trip's dates, in the form the theme gives a trip's card on its year's page. -#}
@@ -55,6 +55,9 @@
   data-noun="{% if is_trip %}travel story{% else %}trip{% endif %}"
   {%- if trip_dates %}
   data-dates="{{ trip_dates }}"
+  {%- endif %}
+  {%- if section.extra.cover and section.extra.cover_cdn_key %}
+  data-cover="https://img.ericscouten.com/{{ section.extra.cover_cdn_key }}/{{ section.extra.cover }}"
   {%- endif %}></script>
 {%- endif -%}
 {%- endblock pages -%}
