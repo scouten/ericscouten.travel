@@ -1,4 +1,4 @@
-// The split layout (templates/split_page.html, static/split-page.js): the story's photos on a stage at the left of
+// The split layout (templates/page.html, static/split-page.js): the story's photos on a stage at the left of
 // the window, its text scrolling past on the right. Every rule here waits for the script to switch the layout on
 // with the `es-split` class, which it does only on a wide screen; otherwise the page is the regular one.
 

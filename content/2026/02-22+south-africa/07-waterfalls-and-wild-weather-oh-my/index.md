@@ -1,7 +1,6 @@
 +++
 title = "South Africa and Lesotho Day 7: Waterfalls and Wild Weather, Oh My!"
 date = 2026-03-01T18:49:45.219+02:00
-template = "split_page.html"
 updated = 2026-03-30T19:57:35-07:00
 
 [taxonomies]

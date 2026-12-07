@@ -1,7 +1,6 @@
 +++
 title = "South Africa and Lesotho Day 11: Penguins and Table Mountain"
 date = 2026-03-05T20:11:50+02:00
-template = "split_page.html"
 updated = 2026-04-14T21:24:31-07:00
 
 [taxonomies]

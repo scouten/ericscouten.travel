@@ -1,4 +1,4 @@
-// The split layout (templates/split_page.html): on a wide screen, the story's photos and videos hold still on a
+// The split layout (templates/page.html): on a wide screen, the story's photos and videos hold still on a
 // stage at the left of the window while its text scrolls past on the right.
 //
 // The top of the page reads as the regular page: the title, then the summary above `<!-- more -->` across the full

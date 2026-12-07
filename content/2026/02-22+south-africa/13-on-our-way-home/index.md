@@ -1,7 +1,6 @@
 +++
 title = "South Africa and Lesotho Day 13: On Our Way Home"
 date = 2026-03-07T21:06:35+01:00
-template = "split_page.html"
 updated = 2026-04-19T13:30:51-07:00
 
 [taxonomies]
