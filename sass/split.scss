@@ -20,7 +20,7 @@ $next-height: 4.5rem;
 .es-split {
   // The text column's width, and how far below the window's top the stage holds still: just clear of the site
   // header, which fades in over the top of the page as the reader scrolls.
-  --split-col: clamp(25rem, 33vw, 38rem);
+  --split-col: clamp(22rem, 26vw, 30rem);
   --split-top: 5.75rem;
 
   section.section { padding: 0 !important; }
