@@ -300,6 +300,175 @@
     });
   }
 
+  // ------------------------------------------------------------ the opening
+  // A page with more than one photo opens on them, in turn, filling what the site's introduction leaves of the
+  // first window: its cover first, then the photos in the story's order (videos stay in the story). The title, its
+  // breadcrumbs, and its date move over them; a labelled chevron leads on into the story. This mirrors the sections'
+  // opening (static/photo-section.js).
+  const me = document.currentScript;
+  const titleBox = page.querySelector(':scope > .title-assembly');
+  const CDN_PHOTO = /^https:\/\/img\.ericscouten\.com\/.+\/([^/]+)\/\1-\d+w\.jpg$/;
+
+  const shots = [];
+  const cover = me && me.dataset.cover;
+  const coverId = cover ? cover.split('/').pop() : null;
+  if (cover) {
+    shots.push({
+      srcset: [1000, 1500, 2400].map(w => cover + '-' + w + 'w.jpg ' + w + 'w').join(', '),
+      src: cover + '-1500w.jpg',
+      fallback: cover.replace(/[^/]+$/, id => 'cover-' + id + '-1000w.jpg'),
+    });
+  }
+
+  scenes.forEach(s => {
+    if (s.videoId) return;
+    const img = s.media.querySelector('img');
+    const m = img && CDN_PHOTO.exec(img.getAttribute('src') || '');
+    if (m && m[1] === coverId) return;
+    shots.push({ srcset: img.getAttribute('srcset') || '', src: img.getAttribute('src') });
+  });
+
+  const parts = titleBox ? [...titleBox.querySelectorAll(':scope > .breadcrumb, :scope > h1.title, :scope > .page-date')] : [];
+  const hero = shots.length > 1 && parts.length ? document.createElement('div') : null;
+  let heroText = null;
+
+  if (hero) {
+    hero.className = 'split-hero';
+    const photos = document.createElement('div');
+    photos.className = 'split-hero-photos';
+    photos.setAttribute('aria-hidden', 'true');
+
+    shots.forEach((shot, i) => {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      if (shot.srcset) img.srcset = shot.srcset;
+      img.sizes = '100vw';
+
+      // A cover cut from a photo that has no full-size versions falls back to its own crop.
+      if (shot.fallback) {
+        img.addEventListener('error', () => {
+          if (!img.srcset) return;
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          img.src = shot.fallback;
+        }, { once: true });
+      }
+
+      img.src = shot.src;
+      if (i > 0) img.loading = 'lazy';
+      photos.appendChild(img);
+    });
+
+    heroText = document.createElement('div');
+    heroText.className = 'split-hero-text';
+
+    const onward = document.createElement('button');
+    onward.type = 'button';
+    onward.className = 'split-hero-more';
+    onward.innerHTML = '<span>Read more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+    onward.addEventListener('click', () => {
+      story.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    hero.append(photos, heroText, onward);
+    page.insertBefore(hero, titleBox);
+
+    // The first photo fades in and settles once it has loaded, as the rest do in turn.
+    const first = photos.firstElementChild;
+    const showFirst = () => requestAnimationFrame(() => requestAnimationFrame(() => first.classList.add('is-shown')));
+
+    if (first.complete && first.naturalWidth) {
+      showFirst();
+    } else {
+      first.addEventListener('load', showFirst, { once: true });
+    }
+
+    if (!reduceMotion.matches) {
+      const imgs = [...photos.children];
+      let at = 0;
+      setInterval(() => {
+        if (document.hidden || !root.classList.contains('es-split') || hero.getBoundingClientRect().bottom < 0) return;
+        const next = (at + 1) % imgs.length;
+        imgs[next].loading = 'eager';
+        imgs[at].classList.remove('is-shown');
+        imgs[next].classList.add('is-shown');
+        at = next;
+      }, 6000);
+    }
+
+    // A big title's first letter sits visibly in from the smaller lines beside it, by the space Expo Sans builds in
+    // before it; the title moves left by that space (the table is photo-section.js's, measured from the font).
+    const LEAD = {
+      A: .009, B: .103, C: .055, D: .103, E: .103, F: .103, G: .055, H: .103, I: .103, J: .003, K: .103, L: .103,
+      M: .059, N: .103, O: .055, P: .103, Q: .055, R: .103, S: .031, T: .009, U: .103, V: .024, W: .023, X: .017,
+      Y: .005, Z: .036, 0: .037, 1: .057, 2: .043, 3: .037, 4: .02, 5: .039, 6: .043, 7: .027, 8: .041, 9: .038,
+    };
+    const h1 = parts.find(el => el.matches('h1'));
+    const lead = h1 && LEAD[h1.textContent.trim().charAt(0)];
+    if (lead) h1.style.setProperty('--split-lead', lead);
+  }
+
+  // In the split layout, the opening carries the top of the page: the breadcrumbs, the date (above the title, as in
+  // the sections' stories), the title, the places the page is tagged with, and the summary, unless the summary has
+  // a photo of its own. The page's other notes (when it was added to the site) follow the story. Outside
+  // the split layout, all of it goes back where the regular page has it.
+  const notes = titleBox && titleBox.querySelector(':scope > ul.page_meta');
+  const places = notes && notes.querySelector(':scope > li.countries_and_states');
+  const summary = intro.length && intro.every(el => !isMedia(el) && !el.querySelector('img, video')) ? intro : [];
+
+  let placesList = null, summaryBox = null, notesBox = null;
+
+  if (hero) {
+    placesList = document.createElement('ul');
+    placesList.className = 'split-hero-places';
+    summaryBox = document.createElement('div');
+    summaryBox.className = 'split-hero-summary';
+    notesBox = document.createElement('div');
+    notesBox.className = 'split-notes';
+  }
+
+  function placeTitle(onHero) {
+    if (!hero) return;
+
+    if (onHero) {
+      ['.breadcrumb', '.page-date', 'h1.title'].forEach(sel => {
+        const el = parts.find(p => p.matches(sel));
+        if (el) heroText.appendChild(el);
+      });
+
+      if (places) {
+        placesList.appendChild(places);
+        heroText.appendChild(placesList);
+      }
+
+      if (summary.length) {
+        summaryBox.append(...summary);
+        heroText.appendChild(summaryBox);
+      }
+
+      if (notes) {
+        notesBox.appendChild(notes);
+        story.after(notesBox);
+      }
+
+      const top = hero.getBoundingClientRect().top + scrollY;
+      hero.style.setProperty('--split-hero-height', Math.max(innerHeight - top, innerHeight * 0.6) + 'px');
+    } else {
+      titleBox.prepend(...parts);
+
+      if (notes) {
+        if (places) notes.appendChild(places);
+        titleBox.appendChild(notes);
+      }
+
+      if (summary.length) content.prepend(...summary);
+      placesList.remove();
+      summaryBox.remove();
+      notesBox.remove();
+    }
+  }
+
   // ------------------------------------------------------------ switching the layout on and off
   let videosReady = document.readyState !== 'loading';
 
@@ -343,6 +512,8 @@
     root.classList.toggle('es-split', on);
     if (!on) root.classList.remove('es-split-pinned');
     if (!on) root.classList.remove('es-split-engaged', 'es-split-last');
+    root.classList.toggle('es-split-opening', on && !!hero);
+    placeTitle(on);
     placeVideos(on);
     pace();
     if (on) {
@@ -376,6 +547,7 @@
   addEventListener('resize', () => {
     onScroll();
     repace();
+    if (root.classList.contains('es-split')) placeTitle(true);
   });
 
   // The text's height settles once its web fonts have loaded.

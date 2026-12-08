@@ -12,7 +12,7 @@ $next-background: $rule-color;  // The next-story link's ground: the dividers' (
 $next-background-hover: #1c1c21;
 $next-height: 4.5rem;
 
-#split-stage, .split-stage-track, .split-rule, .split-tail, .split-next { display: none; }
+#split-stage, .split-stage-track, .split-rule, .split-tail, .split-next, .split-hero { display: none; }
 
 // Outside the split layout, the story's box is transparent to the page's layout.
 .split-story { display: contents; }
@@ -27,7 +27,7 @@ $next-height: 4.5rem;
 
   // Everything outside the story (the title above it; the map's own slot, the end mark, the links to the next and
   // previous pages, and the comments below it) runs the full width, as on the regular page, with its gutter.
-  .page > :not(.split-story) {
+  .page > :not(.split-story):not(.split-hero) {
     margin-left: 1rem;
     margin-right: 1rem;
   }
@@ -398,4 +398,228 @@ $next-height: 4.5rem;
   width: $rule-width;
   background: $rule-color;
   pointer-events: none;
+}
+
+// ------------------------------------------------------------ the opening
+// A page with more than one photo opens on them in turn, full bleed under its title (see the script), as the
+// sections do (sass/photo-section.scss).
+$opening-ink: #0b0b0d;
+$opening-text: #f3f3f5;
+
+.es-split-opening {
+  // The opening meets the site's introduction with no gap.
+  .page { padding-top: 0; }
+
+  // The opening's text and its "Read more" stack at its foot. It clips its photos without becoming a scroll box of
+  // its own, which would hold the sticky "Read more" to it rather than to the window.
+  .split-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    min-height: max(var(--split-hero-height, 100svh), 28rem);
+    overflow: clip;
+    background: $opening-ink;
+    color: $opening-text;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to top, rgba(8, 8, 10, .85) 0%, rgba(8, 8, 10, .4) 35%, rgba(8, 8, 10, 0) 65%),
+        linear-gradient(to right, rgba(8, 8, 10, .45), rgba(8, 8, 10, 0) 55%);
+    }
+  }
+
+  .split-hero-photos {
+    position: absolute;
+    inset: 0;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+
+      // The photo going out holds its scale as it fades, and only resets once it's out of sight.
+      transition: opacity 2.2s ease, transform 0s linear 2.2s;
+
+      // The photo shown settles slowly as it fades in.
+      &.is-shown {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 2.2s ease, transform 9s ease-out;
+      }
+    }
+  }
+
+  .split-hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: min(60rem, 75vw);
+    align-self: flex-start;
+    padding: 4rem 6vw 2.5rem;
+
+    .breadcrumb {
+      margin-bottom: 1.25rem;
+
+      a, li::before { color: rgba(255, 255, 255, .75); }
+      a:hover { color: #fff; }
+    }
+
+    // The date runs above the title, in the map's amber, as in the sections' stories.
+    .page-date {
+      margin: 0 0 .6rem;
+      color: $chip-accent;
+      font-size: .8rem !important;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+
+      .date {
+        color: inherit;
+        font-weight: 600;
+      }
+    }
+
+    h1.title {
+      margin: 0;
+
+      // The shift for the first letter's built-in space (see the script) moves the title, not its box.
+      position: relative;
+      left: calc(var(--split-lead, 0) * -1em);
+
+      color: #fff;
+      font-family: expo-sans-pro, sans-serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 6vw, 6rem);
+      line-height: 1;
+      letter-spacing: -.01em;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+    }
+
+    // The places the page is tagged with, under the title.
+    .split-hero-places {
+      margin: 1rem 0 0;
+
+      li {
+        margin: 0;
+        list-style: none;
+      }
+
+      a { color: rgba(255, 255, 255, .85); }
+      a:hover { color: #fff; }
+    }
+
+    // The summary, the text above the page's "more" marker.
+    .split-hero-summary {
+      max-width: 42rem;
+      margin-top: 1.5rem;
+
+      > * {
+        margin: 0 0 .8rem;
+        color: rgba(255, 255, 255, .92);
+        font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+        line-height: 1.45;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, .55);
+      }
+
+      a { color: $chip-accent; }
+    }
+  }
+
+  // The way on into the story: a chevron with its words, bobbing gently at the foot of the opening. When the
+  // opening's text runs past the window, it holds at the foot of the window until the opening's end comes up.
+  .split-hero-more {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: .5rem;
+    position: sticky;
+    z-index: 3;
+    bottom: 2rem;
+    margin-bottom: 2rem;
+    padding: .6rem 1rem .6rem 1.3rem;
+    border: 1.5px solid rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    font-family: expo-sans-pro, sans-serif;
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    animation: split-bob 2.6s ease-in-out infinite;
+    transition: background .2s ease, border-color .2s ease;
+
+    svg {
+      width: 1.2rem;
+      height: 1.2rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover, &:focus-visible {
+      background: rgba(255, 255, 255, .16);
+      border-color: #fff;
+      animation-play-state: paused;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $chip-accent;
+      outline-offset: 3px;
+    }
+  }
+
+  // The opening carries everything the title's box held but the page's notes, which follow the story.
+  .page > .title-assembly { display: none; }
+
+  // The summary's larger type (the theme gives it to the story's first paragraph) went with it to the opening, so
+  // the text column's first paragraph reads like the rest.
+  #es-content > p:first-of-type { font-size: inherit; }
+
+  // "Read more" brings the story up to where its stage holds still.
+  .split-story { scroll-margin-top: var(--split-top); }
+
+  .split-notes {
+    max-width: 40rem;
+    margin: 2rem auto 0 !important;
+    font-family: expo-sans-pro, sans-serif;
+    font-size: .8rem;
+    color: #999;
+
+    ul.page_meta {
+      margin: 0;
+
+      li {
+        margin: .25em 0;
+        list-style: none;
+      }
+    }
+  }
+}
+
+@keyframes split-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(.4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-split-opening {
+    .split-hero-more { animation: none; }
+    .split-hero-photos img { transition: none; }
+  }
 }

@@ -29,8 +29,9 @@
   The split layout, on every page that follows its track on the new map (the old map's pages keep the regular
   layout; their maps don't fit it). A page can opt out with `split = false` under `[extra]`.
 
-  On a wide screen (a laptop, or an iPad held sideways), the top of the page reads as the regular page: the title,
-  then the summary above `<!-- more -->`. Below that, the story's photos and videos hold still on a stage that fills
+  On a wide screen (a laptop, or an iPad held sideways), a page with more than one photo opens on them in turn,
+  full bleed, its cover first, under its title. Then the page reads as the regular page: the title (when there is
+  no opening), then the summary above `<!-- more -->`. Below that, the story's photos and videos hold still on a stage that fills
   the left of the window while the text scrolls past in a column on the right. The stage shows the photo that the
   text in view is leading up to, and the corner map sits at the foot of the text column, clear of the stage.
   Narrower screens, and browsers without JavaScript, get the usual page unchanged.
@@ -66,7 +67,10 @@
 {%- endif %}
 <a id="split-next" class="split-next" href="{{ next_story.permalink | safe }}"><span class="split-next-text"><span class="split-next-label">{{ next_label }}:</span> {{ next_story.title }}</span><span class="split-next-arrow" aria-hidden="true">&rarr;</span></a>
 {%- endif %}
-<script src="/split-page.js"></script>
+{#- The page's cover leads the photos in its opening (see static/split-page.js). #}
+<script src="/split-page.js"
+  {%- if page.extra.cover and page.extra.cover_cdn_key %} data-cover="https://img.ericscouten.com/{{ page.extra.cover_cdn_key }}/{{ page.extra.cover }}"{% endif -%}
+></script>
 {%- endif -%}
 {{ super() }}
 {%- endblock after_content -%}
