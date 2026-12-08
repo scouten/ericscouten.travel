@@ -18,12 +18,15 @@ $next-height: 4.5rem;
 .split-story { display: contents; }
 
 .es-split {
-  // The text column's width, and how far below the window's top the stage holds still: just clear of the site
-  // header, which fades in over the top of the page as the reader scrolls.
+  // The text column's width, and how far below the window's top the stage holds still: just clear of the site's
+  // fixed header.
   --split-col: clamp(22rem, 26vw, 30rem);
   --split-top: 5.75rem;
 
   section.section { padding: 0 !important; }
+
+  // Without an opening to run under it, the page starts below the site's fixed header, as the theme's pages do.
+  &:not(.es-split-opening) section.section { padding-top: 5rem !important; }
 
   // Everything outside the story (the title above it; the map's own slot, the end mark, the links to the next and
   // previous pages, and the comments below it) runs the full width, as on the regular page, with its gutter.
@@ -407,7 +410,7 @@ $opening-ink: #0b0b0d;
 $opening-text: #f3f3f5;
 
 .es-split-opening {
-  // The opening meets the site's introduction with no gap.
+  // The opening starts at the window's top, under the site's header.
   .page { padding-top: 0; }
 
   // The opening's text and its "Read more" stack at its foot. It clips its photos without becoming a scroll box of

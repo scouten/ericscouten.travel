@@ -301,10 +301,10 @@
   }
 
   // ------------------------------------------------------------ the opening
-  // A page with more than one photo opens on them, in turn, filling what the site's introduction leaves of the
-  // first window: its cover first, then the photos in the story's order (videos stay in the story). The title, its
-  // breadcrumbs, and its date move over them; a labelled chevron leads on into the story. This mirrors the sections'
-  // opening (static/photo-section.js).
+  // A page with more than one photo opens on them, in turn, filling the first window under the site's header: its
+  // cover first, then the photos in the story's order (videos stay in the story). The title, its breadcrumbs, and
+  // its date move over them; a labelled chevron leads on into the story. This mirrors the sections' opening
+  // (static/photo-section.js).
   const me = document.currentScript;
   const titleBox = page.querySelector(':scope > .title-assembly');
   const CDN_PHOTO = /^https:\/\/img\.ericscouten\.com\/.+\/([^/]+)\/\1-\d+w\.jpg$/;

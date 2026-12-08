@@ -101,8 +101,7 @@
 
   // ------------------------------------------------------------ the opening
   // The section's title, breadcrumbs, and introduction open the page over its own cover, if it has one, and then
-  // the stories' covers in turn. With the site's introduction above it, the opening fills the rest of the first
-  // window.
+  // the stories' covers in turn. The opening fills the first window, running on up under the site's header.
   const hero = document.createElement('div');
   hero.className = 'ps-hero';
   const stage = document.createElement('div');
@@ -176,7 +175,7 @@
   hero.append(stage, intro, onward);
   list.before(hero);
 
-  // The opening fills what the site's introduction leaves of the first window.
+  // The opening fills the window below wherever it starts.
   function fitHero() {
     const top = hero.getBoundingClientRect().top + scrollY;
     hero.style.setProperty('--ps-hero-height', Math.max(innerHeight - top, innerHeight * 0.6) + 'px');
