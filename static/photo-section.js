@@ -150,20 +150,30 @@
     intro.append(el);
   });
 
-  // The trip's dates and its count of stories (or the year's count of trips) run just above the title, below the
-  // breadcrumbs.
-  const count = document.createElement('p');
-  count.className = 'ps-meta';
-  count.textContent = (me.dataset.dates ? me.dataset.dates + ' · ' : '') + plural(cards.length);
+  // A trip's dates run just above the title, below the breadcrumbs.
   const heading = title && [...title.children].find(el => el.matches('h1') || el.querySelector('h1'));
 
-  if (heading) {
-    heading.before(count);
-  } else {
-    intro.prepend(count);
+  if (me.dataset.dates) {
+    const dates = document.createElement('p');
+    dates.className = 'ps-meta';
+    dates.textContent = me.dataset.dates;
+
+    if (heading) {
+      heading.before(dates);
+    } else {
+      intro.prepend(dates);
+    }
   }
 
-  hero.append(stage, intro, chevron('Next: ' + (cards[0].dataset.title || 'the first story'), () => go(cards[0])));
+  // The way on to the stories: a pill that counts them ("3 travel stories", "6 trips"), with a chevron.
+  const onward = document.createElement('button');
+  onward.type = 'button';
+  onward.className = 'ps-hero-more';
+  onward.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+  onward.firstChild.textContent = plural(cards.length);
+  onward.addEventListener('click', () => go(cards[0]));
+
+  hero.append(stage, intro, onward);
   list.before(hero);
 
   // The opening fills what the site's introduction leaves of the first window.

@@ -25,7 +25,7 @@ $rule-width: 6px;
   .card-content { order: 3; }
 }
 
-.ps-meta, .ps-next, .ps-summary { display: none; }
+.ps-meta, .ps-next, .ps-hero-more, .ps-summary { display: none; }
 
 // ------------------------------------------------------------ the photo-forward layout (wide screens)
 .es-photo-section {
@@ -90,14 +90,16 @@ $rule-width: 6px;
 
   // ---------------------------------------------------------- the opening
   // The section's title over its cover (or its stories' covers, in turn), filling what the site's introduction
-  // leaves of the first window.
+  // leaves of the first window. Its text and the pill that leads on to its stories stack at its foot. It clips its
+  // photos without becoming a scroll box of its own, which would hold the sticky pill to it rather than to the
+  // window.
   .ps-hero {
     position: relative;
     display: flex;
-    align-items: flex-end;
-    height: var(--ps-hero-height, 100svh);
-    min-height: 28rem;
-    overflow: hidden;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: max(var(--ps-hero-height, 100svh), 28rem);
+    overflow: clip;
     background: $ink;
     color: $text;
 
@@ -143,8 +145,9 @@ $rule-width: 6px;
   .ps-hero-text {
     position: relative;
     z-index: 2;
+    align-self: flex-start;
     max-width: min(56rem, 70vw);
-    padding: 0 6vw 13vh;
+    padding: 4rem 6vw 2.5rem;
 
     .title-assembly {
       margin: 0;
@@ -169,23 +172,75 @@ $rule-width: 6px;
       .breadcrumb {
         margin-bottom: .5rem;
 
+        // The theme indents a section's lists; the breadcrumbs start in line with the text below them.
+        ul { margin: 0; }
+
         a, li::before { color: rgba(255, 255, 255, .75); }
         a:hover { color: #fff; }
       }
     }
 
     > p:not(.ps-meta), > div:not(.title-assembly) > p {
-      max-width: 40rem;
+      max-width: 42rem;
       margin-top: 1.25rem;
-      color: rgba(255, 255, 255, .9);
-      font-size: 1.2rem;
-      line-height: 1.5;
+      color: rgba(255, 255, 255, .92);
+      font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+      line-height: 1.45;
       text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
     }
 
     .subsections a { color: rgba(255, 255, 255, .85); }
 
     .ps-summary { display: block; }
+  }
+
+  // The way on to the stories, counting them, bobbing gently at the foot of the opening. When the opening's text
+  // runs past the window, it holds at the foot of the window until the opening's end comes up.
+  .ps-hero-more {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: .5rem;
+    position: sticky;
+    z-index: 3;
+    bottom: 2rem;
+    margin-bottom: 2rem;
+    padding: .6rem 1rem .6rem 1.3rem;
+    border: 1.5px solid rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    font-family: expo-sans-pro, sans-serif;
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    animation: ps-bob 2.6s ease-in-out infinite;
+    transition: background .2s ease, border-color .2s ease;
+
+    svg {
+      width: 1.2rem;
+      height: 1.2rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover, &:focus-visible {
+      background: rgba(255, 255, 255, .16);
+      border-color: #fff;
+      animation-play-state: paused;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 3px;
+    }
   }
 
   // ---------------------------------------------------------- the stories
@@ -438,7 +493,7 @@ $rule-width: 6px;
 
 @media (prefers-reduced-motion: reduce) {
   .es-photo-section {
-    .ps-next { animation: none; }
+    .ps-next, .ps-hero-more { animation: none; }
     .ps-hero-photos img, .ps-story .ps-panel { transition: none; }
   }
 }
