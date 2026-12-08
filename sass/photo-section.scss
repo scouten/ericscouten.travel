@@ -355,6 +355,7 @@ $rule-width: 6px;
         a:hover, a:focus-visible {
           background: $accent;
           color: $ink;
+          text-decoration: none;
         }
       }
     }
