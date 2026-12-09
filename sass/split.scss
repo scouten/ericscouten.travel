@@ -122,8 +122,10 @@ $next-height: 4.5rem;
 
   // The label and the title share one line of text, so they share its baseline; only that line and the arrow are
   // centered in the bar.
+  // The label, title, and arrow sit centered under the photo.
   .split-next-text {
     min-width: 0;
+    margin-left: auto;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -141,8 +143,8 @@ $next-height: 4.5rem;
   }
 
   .split-next-arrow {
-    margin-left: auto;
-    padding-left: 1rem;
+    margin-right: auto;
+    padding-left: .4rem;
     color: $chip-accent;
     font-size: 1.4em;
     line-height: 1;
@@ -719,6 +721,15 @@ $opening-text: #f3f3f5;
   #es-content > .split-first { margin-top: 75vh; }
 
   .split-next { z-index: 4; }
+
+  // The photo is centered in the whole window, and the link's bar stops at the map, so the bar keeps room for the
+  // map's width at its left to center the link under the photo. Where that's too tight, the room gives way first,
+  // and the link moves over against the map.
+  .split-next::before {
+    content: '';
+    flex: 0 1000 var(--split-col);
+    margin-right: -.6rem;  // Less the bar's gap.
+  }
 
   // Room after the story's text for its last photo to hold the whole window a while (`LAST_LINGER` in the script)
   // and then to make room for the link to the next story, before the stage scrolls away.
