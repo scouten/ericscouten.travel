@@ -60,6 +60,16 @@
   const section = list.parentElement;
   list.classList.add('ps-stories');
 
+  // Every story's photo sits on the screen (behind the page, until its turn), so the browser's own lazy loading
+  // would fetch them all at once. Past the first two, each waits for its story to come near (see `update`).
+  const wakes = new Map();
+  const wake = card => {
+    const fn = wakes.get(card);
+    if (!fn) return;
+    wakes.delete(card);
+    fn();
+  };
+
   cards.forEach((card, i) => {
     card.classList.add('ps-story');
     const header = card.querySelector('.card-header');
@@ -67,9 +77,20 @@
     const img = card.querySelector('.card-image img');
     if (img) {
       const cover = coverOf(img);
-      if (cover) fullSize(img, cover.base, cover.fallback);
+      const src = img.getAttribute('src');
       img.decoding = 'async';
-      if (i > 1) img.loading = 'lazy';
+      const load = () => {
+        if (cover) fullSize(img, cover.base, cover.fallback);
+        if (src && !img.getAttribute('src')) img.src = src;
+      };
+
+      if (i > 1) {
+        img.loading = 'lazy';
+        img.removeAttribute('src');
+        wakes.set(card, load);
+      } else {
+        load();
+      }
     } else {
       card.classList.add('ps-no-photo');
     }
@@ -97,6 +118,12 @@
 
     const next = cards[i + 1];
     if (next) card.append(chevron('Next: ' + (next.dataset.title || 'the next story'), () => go(next)));
+
+    // The story's photo, text, and chevron fill the screen behind the page (see `.ps-frame`).
+    const frame = document.createElement('div');
+    frame.className = 'ps-frame';
+    frame.append(...card.childNodes);
+    card.append(frame);
   });
 
   // ------------------------------------------------------------ the opening
@@ -213,27 +240,38 @@
   document.body.append(rail);
 
   // ------------------------------------------------------------ while scrolling
-  // The story whose photo holds the middle of the window is current: its text rises into place, its dot lights,
-  // and its photo drifts a little slower than the page, for depth.
+  // The story that holds the middle of the window is current: its text rises into place and its dot lights. Its
+  // photo is on show from then until the next story takes the middle; before the first story, the first photo
+  // waits under the opening, and past the last, the last photo stays under the page's foot (whose arrival puts the
+  // last story's text away). Each photo drifts a little as its story passes, for depth.
+  let foot = null;  // Not yet parsed when this script runs.
   let ticking = false;
   function update() {
     ticking = false;
     if (!WIDE.matches) return;
     const h = innerHeight;
     let current = -1;
+    let pictured = 0;
     cards.forEach((card, i) => {
       const r = card.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > h) return;
+      if (r.top <= h * 0.5) pictured = i;
       if (r.top <= h * 0.5 && r.bottom > h * 0.5) current = i;
+      if (r.top < 2 * h && r.bottom > -h) wake(card);
+      if (r.bottom < -h || r.top > 2 * h) return;
 
-      // From -1 (the photo's foot entering below) to 1 (its head leaving above).
+      // From -1 (the story's foot entering below) to 1 (its head leaving above).
       const p = Math.max(-1, Math.min(1, (h / 2 - (r.top + r.height / 2)) / ((h + r.height) / 2)));
       card.style.setProperty('--ps-drift', RM.matches ? '0' : p.toFixed(4));
     });
+    foot = foot || document.querySelector('cta, footer');
+    if (foot && foot.getBoundingClientRect().top < h) current = -1;
+
     cards.forEach((card, i) => {
-      if (i === current) card.classList.add('is-current');
+      card.classList.toggle('is-pictured', i === pictured);
+      card.classList.toggle('is-current', i === current);
       dots[i].classList.toggle('is-current', i === current);
     });
+    wake(cards[pictured]);
     rail.classList.toggle('is-shown', current >= 0);
   }
   function onScroll() {
@@ -241,11 +279,14 @@
     ticking = true;
     requestAnimationFrame(update);
   }
+
   function apply() {
     root.classList.toggle('es-photo-section', WIDE.matches);
     if (WIDE.matches) {
       fitHero();
       update();
+    } else {
+      cards.forEach(wake);
     }
   }
   // A big title's first letter sits visibly in from the smaller lines beside it, by the space Expo Sans builds in

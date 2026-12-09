@@ -7,8 +7,7 @@ $ink: #0b0b0d;
 $accent: #f2a65a;  // The track map's traveled amber, as in the split layout.
 $text: #f3f3f5;
 $reveal: .9s;
-$rule-color: #111114;  // The header's color, as in the split layout's divider.
-$rule-width: 6px;
+$fade: .9s;  // How long one story's photo takes to cross-fade into the next.
 
 .ps-hero-photos, .ps-rail { display: none; }
 
@@ -19,7 +18,7 @@ $rule-width: 6px;
   display: flex;
   flex-direction: column;
 
-  .ps-panel { display: contents; }
+  .ps-frame, .ps-panel { display: contents; }
   .card-header { order: 1; }
   .card-image { order: 2; }
   .card-content { order: 3; }
@@ -95,6 +94,7 @@ $rule-width: 6px;
   // window.
   .ps-hero {
     position: relative;
+    z-index: 2;  // Over the stories' photos, which wait behind it to be uncovered.
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -250,20 +250,37 @@ $rule-width: 6px;
     padding: 0;
   }
 
+  // Each story takes a window's worth of scrolling, but its photo doesn't scroll: the photos fill the screen behind
+  // the page (`.ps-frame`), one at a time. When the next story's top crosses the middle of the window, its photo
+  // fades in over the last and its text rises into place. The opening scrolls up to uncover the first photo, and the
+  // page's foot scrolls up over the last.
   .ps-story {
     display: block;
-    position: relative;
-    height: 100svh;
-    min-height: 32rem;
+    position: static;
+    height: max(100svh, 32rem);
     margin: 0;
-    overflow: hidden;
     border-radius: 0;
     box-shadow: none;
-    background: $ink;
+    background: none;
     color: $text;
+  }
 
-    // A band of the header's color between one story and the next.
-    & + .ps-story { border-top: $rule-width solid $rule-color; }
+  // The last story runs half a window longer, so its text has as long on the screen as the others' before the page's
+  // foot comes up.
+  .ps-story:last-child { height: max(150svh, 48rem); }
+
+  // The photo on show sits over the rest and fades in; the one it replaces stays put underneath until it is covered,
+  // so the screen never dips between them.
+  .ps-frame {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: $ink;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0s linear $fade;
 
     // A shade over the photo's foot and left, for the text.
     &::after {
@@ -313,11 +330,6 @@ $rule-width: 6px;
       opacity: 0;
       transform: translateY(1.5rem);
       transition: opacity $reveal ease, transform $reveal ease;
-    }
-
-    &.is-current .ps-panel {
-      opacity: 1;
-      transform: none;
     }
 
     .card-header {
@@ -414,6 +426,36 @@ $rule-width: 6px;
         }
       }
     }
+  }
+
+  .ps-story.is-pictured .ps-frame {
+    z-index: 1;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity $fade ease;
+  }
+
+  .ps-story.is-current .ps-panel {
+    opacity: 1;
+    transform: none;
+  }
+
+  // The chevron to the next story comes and goes with its story's text.
+  .ps-story .ps-next {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $reveal ease, background .2s ease, border-color .2s ease;
+  }
+
+  .ps-story.is-current .ps-next {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // The page's foot scrolls up over the last story's photo.
+  cta, footer {
+    position: relative;
+    z-index: 2;
   }
 
   // ---------------------------------------------------------- the rail
