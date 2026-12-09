@@ -110,6 +110,14 @@
   const isDrawn = el => !el.matches('script, style, link, template');
   const isText = el => isDrawn(el) && el.textContent.trim() !== '';
 
+  // In full bleed, the story's text ends with a line that leads on down the page: to the day's map and to the
+  // comments (see `whenLoaded`, which drops either one the page doesn't have).
+  const closing = document.createElement('p');
+  closing.className = 'split-onward';
+  closing.innerHTML = '<a href="#map">Map of the day&nbsp;↓</a><span aria-hidden="true"> · </span>' +
+    '<a href="#comments">Comments&nbsp;↓</a>';
+  content.appendChild(closing);
+
   const children = Array.from(content.children);
   const more = content.querySelector('#continue-reading');
   const summaryEnd = more ? more.closest('#es-content > *') : null;
@@ -568,7 +576,7 @@
   window.esTrackMapCurrentPhoto = () => {
     if (!root.classList.contains('es-split')) return null;
     const k = sceneAtReadingLine();
-    return k < 0 ? null : scenes[k].media;
+    return k < 0 ? 'start' : scenes[k].media;  // At the opening, the whole day.
   };
 
   let ticking = false;
@@ -880,6 +888,19 @@
   function whenLoaded() {
     findLoggedVideos();
     watchStoryEnd();
+    linkOnward();
+  }
+
+  // The closing line's links, to the day's map and to the comments, if the page has them.
+  function linkOnward() {
+    const comments = document.querySelector('.comments');
+    if (comments && !comments.id) comments.id = 'comments';
+    closing.querySelectorAll('a').forEach(a => {
+      if (!document.getElementById(a.hash.slice(1))) a.remove();
+    });
+    const kept = closing.querySelectorAll('a').length;
+    if (kept < 2) closing.querySelector('span').remove();
+    if (!kept) closing.remove();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', whenLoaded, { once: true });
