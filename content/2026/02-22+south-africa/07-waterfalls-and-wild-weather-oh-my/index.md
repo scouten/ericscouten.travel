@@ -23,9 +23,9 @@ Our host informed us that we really _must_ see Maletsunyane Falls, about 60 km /
 
 Today's weather — during the drive, at least — was much nicer than yesterday's, so we stopped at a few places we had skipped before.
 
-{{ es_cdn_image(id = "lr-263-7192", cdn_version = "v1", cdn_key = "img/v1/2026/03/lr-263-7192", caption = "east of Matsaba, Lesotho", creator = "Lisa Rozmyn") }}
+Despite the sign, there were no curios to be found.
 
-There were no curios to be found.
+{{ es_cdn_image(id = "lr-263-7192", cdn_version = "v1", cdn_key = "img/v1/2026/03/lr-263-7192", caption = "east of Matsaba, Lesotho", creator = "Lisa Rozmyn") }}
 
 {{ es_cdn_image(id = "es-263-9197", cdn_version = "v1", cdn_key = "img/v1/2026/03/es-263-9197", caption = "east of Matsaba, Lesotho", alt = "A green mountainous landscape east of Matsaba, Lesotho, with rolling ridges and valleys partly lit by sun breaking through a dramatic, heavily clouded sky. Shrubby vegetation covers the foreground hillside under banks of grey and white cumulus clouds.") }}
 
@@ -47,7 +47,7 @@ Funny thing about that: Their card reader wasn't working, so it turned out that 
 
 {{ es_cdn_image(id = "es-263-9234", cdn_version = "v1", cdn_key = "img/v1/2026/03/es-263-9234", caption = "north of Semonkong, Lesotho") }}
 
-After a long and _very_ bumpy gravel road (reminiscent of some we found in Puerto Rico many years ago), we did make it to the waterfalls. It's hard to convey how large the falls are.
+After a long and _very_ bumpy gravel road (reminiscent of some we found in Puerto Rico some years ago), we did make it to the waterfalls. It's hard to convey how large the falls are.
 
 {{ es_cdn_image(id = "es-263-9223", cdn_version = "v1", cdn_key = "img/v1/2026/03/es-263-9223", caption = "Maletsunyane Falls, south of Semonkong, Lesotho", alt = "A tall waterfall plunges off the edge of a dark basalt cliff into a deep gorge, surrounded by rolling green highland plateaus under a dramatic sky of blue with sweeping white clouds. Reddish, grassy terrain lines the rocky escarpment in the foreground.") }}
 
@@ -75,7 +75,7 @@ We drove through the nearby town of Semonkong. On the south side was another vie
 
 {{ es_cdn_image(id = "lr-263-7251", cdn_version = "v1", cdn_key = "img/v1/2026/03/lr-263-7251", caption = "east of Mantsa, Lesotho", creator = "Lisa Rozmyn") }}
 
-We returned back to Casa Tumi in mid-afternoon. A couple hours later we were preparing for dinner. There was a thunderstorm and some rain, nothing too unusual. And then, very suddenly, the wind kicked up. If I were to guess, I'd say something like 100 km/h / 60 mph. The door blew in, things went flying everywhere, and then as suddenly as it started, it ended maybe a minute or two later.
+We returned back to Casa Tumi in mid-afternoon. A couple hours later we were preparing for dinner. There was a thunderstorm and some rain, nothing too unusual. And then — very suddenly — the wind kicked up. If I were to guess, I'd say something like 100 km/h / 60 mph. The door blew in, things went flying everywhere, and then as suddenly as it started, it ended maybe a minute or two later.
 
 Remember the [lawn chairs in front of our house](../06-lesothos-mountains/#es-262-9066) from yesterday? Blown away. We never found them.
 
