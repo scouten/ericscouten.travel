@@ -1,0 +1,10 @@
+{#-
+  The theme's base, plus the "follow along" prompt (templates/follow.html) on every page, in the regular layout and
+  the photo-forward ones alike. The theme's own templates extend "base.html", so they pick this one up too.
+-#}
+{% extends "zola-es-theme/templates/base.html" -%}
+
+{% block footer -%}
+{{ super() }}
+{%- include "follow.html" -%}
+{%- endblock footer -%}
