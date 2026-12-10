@@ -3,14 +3,32 @@
 # taken in the state, as its caption says. "none" leaves a state without a photo.
 
 alabama = "es-4521-048"         # Above Rainbow City.
+california = "es-4526-006"      # East of Fort Bragg.
+colorado = "es-4404-008"        # West of Meeker.
 connecticut = "es-4341-018p"    # Oyster River Beach, West Haven.
 delaware = "es-4647-120"        # Wilmington.
+georgia = "es-4502-010"         # East of Townsend.
+guam = "es-25c-8362"            # Ga’an Point, Hågat.
+idaho = "es-4104-062"           # West of Viola.
 illinois = "es-4647-012"        # Above Palos Park.
+louisiana = "es-4429-004"       # New Orleans.
 massachusetts = "none"          # Its one photo is an airport sign.
 michigan = "es-4658-035"        # Above Lake Michigan, near Macatawa.
+minnesota = "lr-227-2232"       # Tettegouche State Park.
+mississippi = "es-4521-053"     # Above Lula.
 missouri = "es-4598-003"        # Above Santa Fe.
+nevada = "es-4330-144"          # South of West Wendover.
+new-jersey = "es-258-6603"      # Ocean Grove.
+new-mexico = "es-4191-062p"     # West of Des Moines.
+new-york = "es-256-5130"        # Roosevelt Island.
 ohio = "none"                   # Its one photo is of an in-flight map.
 oklahoma = "es-4191-035"        # South of Boise City.
+oregon = "es-4644-110"          # State Route 3, north of Paradise.
 pennsylvania = "es-3785-023"    # Penn Square, Philadelphia.
+puerto-rico = "lr-21c-1182"     # Paseo del Morro, San Juan.
+south-carolina = "es-4520-071"  # Magnolia Plantation and Gardens, Charleston.
 texas = "es-4191-001p"          # Palo Duro Canyon State Park.
+utah = "es-4482-010"            # Alta.
+washington = "es-266-0856"      # Guillemot Cove Nature Reserve.
 west-virginia = "es-2350-102"   # Train Station, Harpers Ferry.
+wyoming = "es-1427-075"         # Mud Volcano Area, Yellowstone.
