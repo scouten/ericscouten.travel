@@ -1,0 +1,102 @@
+{#-
+  Pieces of the home page (templates/home.html). Each takes an entry's path: a trip's `_index.md`, or a page that
+  stands on its own (a day trip, filed directly under its year).
+-#}
+
+{#- The `[extra]` that holds the entry's cover, and the permalink a local (non-CDN) cover sits under, as
+    "path-of-the-page-or-section". A trip without a cover of its own borrows its first day's. -#}
+{%- macro cover_source(path) -%}
+{%- if path is ending_with("_index.md") -%}
+{%- set trip = get_section(path = path) -%}
+{%- if trip.extra.cover -%}{{ path }}{%- else -%}
+{%- set_global found = "" -%}
+{%- for day in trip.pages | reverse -%}
+{%- if not found and day.extra.cover and not day.extra.hide_from_section -%}{%- set_global found = day.relative_path -%}{%- endif -%}
+{%- endfor -%}
+{{ found }}
+{%- endif -%}
+{%- else -%}
+{%- set page = get_page(path = path) -%}
+{%- if page.extra.cover -%}{{ path }}{%- endif -%}
+{%- endif -%}
+{%- endmacro cover_source -%}
+
+{#- An `<img>` of the cover found at `source` (from `cover_source`). `full` asks for the whole photo the cover was
+    cropped from, at up to 2400 pixels, where the CDN has it; it falls back to the crop where it doesn't. -#}
+{%- macro cover_img(source, full, eager, class) -%}
+{%- if source is ending_with("_index.md") -%}{%- set src = get_section(path = source) -%}{%- else -%}{%- set src = get_page(path = source) -%}{%- endif -%}
+{%- set x = src.extra -%}
+{%- if x.cover_cdn_key -%}
+{%- set base = "https://img.ericscouten.com/" ~ x.cover_cdn_key ~ "/" -%}
+{%- set crop = base ~ "cover-" ~ x.cover ~ "-1000w.jpg" -%}
+{%- if full -%}
+<img class="{{ class }}" src="{{ base }}{{ x.cover }}-1500w.jpg" srcset="{{ base }}{{ x.cover }}-1000w.jpg 1000w, {{ base }}{{ x.cover }}-1500w.jpg 1500w, {{ base }}{{ x.cover }}-2400w.jpg 2400w" sizes="100vw" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='{{ crop }}'" alt="{{ x.cover_alt | default(value = src.title) }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+{%- else -%}
+<img class="{{ class }}" src="{{ crop }}" alt="{{ x.cover_alt | default(value = src.title) }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+{%- endif -%}
+{%- else -%}
+<img class="{{ class }}" src="{{ src.permalink | safe }}cover-{{ x.cover }}.jpg" alt="{{ x.cover_alt | default(value = src.title) }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+{%- endif -%}
+{%- endmacro cover_img -%}
+
+{#- When the entry happened, in the form the theme gives a trip's card. -#}
+{%- macro dates(path) -%}
+{%- if path is ending_with("_index.md") -%}
+{%- set trip = get_section(path = path) -%}
+{%- set_global days = [] -%}
+{%- for day in trip.pages -%}{%- if not day.extra.hide_from_section -%}{%- set_global days = days | concat(with = day) -%}{%- endif -%}{%- endfor -%}
+{%- set first_day = days | last -%}
+{%- set last_day = days | first -%}
+{%- set from_year = first_day.date | date(format = "%Y") -%}
+{%- set from_month = first_day.date | date(format = "%B") -%}
+{%- set from_day = first_day.date | date(format = "%-d") -%}
+{%- set to_date = last_day.date | date(format = "%-d %B %Y") -%}
+{%- if from_year != last_day.date | date(format = "%Y") -%}{{ from_day }} {{ from_month }} {{ from_year }} – {{ to_date }}
+{%- elif from_month != last_day.date | date(format = "%B") -%}{{ from_day }} {{ from_month }} – {{ to_date }}
+{%- elif from_day != last_day.date | date(format = "%-d") -%}{{ from_day }}–{{ to_date }}
+{%- else -%}{{ to_date }}{%- endif -%}
+{%- else -%}
+{%- set page = get_page(path = path) -%}{{ page.date | date(format = "%-d %B %Y") }}
+{%- endif -%}
+{%- endmacro dates -%}
+
+{#- How many stories the entry tells: "3 travel stories", or "1 travel story". -#}
+{%- macro count(path) -%}
+{%- if path is ending_with("_index.md") -%}
+{%- set trip = get_section(path = path) -%}
+{%- set_global n = 0 -%}
+{%- for day in trip.pages -%}{%- if not day.extra.hide_from_section -%}{%- set_global n = n + 1 -%}{%- endif -%}{%- endfor -%}
+{%- else -%}{%- set n = 1 -%}{%- endif -%}
+{{ n }} travel stor{% if n == 1 %}y{% else %}ies{% endif %}
+{%- endmacro count -%}
+
+{%- macro title(path) -%}
+{%- if path is ending_with("_index.md") -%}{%- set e = get_section(path = path) -%}{%- else -%}{%- set e = get_page(path = path) -%}{%- endif -%}{{ e.title }}
+{%- endmacro title -%}
+
+{%- macro url(path) -%}
+{%- if path is ending_with("_index.md") -%}{%- set e = get_section(path = path) -%}{%- else -%}{%- set e = get_page(path = path) -%}{%- endif -%}{{ e.permalink | safe }}
+{%- endmacro url -%}
+
+{#- The entry's few lines: a trip's own words, or its first day's summary. -#}
+{%- macro summary(path) -%}
+{%- if path is ending_with("_index.md") -%}
+{%- set trip = get_section(path = path) -%}
+{%- if trip.content | trim -%}{{ trip.content | safe }}{%- else -%}
+{%- set first = trip.pages | last -%}{{ first.summary | default(value = "") | safe }}
+{%- endif -%}
+{%- else -%}{%- set page = get_page(path = path) -%}{{ page.summary | default(value = "") | safe }}{%- endif -%}
+{%- endmacro summary -%}
+
+{#- A trip's tile in the mosaic: its cover, filling the tile, with its name and dates over the foot. -#}
+{%- macro tile(path, class) -%}
+{%- set source = self::cover_source(path = path) | trim -%}
+<a class="hm-tile {{ class }}" href="{{ self::url(path = path) }}">
+  {%- if source %}{{ self::cover_img(source = source, full = false, eager = false, class = "hm-tile-photo") }}{% endif %}
+  <span class="hm-tile-text">
+    <span class="hm-meta">{{ self::dates(path = path) }}</span>
+    <span class="hm-tile-title">{{ self::title(path = path) }}</span>
+    <span class="hm-tile-count">{{ self::count(path = path) }} <span aria-hidden="true">→</span></span>
+  </span>
+</a>
+{%- endmacro tile -%}

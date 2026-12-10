@@ -1,0 +1,11 @@
+{#- Pieces shared by the country and state pages (templates/taxonomy_single.html, templates/taxonomy_list.html). -#}
+
+{#- The years of a place's stories: "2019, 2024, 2025", or "2008–2026" for more than four of them. -#}
+{%- macro years(pages) -%}
+{%- set_global ys = [] -%}
+{%- for p in pages | sort(attribute = "date") -%}
+{%- set y = p.date | date(format = "%Y") -%}
+{%- if not y in ys -%}{%- set_global ys = ys | concat(with = y) -%}{%- endif -%}
+{%- endfor -%}
+{%- if ys | length > 4 -%}{{ ys | first }}–{{ ys | last }}{%- else -%}{{ ys | join(sep = ", ") }}{%- endif -%}
+{%- endmacro years -%}

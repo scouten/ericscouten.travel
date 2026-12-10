@@ -1,0 +1,96 @@
+{#- A taxonomy's index: the theme's list of its terms, each with its count of stories.
+
+    The states' index, on a wide screen, takes the section pages' photo-forward layout (static/photo-section.js), as
+    the countries page does: it opens on the states' photos under its title, and each state gets a window of its own,
+    with the cover of its newest story that has one, the years of its stories, and the way to them. Those windows are
+    cards made here for the purpose; narrower screens keep the theme's list of terms, and never show the cards. -#}
+{% extends "zola-es-theme/templates/taxonomy_list.html" -%}
+{% import "place_macros.html" as place -%}
+
+{%- block extraheaders -%}
+{{ super() }}
+{%- if taxonomy.name == "state" %}
+<link rel="stylesheet" href="/photo-section.css">
+{%- endif -%}
+{%- endblock extraheaders -%}
+
+{% block terms -%}
+{{ super() }}
+{%- if taxonomy.name == "state" and terms | length > 0 -%}
+<p class="ps-place-intro">I’ve been to all 50 states and some of the territories, but so far I’ve told travel stories from only the {{ terms | length }} below.</p>
+{%- set picks = load_data(path = "data/state-photos.toml") %}
+<ul class="ps-places">
+  {%- for term in terms | sort(attribute = "slug") -%}
+  {%- set n = term.pages | length -%}
+  {#- The state's photo is one taken in the state, as its caption says: the cover of its newest story that has one,
+      or else the photo named for it in data/state-photos.toml (a story's cover can come from the day's other state).
+      As a last resort, the newest story's cover stands in; a state named there as "none" goes without. -#}
+  {%- set pick = picks[term.slug] | default(value = "") -%}
+  {%- set_global photo_url = "" -%}
+  {%- set_global photo_alt = "" -%}
+  {%- set_global photo_caption = "" -%}
+  {%- for p in term.pages | sort(attribute = "date") | reverse -%}
+  {%- if not photo_url -%}
+  {%- if pick -%}{%- set want = pick -%}{%- else -%}{%- set want = p.extra.cover | default(value = "") -%}{%- endif -%}
+  {%- set found = p.content | split(pat = 'id="' ~ want ~ '"') -%}
+  {%- if want and found | length > 1 -%}
+  {%- set figure = found | nth(n = 1) | split(pat = 'class="es_image') | first -%}
+  {%- set caption = "" -%}
+  {%- set caption_parts = figure | split(pat = 'class="caption">') -%}
+  {%- if caption_parts | length > 1 -%}
+  {%- set caption = caption_parts | nth(n = 1) | split(pat = "</div>") | first | striptags | trim -%}
+  {%- endif -%}
+  {%- if pick or caption is ending_with(term.name) -%}
+  {%- set_global photo_caption = caption -%}
+  {%- if not pick and p.extra.cover_cdn_key -%}
+  {%- set_global photo_url = "https://img.ericscouten.com/" ~ p.extra.cover_cdn_key ~ "/cover-" ~ want ~ "-1000w.jpg" -%}
+  {%- set_global photo_alt = p.extra.cover_alt | default(value = p.title) -%}
+  {%- else -%}
+  {%- set src = figure | split(pat = 'src="') | nth(n = 1) | split(pat = '"') | first -%}
+  {%- set_global photo_url = src -%}
+  {%- set alt = figure | split(pat = 'alt="') | nth(n = 1) | split(pat = '"') | first -%}
+  {%- set_global photo_alt = alt | default(value = caption) -%}
+  {%- endif -%}
+  {%- endif -%}
+  {%- endif -%}
+  {%- endif -%}
+  {%- endfor -%}
+  {%- if not photo_url and pick != "none" -%}
+  {%- for p in term.pages | sort(attribute = "date") | reverse -%}
+  {%- if not photo_url and p.extra.cover and p.extra.cover_cdn_key -%}
+  {%- set_global photo_url = "https://img.ericscouten.com/" ~ p.extra.cover_cdn_key ~ "/cover-" ~ p.extra.cover ~ "-1000w.jpg" -%}
+  {%- set_global photo_alt = p.extra.cover_alt | default(value = p.title) -%}
+  {%- set_global photo_caption = "From " ~ p.title -%}
+  {%- endif -%}
+  {%- endfor -%}
+  {%- endif %}
+  <div class="card" data-name="{{ term.name }}" data-href="{{ term.permalink | safe }}">
+    <card-header class="card-header">
+      <card-header-title class="card-header-title">
+        <info class="card-header-meta">
+          <item class="title"><a href="{{ term.permalink | safe }}">{{ term.name }}</a></item>
+          <item class="date">{{ place::years(pages = term.pages) }}</item>
+        </info>
+      </card-header-title>
+    </card-header>
+    {%- if photo_url %}
+    <div class="card-image">
+      <figure class="image is-16by9">
+        <a href="{{ term.permalink | safe }}"><img src="{{ photo_url | safe }}" alt="{{ photo_alt | safe }}" /></a>
+      </figure>
+    </div>
+    {%- endif %}
+    <div class="card-content">
+      <div class="content">
+        {%- if photo_caption %}
+        <div class="card-image-caption">{{ photo_caption | safe }}</div>
+        {%- endif %}
+        <div class="read-more"><a href="{{ term.permalink | safe }}">See {{ n }} travel stor{% if n == 1 %}y{% else %}ies{% endif %} from {{ term.name }} &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+  {%- endfor %}
+</ul>
+<script src="/photo-section.js" data-list=".taxonomy > ul.ps-places" data-noun="place"></script>
+{%- endif -%}
+{%- endblock terms -%}

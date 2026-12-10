@@ -7,12 +7,11 @@ aliases = ["log"]
 hide_date = true
 hide_from_section = true
 country_map = true
-cover_abs = "/countries/es-3359-003.jpg"
+cover = "es-3359-003"
+cover_cdn_key = "img/v1/2016/11/es-3359-003"
 +++
 
 I'll admit it. I'm a travel addict.
-
-As of this writing ({{ es_now(format="%B %Y") }}), I'm slowly moving some previous travel stories from other sites and re-telling others, but that effort leaves some countries and territories without travel stories _here_ yet. Bear with me.
 
 I am a provisional member of the [Traveler’s Century Club](http://travelerscenturyclub.org/). I aspire to full membership, but that requires more countries and territories visited than I can currently claim. Using their [list of countries and territories](http://travelerscenturyclub.org/countries-and-territories) which is admittedly quite generous, here’s where I’ve been so far, in order of appearance:
 
@@ -840,7 +839,7 @@ My first visit to Africa.
     seq = 12
     name = "France"
     flag = "🇫🇷"
-    years = "2001, 2013, 2015, 2017"
+    years = "2001, 2013, 2015, 2017, 2026"
     image = "es-3621-001"
     cdn_key = "img/v1/2017/08/es-3621-001"
     caption = "Paris, France, 2017"
@@ -993,7 +992,8 @@ I visited all 10 provinces as of 2000.
     title = "Snow Cap Root Beer Stand"
     caption = "Seligman, Arizona, 2011"
     drive = true
-    link = "/state"
+    link = "/state/"
+    link_text = "See travel stories by state"
     alt = "Black-and-white view of the Delgadillo’s Snow Cap Drive-In on historic Route 66 in Seligman, Arizona, with hand-painted signs reading “Snow Cap,” “Creamy Root Beer,” “Malts” and “Shakes,” ice cream cone cutouts on the roof, and whimsical painted decorations and seating along the storefront under leafy trees.") %}
 
 I visited all 48 mainland states as of 1994.

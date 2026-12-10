@@ -12,8 +12,13 @@ $accent-text-color: hsl(0, 0, 100%);
 @import url('https://use.typekit.net/hwf0fzd.css');
 @import "../themes/zola-es-theme/sass/style.scss";
 
+// A page's country and state tags are set in the site's sans, a little smaller and quieter than the text, as
+// labels rather than text.
 .countries_and_states {
     padding-top: .4em;
+    font-family: expo-sans-pro, sans-serif;
+    font-size: 90%;
+    opacity: .75;
 }
 
 .countries .card .content {

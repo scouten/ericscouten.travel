@@ -1,0 +1,180 @@
+{#-
+  The home page (included by templates/section.html for the site's root): photo-forward, after ericscouten.com's.
+  It opens on the latest trips' covers in turn, then shows off the latest trip and its days, a mosaic of the trips
+  before it, a photo for every year, and the countries. Its styles are in sass/home.scss; static/home.js only turns
+  the opening's photos, so the page reads the same without it.
+-#}
+{#- Its macros (`hm::`) come from templates/home_macros.html, which templates/section.html imports. -#}
+
+{#- Every entry, newest first: a trip once (where its latest day falls), or a page that stands on its own. -#}
+{%- set_global entries = [] -%}
+{%- for page in section.pages -%}
+{%- if not page.extra.hide_from_section -%}
+{%- if page.components | length > 2 -%}
+{%- set trip_dir = page.components | slice(end = 2) | join(sep = "/") -%}
+{%- set path = trip_dir ~ "/_index.md" -%}
+{%- else -%}
+{%- set path = page.relative_path -%}
+{%- endif -%}
+{%- if not path in entries -%}{%- set_global entries = entries | concat(with = path) -%}{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+
+{%- set years = section.subsections | sort | reverse -%}
+
+{#- The opening's photos: the best-of covers of the latest years, in turn with the covers of the trips before the
+    latest (which has a window of its own below), four of each at most, where the CDN holds them full-size. -#}
+{%- set_global trip_covers = [] -%}
+{%- for path in entries | slice(start = 1, end = 12) -%}
+{%- set source = hm::cover_source(path = path) | trim -%}
+{%- if source and trip_covers | length < 4 -%}
+{%- if source is ending_with("_index.md") -%}{%- set src = get_section(path = source) -%}{%- else -%}{%- set src = get_page(path = source) -%}{%- endif -%}
+{%- if src.extra.cover_cdn_key -%}{%- set_global trip_covers = trip_covers | concat(with = path) -%}{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- set_global hero = [] -%}
+{%- for i in range(end = 4) -%}
+{%- if years | length > i -%}
+{%- set year = get_section(path = years[i]) -%}
+{%- if year.extra.cover_cdn_key -%}{%- set_global hero = hero | concat(with = years[i]) -%}{%- endif -%}
+{%- endif -%}
+{%- if trip_covers | length > i -%}{%- set_global hero = hero | concat(with = trip_covers[i]) -%}{%- endif -%}
+{%- endfor -%}
+
+{%- set oldest = years | last -%}
+{%- set oldest = get_section(path = oldest) -%}
+{%- set first_year = oldest.title -%}
+{#- The countries page lists every country and territory as a card; the count is how many it shows. -#}
+{%- set countries_page = get_page(path = "countries/index.md") -%}
+{%- set country_cards = countries_page.content | split(pat = 'data-seq="') | length -%}
+{%- set countries = country_cards - 1 -%}
+{%- set newest = years | first -%}
+{%- set newest = get_section(path = newest) -%}
+{%- set span = newest.title | int - first_year | int -%}
+
+<main class="es-home">
+
+  {#- ------------------------------------------------------------ the opening -#}
+  <section class="hm-hero" aria-label="Recent trips">
+    <div class="hm-hero-photos">
+      {%- for path in hero -%}
+      {%- set source = hm::cover_source(path = path) | trim -%}
+      {#- A year's cover is its best-of; a trip's, a picture from it. -#}
+      {%- set is_year = path | split(pat = "/") | length == 2 -%}
+      <figure class="hm-hero-slide{% if loop.first %} is-shown{% endif %}" data-url="{{ hm::url(path = path) }}" data-title="{{ hm::title(path = path) }}" data-label="{% if is_year %}Best of{% else %}Pictured{% endif %}">
+        {{ hm::cover_img(source = source, full = true, eager = loop.first, class = "") }}
+      </figure>
+      {%- endfor -%}
+    </div>
+    <div class="hm-hero-text">
+      <p class="hm-chip">{{ countries }} countries · {{ span }} years on the road</p>
+      <h1 class="hm-headline">Travel stories, told in<br>photos and videos</h1>
+      <div class="hm-lead">{{ section.content | safe }}</div>
+    </div>
+    {%- if hero | length > 0 %}
+    <a class="hm-hero-caption" href="{{ hm::url(path = hero[0]) }}">
+      <span class="hm-meta">{% if hero[0] | split(pat = "/") | length == 2 %}Best of{% else %}Pictured{% endif %}</span>
+      <span class="hm-hero-caption-title">{{ hm::title(path = hero[0]) }}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    {%- endif %}
+    <a class="hm-explore" href="#latest">
+      <span>Explore the stories</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5l6 6 6-6M6 12.5l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  {#- ------------------------------------------------------------ the latest trip -#}
+  {%- set latest = entries | first -%}
+  {%- set source = hm::cover_source(path = latest) | trim -%}
+  <section class="hm-latest" id="latest" aria-labelledby="hm-latest-title">
+    <div class="hm-latest-photo">
+      {%- if source %}{{ hm::cover_img(source = source, full = true, eager = false, class = "") }}{% endif -%}
+    </div>
+    <div class="hm-latest-text">
+      <p class="hm-meta">Latest trip · {{ hm::dates(path = latest) }}</p>
+      <h2 class="hm-latest-title" id="hm-latest-title"><a href="{{ hm::url(path = latest) }}">{{ hm::title(path = latest) }}</a></h2>
+      <div class="hm-latest-summary">{{ hm::summary(path = latest) }}</div>
+      <a class="hm-pill" href="{{ hm::url(path = latest) }}">Read {{ hm::count(path = latest) }} <span aria-hidden="true">→</span></a>
+    </div>
+    {%- if latest is ending_with("_index.md") %}
+    {#- The trip's days, oldest first: a filmstrip along the foot. -#}
+    <ol class="hm-days">
+      {%- set latest_trip = get_section(path = latest) -%}
+      {%- for day in latest_trip.pages | reverse -%}
+      {%- if not day.extra.hide_from_section %}
+      <li>
+        <a class="hm-day" href="{{ day.permalink | safe }}">
+          {%- if day.extra.cover %}{{ hm::cover_img(source = day.relative_path, full = false, eager = false, class = "hm-day-photo") }}{% endif %}
+          <span class="hm-day-text">
+            <span class="hm-meta">{{ day.date | date(format = "%-d %B") }}</span>
+            <span class="hm-day-title">{{ day.title }}</span>
+          </span>
+        </a>
+      </li>
+      {%- endif -%}
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+  </section>
+
+  {#- ------------------------------------------------------------ the trips before it -#}
+  <section class="hm-band" aria-labelledby="hm-recent-title">
+    <div class="hm-band-head">
+      <h2 class="hm-heading" id="hm-recent-title">New places, new stories.</h2>
+      <p class="hm-band-note">The trips before that, newest first.</p>
+    </div>
+    <div class="hm-mosaic">
+      {%- for path in entries | slice(start = 1, end = 13) %}
+      {{ hm::tile(path = path, class = "") }}
+      {%- endfor %}
+    </div>
+  </section>
+
+  {#- ------------------------------------------------------------ every year -#}
+  <section class="hm-band" aria-labelledby="hm-years-title">
+    <div class="hm-band-head">
+      <h2 class="hm-heading" id="hm-years-title">Back through the years.</h2>
+      <p class="hm-band-note">Some new, some retold from as far back as {{ first_year }}, with more to come.</p>
+    </div>
+    <div class="hm-years">
+      {%- for year_path in years -%}
+      {%- set year = get_section(path = year_path) -%}
+      {%- set dir = year.components | first -%}
+      {%- set dir = dir ~ "/" -%}
+      {%- set_global year_entries = [] -%}
+      {%- for path in entries -%}{%- if path is starting_with(dir) -%}{%- set_global year_entries = year_entries | concat(with = path) -%}{%- endif -%}{%- endfor -%}
+      {%- if year.extra.cover -%}
+      {%- set_global year_source = year_path -%}
+      {%- else -%}
+      {%- set_global year_source = "" -%}
+      {%- for path in year_entries -%}
+      {%- if not year_source -%}{%- set_global year_source = hm::cover_source(path = path) | trim -%}{%- endif -%}
+      {%- endfor -%}
+      {%- endif %}
+      <a class="hm-year" href="{{ year.permalink | safe }}">
+        {%- if year_source %}{{ hm::cover_img(source = year_source, full = false, eager = false, class = "hm-tile-photo") }}{% endif %}
+        <span class="hm-year-number">{{ year.title }}</span>
+        <span class="hm-year-count">{{ year_entries | length }} trip{% if year_entries | length != 1 %}s{% endif %} · {{ year.pages | length }} stor{% if year.pages | length == 1 %}y{% else %}ies{% endif %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {#- ------------------------------------------------------------ the countries -#}
+  <section class="hm-countries" aria-labelledby="hm-countries-title">
+    {%- if section.extra.cover %}
+    <div class="hm-countries-photo">{{ hm::cover_img(source = section.relative_path, full = true, eager = false, class = "") }}</div>
+    {%- endif %}
+    <div class="hm-countries-text">
+      <p class="hm-countries-number" id="hm-countries-title">{{ countries }}</p>
+      <p class="hm-countries-label">countries and territories, and counting</p>
+      <div class="hm-countries-links">
+        <a class="hm-pill" href="/countries/">See them on the map <span aria-hidden="true">→</span></a>
+        <a class="hm-pill is-quiet" href="/state/">U.S. states</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="/home.js" defer></script>
