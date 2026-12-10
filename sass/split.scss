@@ -474,7 +474,7 @@ $opening-text: #f3f3f5;
     z-index: 2;
     max-width: min(60rem, 75vw);
     align-self: flex-start;
-    padding: 4rem 6vw 2.5rem;
+    padding: 7rem 6vw 2.5rem;  // Clear of the header, should the opening's text outgrow the window.
 
     .breadcrumb {
       margin-bottom: 1.25rem;
@@ -508,8 +508,8 @@ $opening-text: #f3f3f5;
       color: #fff;
       font-family: expo-sans-pro, sans-serif;
       font-weight: 400;
-      font-size: clamp(3rem, 6vw, 6rem);
-      line-height: 1;
+      font-size: clamp(2.4rem, min(4.4vw, 6.5vh), 4.6rem);  // By height too, for a wide, short window.
+      line-height: 1.04;
       letter-spacing: -.01em;
       text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
     }
