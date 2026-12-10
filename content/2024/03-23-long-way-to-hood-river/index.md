@@ -13,8 +13,8 @@ route = "Poulsbo, Washington, to Hood River, Oregon"
 markers = "markers.js"
 track_key = "track/v2/2024/03/2024-03-23.json"
 bounds = {sw = [44.639, -123.011], ne = [47.761, -120.924]}
-cover = "es-4638-019"
-cover_cdn_key = "img/v1/2024/03/es-4638-019"
+cover = "es-4638-019d"
+cover_cdn_key = "img/v1/2024/03/es-4638-019d"
 +++
 
 A last-minute opportunity presented itself and so I am taking a few days to myself as a "me-cation" in the Columbia River Gorge.

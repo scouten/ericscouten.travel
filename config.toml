@@ -20,8 +20,6 @@ highlight_code = false
 smart_punctuation = true
 
 [extra]
-mastodon_site_account = "@travel@ericscouten.social"
-mastodon_site_url = "https://ericscouten.social/@travel"
 credits = "by @scouten@ericscouten.social"
 hashtags = "#travel #photography"
 endmark = true
@@ -31,6 +29,7 @@ is_dark = true
 fathom_site_id = "FOORZJBV"
 hyvor_site_id = 9789
 comments_enabled_default = true
+follow_kicker = "Enjoying the trip?"
 section_reverse_default = true
 section_chronological_depth = 2
 

@@ -1,0 +1,663 @@
+// The home page (templates/home.html, static/home.js): photo-forward, after ericscouten.com's. It opens on the
+// latest trips' covers in turn, then gives the latest trip a window of its own, and lays the trips before it, the
+// years, and the countries out in photos. The section pages (sass/photo-section.scss) share its colors and type.
+
+$ink: #0b0b0d;
+$accent: #f2a65a;  // The track map's traveled amber, as on the section and story pages.
+$text: #f3f3f5;
+$muted: #a9a9b0;
+$radius: 10px;
+$gutter: clamp(1.25rem, 5vw, 5rem);
+$typewriter: john-doe, serif;  // The site name's face, which ericscouten.com sets its headlines in.
+$sans: expo-sans-pro, sans-serif;
+
+.es-home {
+  display: block;
+  background: $ink;
+  color: $text;
+  font-family: OculiText, alegreya, serif;  // The theme's text face, which it sets only inside its own container.
+
+  a { color: inherit; }
+
+  // The theme sets its headings, paragraphs, and lists in a centered column; here they take the width they're given.
+  :is(h1, h2, h3, p, ul, ol) {
+    width: auto;
+    max-width: none;
+  }
+
+  // The small capitals over a title: a date, or what a link leads to.
+  .hm-meta {
+    display: block;
+    color: $accent;
+    font-family: $sans;
+    font-weight: 600;
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  // A rounded link, as on the section pages' openings.
+  .hm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    padding: .7rem 1.3rem;
+    border: 1.5px solid $accent;
+    border-radius: 999px;
+    color: $accent;
+    font-family: $sans;
+    font-weight: 600;
+    font-size: .82rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease;
+
+    &:hover, &:focus-visible { background: $accent; color: $ink; }
+
+    &.is-quiet {
+      border-color: rgba(255, 255, 255, .45);
+      color: $text;
+
+      &:hover, &:focus-visible { background: $text; border-color: $text; color: $ink; }
+    }
+  }
+}
+
+// ------------------------------------------------------------ the opening
+// The latest trips' covers fill the window, running up under the header, and take turns; the words sit at the
+// foot on the left, as on ericscouten.com.
+.hm-hero {
+  position: relative;
+  min-height: max(100svh, 34rem);
+  overflow: clip;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(8, 8, 10, .9) 0%, rgba(8, 8, 10, .45) 38%, rgba(8, 8, 10, 0) 70%),
+      linear-gradient(to right, rgba(8, 8, 10, .55), rgba(8, 8, 10, 0) 60%);
+  }
+}
+
+.hm-hero-photos {
+  position: absolute;
+  inset: 0;
+}
+
+.hm-hero-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transform: scale(1.06);
+
+  // The photo going out holds its scale as it fades, and only resets once it's out of sight.
+  transition: opacity 2.2s ease, transform 0s linear 2.2s;
+
+  // The photo shown settles slowly as it fades in.
+  &.is-shown {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 2.2s ease, transform 9s ease-out;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+}
+
+.hm-hero-text {
+  position: absolute;
+  z-index: 2;
+  left: $gutter;
+  bottom: 7.5rem;
+  max-width: min(58rem, calc(100% - 2 * #{$gutter}));
+}
+
+.hm-chip {
+  display: inline-block;
+  margin: 0 0 1.4rem;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  backdrop-filter: blur(6px);
+  color: $text;
+  font-family: $sans;
+  font-weight: 600;
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.hm-headline {
+  margin: 0 0 1.6rem;
+  color: #fff;
+  font-family: $typewriter;
+  font-weight: normal;
+  font-size: clamp(1.7rem, 4.25vw, 2.72rem);  // As ericscouten.com's opening headline.
+  line-height: 1.15;
+  letter-spacing: .01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+}
+
+.hm-lead {
+  max-width: 38rem;
+  color: rgba(243, 243, 245, .88);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .5);
+
+  p { margin: 0 0 .6rem; }
+
+  a {
+    color: $accent;
+    text-decoration: none;
+
+    &:hover { color: #f8c38d; }
+  }
+}
+
+// Which trip the photo is from, and the way to it.
+.hm-hero-caption {
+  position: absolute;
+  z-index: 2;
+  right: $gutter;
+  bottom: 2.2rem;
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+  max-width: 40%;
+  font-family: $sans;
+  text-decoration: none;
+  transition: opacity .6s ease;
+
+  .hm-meta { color: rgba(243, 243, 245, .6); }
+
+  .hm-hero-caption-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &:hover .hm-hero-caption-title { color: $accent; }
+
+  &.is-changing { opacity: 0; }
+}
+
+// "Explore the stories", with a chevron bobbing gently: there's more below.
+.hm-explore {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  transform: translateX(-50%);
+  color: rgba(243, 243, 245, .75);
+  font-family: $sans;
+  font-weight: 600;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: none;
+    stroke: $accent;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: hm-bob 2.4s ease-in-out infinite;
+  }
+
+  &:hover { color: #fff; }
+}
+
+@keyframes hm-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(.35rem); }
+}
+
+// ------------------------------------------------------------ the latest trip
+// A window of its own: its cover behind, its words at the left, and its days in a filmstrip along the foot.
+.hm-latest {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(100svh, 40rem);
+  overflow: clip;
+  scroll-margin-top: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(8, 8, 10, .95) 0%, rgba(8, 8, 10, .6) 30%, rgba(8, 8, 10, 0) 60%),
+      linear-gradient(to right, rgba(8, 8, 10, .75), rgba(8, 8, 10, 0) 62%);
+  }
+}
+
+.hm-latest-photo {
+  position: absolute;
+  inset: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+}
+
+.hm-latest-text {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  max-width: min(42rem, calc(100% - 2 * #{$gutter}));
+  margin: 7rem $gutter 2.5rem;
+}
+
+.hm-latest-title {
+  margin: .6rem 0 1rem;
+  color: #fff;
+  font-family: $sans;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+
+  a { text-decoration: none; }
+
+  a:hover { color: $accent; }
+}
+
+.hm-latest-summary {
+  margin-bottom: 1.6rem;
+  color: rgba(243, 243, 245, .85);
+  font-size: 1.12rem;
+  line-height: 1.6;
+
+  p { margin: 0 0 .6rem; }
+
+  a {
+    color: $accent;
+    text-decoration: none;
+  }
+}
+
+.hm-days {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 $gutter 3rem;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  li { flex: 0 0 clamp(13rem, 19vw, 18rem); }
+}
+
+.hm-day {
+  display: block;
+  text-decoration: none;
+
+  .hm-day-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-width: none;
+    object-fit: cover;
+    border-radius: $radius;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    transition: transform .35s ease;
+  }
+
+  .hm-day-text { display: block; margin-top: .7rem; }
+
+  .hm-meta { font-size: .68rem; }
+
+  .hm-day-title {
+    display: block;
+    margin-top: .2rem;
+    font-family: $sans;
+    font-size: .98rem;
+    line-height: 1.3;
+  }
+
+  &:hover {
+    .hm-day-photo { transform: translateY(-4px); }
+
+    .hm-day-title { color: $accent; }
+  }
+}
+
+// ------------------------------------------------------------ the bands: recent trips, and the years
+.hm-band {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 6.5rem $gutter 1rem;
+}
+
+.hm-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.hm-heading {
+  margin: 0;
+  color: $muted;
+  font-family: $typewriter;
+  font-weight: normal;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.hm-band-note {
+  margin: 0;
+  color: rgba(169, 169, 176, .75);
+  font-style: italic;
+}
+
+// The recent trips: a mosaic whose big tiles (the first and eighth) and wide ones (the last two) keep its rows
+// whole at every width it takes.
+.hm-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(12rem, 16vw, 17rem);
+  grid-auto-flow: dense;
+  gap: 1rem;
+
+  > :nth-child(1), > :nth-child(8) {
+    grid-column: span 2;
+    grid-row: span 2;
+
+    .hm-tile-title { font-size: clamp(1.5rem, 2.3vw, 2.2rem); }
+  }
+
+  > :nth-child(11), > :nth-child(12) { grid-column: span 2; }
+}
+
+// A photo tile: its cover fills it, and its words sit on a shade at its foot.
+.hm-tile, .hm-year {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: $radius;
+  background: #1a1a1e;
+  text-decoration: none;
+  isolation: isolate;
+
+  .hm-tile-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .5s ease;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(8, 8, 10, .88) 0%, rgba(8, 8, 10, .35) 42%, rgba(8, 8, 10, 0) 70%);
+    transition: opacity .5s ease;
+  }
+
+  &:hover .hm-tile-photo, &:focus-visible .hm-tile-photo { transform: scale(1.05); }
+}
+
+.hm-tile-text {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1.1rem;
+}
+
+.hm-tile .hm-meta { font-size: .68rem; }
+
+.hm-tile-title {
+  display: block;
+  margin-top: .3rem;
+  font-family: $sans;
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
+}
+
+// How many stories, shown as the reader points at the tile.
+.hm-tile-count {
+  display: block;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  color: $accent;
+  font-family: $sans;
+  font-size: .85rem;
+  opacity: 0;
+  transition: max-height .35s ease, margin-top .35s ease, opacity .35s ease;
+}
+
+.hm-tile:hover, .hm-tile:focus-visible {
+  .hm-tile-count {
+    max-height: 1.6em;
+    margin-top: .35rem;
+    opacity: 1;
+  }
+}
+
+// The years: a wall of photos, each under its year in the site name's typewriter face.
+.hm-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 1rem;
+}
+
+.hm-year {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 3;
+  padding: 1rem 1.2rem;
+
+  .hm-tile-photo { filter: saturate(.75) brightness(.8); }
+
+  &::after { background: linear-gradient(to top, rgba(8, 8, 10, .85) 0%, rgba(8, 8, 10, .25) 60%, rgba(8, 8, 10, .1) 100%); }
+
+  &:hover .hm-tile-photo, &:focus-visible .hm-tile-photo { filter: none; }
+}
+
+.hm-year-number {
+  font-family: $typewriter;
+  font-size: clamp(2.2rem, 3.2vw, 2.9rem);
+  line-height: 1;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .55);
+}
+
+.hm-year-count {
+  margin-top: .45rem;
+  color: rgba(243, 243, 245, .75);
+  font-family: $sans;
+  font-size: .8rem;
+}
+
+.hm-year:hover .hm-year-number { color: $accent; }
+
+// ------------------------------------------------------------ the countries
+.hm-countries {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: max(80svh, 30rem);
+  margin-top: 6.5rem;
+  overflow: clip;
+  text-align: center;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at center, rgba(8, 8, 10, .55) 0%, rgba(8, 8, 10, .25) 60%, rgba(8, 8, 10, .1) 100%),
+      linear-gradient(to bottom, $ink 0%, rgba(8, 8, 10, 0) 22%, rgba(8, 8, 10, 0) 78%, $ink 100%);
+  }
+}
+
+.hm-countries-photo {
+  position: absolute;
+  inset: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+}
+
+.hm-countries-text {
+  position: relative;
+  z-index: 2;
+  padding: 4rem $gutter;
+}
+
+.hm-countries-number {
+  margin: 0;
+  color: #fff;
+  font-family: $typewriter;
+  font-size: clamp(6rem, 16vw, 12rem);
+  line-height: .9;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, .5);
+}
+
+.hm-countries-label {
+  margin: .8rem 0 2.2rem;
+  font-family: $sans;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+}
+
+.hm-countries-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .8rem;
+
+  .hm-pill { backdrop-filter: blur(6px); background: rgba(8, 8, 10, .3); }
+
+  .hm-pill:hover, .hm-pill:focus-visible { background: $accent; }
+
+  .hm-pill.is-quiet:hover, .hm-pill.is-quiet:focus-visible { background: $text; }
+}
+
+// ------------------------------------------------------------ the page for a lost address (templates/404.html)
+// The countries' band, made the whole window: the photo under "404", with a line of words and the ways back.
+.hm-countries.hm-lost {
+  min-height: max(100svh, 34rem);
+  margin-top: 0;
+
+  &::after {
+    background:
+      radial-gradient(ellipse at center, rgba(8, 8, 10, .55) 0%, rgba(8, 8, 10, .25) 60%, rgba(8, 8, 10, .1) 100%),
+      linear-gradient(to bottom, rgba(8, 8, 10, .6) 0%, rgba(8, 8, 10, 0) 25%, rgba(8, 8, 10, 0) 80%, $ink 100%);
+  }
+
+  // The road meets the horizon 46.8% of the way across the photo. Widening the photo by 7% and trimming that from
+  // its right edge brings the road to the window's middle, and anchoring the photo at that point keeps it there
+  // when a narrow window trims the photo's sides instead.
+  .hm-countries-photo img {
+    width: 107%;
+    object-position: 46.8% 50%;
+  }
+
+  .hm-countries-text { padding-top: 7rem; }  // Clear of the header.
+
+  // The "404" in the sans, which reads calmer than the typewriter face does at this size.
+  .hm-countries-number {
+    font-family: $sans;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+
+  .hm-countries-label { margin-bottom: 1rem; }
+}
+
+.hm-lost-words {
+  margin: 0 auto 2.2rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+}
+
+// ------------------------------------------------------------ narrower screens
+@media (max-width: 900px) {
+  .hm-mosaic {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: clamp(11rem, 30vw, 15rem);
+  }
+
+  .hm-hero-caption { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hm-hero-text { bottom: 6rem; }
+
+  .hm-lead { font-size: 1.02rem; }
+
+  .hm-mosaic {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 14rem;
+
+    > :nth-child(n) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  .hm-tile-count {
+    max-height: 1.6em;
+    margin-top: .35rem;
+    opacity: 1;
+  }
+
+  .hm-years { grid-template-columns: repeat(2, 1fr); }
+
+  .hm-band { padding-top: 4.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero-slide, .hm-hero-slide.is-shown { transform: none; transition: opacity .6s ease; }
+
+  .hm-explore svg { animation: none; }
+
+  .hm-tile .hm-tile-photo, .hm-year .hm-tile-photo, .hm-day .hm-day-photo { transition: none; }
+}

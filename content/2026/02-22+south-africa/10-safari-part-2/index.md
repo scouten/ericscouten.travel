@@ -44,7 +44,9 @@ OK, maybe not such a happy couple ...
 
 {{ es_cdn_image(id = "es-4742-051", cdn_version = "v1", cdn_key = "img/v1/2026/03/es-4742-051", caption = "Inverdoorn Private Game Reserve, northeast of Ceres, Western Cape, South Africa", alt = "Two lions face off on dry, reddish-brown sandy ground, both with mouths open and teeth bared, showing their canines and tongues. One lion’s lowered head and snarling muzzle fills the upper left, while a second snarling lion looks up toward it from the lower right.") }}
 
-"Again? Now? Really?" 😂 (They did. Again. Right then.)
+"Again? Now? Really?" 😂
+
+(They did. Again. Right then.)
 
 {{ es_cdn_image(id = "es-4742-066", cdn_version = "v1", cdn_key = "img/v1/2026/03/es-4742-066", caption = "Inverdoorn Private Game Reserve, northeast of Ceres, Western Cape, South Africa", alt = "A lioness lies on reddish dry earth, looking up toward the camera with a slightly open mouth and a weary expression, her tawny fur catching warm light against a sparse, scrubby background.") }}
 
@@ -54,7 +56,7 @@ Meanwhile, the _other_ lioness is completely ignored during this part of mating 
 
 {{ es_cdn_image(id = "es-4742-201", cdn_version = "v1", cdn_key = "img/v1/2026/03/es-4742-201", caption = "Inverdoorn Private Game Reserve, northeast of Ceres, Western Cape, South Africa", alt = "A lioness walks toward the camera through dry golden scrubland, her head lowered and gaze fixed forward, with backlit fur catching the warm low sunlight and her muzzle scarred and flecked with dirt.") }}
 
-After that, we (and the other jeeps, as pictured below) wandered about the reserve looking for other animals.
+After that, we (and the other jeeps, as pictured here) wandered about the reserve looking for other animals.
 
 {{ es_cdn_image(id = "es-4742-225", cdn_version = "v1", cdn_key = "img/v1/2026/03/es-4742-225", caption = "Inverdoorn Private Game Reserve, northeast of Ceres, Western Cape, South Africa", alt = "An open-sided safari vehicle carrying passengers drives along a dusty track through scrubland at Inverdoorn Private Game Reserve, kicking up a cloud of dust, with hazy hills and a pale sky in the background at golden hour.") }}
 

@@ -1,0 +1,81 @@
+{#-
+  An experimental, photo-forward layout for the section pages (a year, and each trip within it) whose stories have
+  all moved to the new track map. A section can opt out with `photo_forward = false` under `[extra]`.
+
+  The markup is the theme's own section page: static/photo-section.js turns it, as it loads, into a run of
+  window-filling photos, one per story, with the story's few lines of text laid over each; sass/photo-section.scss
+  lays it out only once that script has switched it on. Other sections, and browsers without JavaScript, get the
+  theme's page unchanged.
+-#}
+{% extends "zola-es-theme/templates/section.html" -%}
+{% import "home_macros.html" as hm -%}
+
+{% block extraheaders -%}
+{{ super() }}
+{%- if section.components | length == 0 %}
+<link rel="stylesheet" href="/home.css">
+{%- endif -%}
+{%- set_global photo_forward = config.extra.track_map and section.components | length >= 1 and section.pages | length > 0 and (section.extra | get(key="photo_forward", default=true)) -%}
+{%- for p in section.pages -%}
+{%- if not p.extra.track_key and not p.extra.track_url -%}{%- set_global photo_forward = false -%}{%- endif -%}
+{%- endfor -%}
+{%- if photo_forward %}
+<link rel="stylesheet" href="/photo-section.css">
+{%- endif -%}
+{% endblock extraheaders -%}
+
+{#- The home page is a page of its own (templates/home.html). -#}
+{% block root -%}
+{%- if section.components | length == 0 -%}
+{% include "home.html" %}
+{%- else -%}
+{{ super() }}
+{%- endif -%}
+{%- endblock root %}
+
+{% block pages -%}
+{{ super() }}
+{%- set_global photo_forward = config.extra.track_map and section.components | length >= 1 and section.pages | length > 0 and (section.extra | get(key="photo_forward", default=true)) -%}
+{%- for p in section.pages -%}
+{%- if not p.extra.track_key and not p.extra.track_url -%}{%- set_global photo_forward = false -%}{%- endif -%}
+{%- endfor -%}
+{%- if photo_forward -%}
+{#- A trip (a section at least `section_chronological_depth` deep) lists its days; a year, its trips. The opening
+    shows the section's own cover first, when it has one, then the stories' covers in turn. -#}
+{%- set chrono_depth = config.extra | get(key="section_chronological_depth", default=0) -%}
+{%- set is_trip = chrono_depth > 0 and section.components | length >= chrono_depth -%}
+{#- A trip's dates, in the form the theme gives a trip's card on its year's page. -#}
+{%- set trip_dates = "" -%}
+{%- if is_trip -%}
+{%- set days = section.pages | sort(attribute="date") -%}
+{%- set first_day = days | first -%}
+{%- set last_day = days | last -%}
+{%- set from_year = first_day.date | date(format="%Y") -%}
+{%- set from_month = first_day.date | date(format="%B") -%}
+{%- set from_day = first_day.date | date(format="%-d") -%}
+{%- set to_date = last_day.date | date(format="%-d %B %Y") -%}
+{%- if from_year != last_day.date | date(format="%Y") -%}
+{%- set trip_dates = from_day ~ " " ~ from_month ~ " " ~ from_year ~ " – " ~ to_date -%}
+{%- elif from_month != last_day.date | date(format="%B") -%}
+{%- set trip_dates = from_day ~ " " ~ from_month ~ " – " ~ to_date -%}
+{%- elif from_day != last_day.date | date(format="%-d") -%}
+{%- set trip_dates = from_day ~ "–" ~ to_date -%}
+{%- else -%}
+{%- set trip_dates = to_date -%}
+{%- endif -%}
+{%- endif %}
+{%- if is_trip and not section.content | trim and first_day.summary %}
+{#- A trip with no words of its own opens on its first day's summary, as its card on its year's page does. The
+    small-screen layout leaves it out, as it does the rest of the opening's extras. #}
+<div class="ps-summary">{{ first_day.summary | safe }}</div>
+{%- endif %}
+<script src="/photo-section.js"
+  data-noun="{% if is_trip %}travel story{% else %}trip{% endif %}"
+  {%- if trip_dates %}
+  data-dates="{{ trip_dates }}"
+  {%- endif %}
+  {%- if section.extra.cover and section.extra.cover_cdn_key %}
+  data-cover="https://img.ericscouten.com/{{ section.extra.cover_cdn_key }}/{{ section.extra.cover }}"
+  {%- endif %}></script>
+{%- endif -%}
+{%- endblock pages -%}
