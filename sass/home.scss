@@ -580,6 +580,44 @@ $sans: expo-sans-pro, sans-serif;
   .hm-pill.is-quiet:hover, .hm-pill.is-quiet:focus-visible { background: $text; }
 }
 
+// ------------------------------------------------------------ the page for a lost address (templates/404.html)
+// The countries' band, made the whole window: the photo under "404", with a line of words and the ways back.
+.hm-countries.hm-lost {
+  min-height: max(100svh, 34rem);
+  margin-top: 0;
+
+  &::after {
+    background:
+      radial-gradient(ellipse at center, rgba(8, 8, 10, .55) 0%, rgba(8, 8, 10, .25) 60%, rgba(8, 8, 10, .1) 100%),
+      linear-gradient(to bottom, rgba(8, 8, 10, .6) 0%, rgba(8, 8, 10, 0) 25%, rgba(8, 8, 10, 0) 80%, $ink 100%);
+  }
+
+  // The road meets the horizon 46.8% of the way across the photo. Widening the photo by 7% and trimming that from
+  // its right edge brings the road to the window's middle, and anchoring the photo at that point keeps it there
+  // when a narrow window trims the photo's sides instead.
+  .hm-countries-photo img {
+    width: 107%;
+    object-position: 46.8% 50%;
+  }
+
+  .hm-countries-text { padding-top: 7rem; }  // Clear of the header.
+
+  // The "404" in the sans, which reads calmer than the typewriter face does at this size.
+  .hm-countries-number {
+    font-family: $sans;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+
+  .hm-countries-label { margin-bottom: 1rem; }
+}
+
+.hm-lost-words {
+  margin: 0 auto 2.2rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+}
+
 // ------------------------------------------------------------ narrower screens
 @media (max-width: 900px) {
   .hm-mosaic {
