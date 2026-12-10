@@ -8,9 +8,13 @@
   theme's page unchanged.
 -#}
 {% extends "zola-es-theme/templates/section.html" -%}
+{% import "home_macros.html" as hm -%}
 
 {% block extraheaders -%}
 {{ super() }}
+{%- if section.components | length == 0 %}
+<link rel="stylesheet" href="/home.css">
+{%- endif -%}
 {%- set_global photo_forward = config.extra.track_map and section.components | length >= 1 and section.pages | length > 0 and (section.extra | get(key="photo_forward", default=true)) -%}
 {%- for p in section.pages -%}
 {%- if not p.extra.track_key and not p.extra.track_url -%}{%- set_global photo_forward = false -%}{%- endif -%}
@@ -19,6 +23,15 @@
 <link rel="stylesheet" href="/photo-section.css">
 {%- endif -%}
 {% endblock extraheaders -%}
+
+{#- The home page is a page of its own (templates/home.html). -#}
+{% block root -%}
+{%- if section.components | length == 0 -%}
+{% include "home.html" %}
+{%- else -%}
+{{ super() }}
+{%- endif -%}
+{%- endblock root %}
 
 {% block pages -%}
 {{ super() }}
