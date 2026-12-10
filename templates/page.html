@@ -44,6 +44,9 @@
 {%- if config.extra.track_map and (page.extra.track_key or page.extra.track_url) and (page.extra | get(key="split", default=true)) %}
 <link rel="stylesheet" href="/split.css">
 {%- endif -%}
+{%- if page.extra.country_map %}
+<link rel="stylesheet" href="/photo-section.css">
+{%- endif -%}
 {% endblock extraheaders -%}
 
 {% block after_content -%}
@@ -71,6 +74,18 @@
 <script src="/split-page.js"
   {%- if page.extra.cover and page.extra.cover_cdn_key %} data-cover="https://img.ericscouten.com/{{ page.extra.cover_cdn_key }}/{{ page.extra.cover }}"{% endif -%}
 ></script>
+{%- endif -%}
+
+{#- The countries page, on a wide screen, takes the section pages' photo-forward layout (static/photo-section.js):
+    it opens on its cover and the countries' photos under its title and words, and each country gets a window of
+    its own. Elsewhere, it keeps its list of cards. #}
+{%- if page.extra.country_map %}
+<script src="/photo-section.js"
+  data-list="#es-content > ul.countries"
+  data-noun="country"
+  {%- if page.extra.cover and page.extra.cover_cdn_key %}
+  data-cover="https://img.ericscouten.com/{{ page.extra.cover_cdn_key }}/{{ page.extra.cover }}"
+  {%- endif %}></script>
 {%- endif -%}
 {{ super() }}
 {%- endblock after_content -%}

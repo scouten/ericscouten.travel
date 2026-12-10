@@ -1,6 +1,11 @@
 // The photo-forward section layout (templates/section.html): the section's title opens on a window-filling photo,
 // and each story after it gets a window of its own, its photo filling the canvas and its few lines of text laid
-// over it, with a chevron to the next.
+// over it, with a chevron to the next. A country's or state's page (templates/taxonomy_single.html) takes the same
+// layout for its stories, and the countries page (templates/page.html) for its countries.
+//
+// The script's tag can say where the cards are (`data-list`, a selector; the section's list of stories by default),
+// what they are (`data-noun`), the page's own photo to open on (`data-cover`, the CDN's path to the photo, or
+// `data-cover-crop`, its cover's crop), and a line to run above the title (`data-dates`).
 //
 // Only on a wide screen (a laptop, or an iPad held sideways), as with the split layout of a story's own page:
 // elsewhere the page keeps the theme's simpler list of cards. The parts move only within the section, and the
@@ -13,7 +18,7 @@
 (function () {
   const me = document.currentScript;
   const root = document.documentElement;
-  const list = document.querySelector('.section > ul.pages');
+  const list = document.querySelector(me.dataset.list || '.section > ul.pages');
   const cards = list ? [...list.querySelectorAll(':scope > .card')] : [];
   if (!cards.length) return;
 
@@ -22,6 +27,21 @@
   const CDN_COVER = /^(https:\/\/img\.ericscouten\.com\/.+)\/cover-(.+)-1000w\.jpg$/;
   const noun = me.dataset.noun || 'story';
   const plural = n => n + ' ' + (n === 1 ? noun : noun.endsWith('y') ? noun.slice(0, -1) + 'ies' : noun + 's');
+  const COVERS = 8;  // The most photos the opening shows in turn.
+  const RAIL = 30;  // The most cards that get a dot each; past that, the dots would run off the window.
+
+  // The story whose window crosses this line, as a fraction of the window's height, is current. The corner maps
+  // (the theme's section-track-map.js, and the site's corner-map.js) follow the card that crosses the same line, so
+  // the map and the photo change together.
+  const FOCUS_LINE = 0.4;
+
+  // A card's name and link, for the rail and the chevrons: as the section's cards carry them, or from its title.
+  const titleOf = card => card.dataset.title || card.dataset.name ||
+    (card.querySelector('.card-header .title a, .card-header .title') || { textContent: '' }).textContent.trim();
+  const linkOf = card => {
+    const a = card.querySelector('.card-header .title a');
+    return card.dataset.permalink || card.dataset.href || (a ? a.href : '#');
+  };
 
   // A CDN cover is a 1000-pixel crop; the photo it was cut from usually waits beside it in sizes up to 2400
   // pixels. When it doesn't (a cover cut from a photo the story doesn't show), the image goes back to the crop.
@@ -37,10 +57,12 @@
     }, { once: true });
   }
 
-  function coverOf(img) {
-    const m = img && CDN_COVER.exec(img.getAttribute('src') || '');
+  function coverOfUrl(url) {
+    const m = CDN_COVER.exec(url || '');
     return m ? { base: m[1] + '/' + m[2], fallback: m[0] } : null;
   }
+
+  const coverOf = img => img && coverOfUrl(img.getAttribute('src'));
 
   function chevron(label, onClick) {
     const b = document.createElement('button');
@@ -117,7 +139,7 @@
     card.append(panel);
 
     const next = cards[i + 1];
-    if (next) card.append(chevron('Next: ' + (next.dataset.title || 'the next story'), () => go(next)));
+    if (next) card.append(chevron('Next: ' + (titleOf(next) || 'the next ' + noun), () => go(next)));
 
     // The story's photo, text, and chevron fill the screen behind the page (see `.ps-frame`).
     const frame = document.createElement('div');
@@ -136,12 +158,12 @@
   stage.setAttribute('aria-hidden', 'true');
 
   const covers = cards.map(c => coverOf(c.querySelector('.card-image img'))).filter(Boolean);
-  const own = me.dataset.cover;
+  const own = me.dataset.cover ?
+    { base: me.dataset.cover, fallback: me.dataset.cover.replace(/[^/]+$/, id => 'cover-' + id + '-1000w.jpg') } :
+    coverOfUrl(me.dataset.coverCrop);
 
-  if (own) {
-    const fallback = own.replace(/[^/]+$/, id => 'cover-' + id + '-1000w.jpg');
-    covers.splice(0, covers.length, { base: own, fallback }, ...covers.filter(c => c.base !== own));
-  }
+  if (own) covers.splice(0, covers.length, own, ...covers.filter(c => c.base !== own.base));
+  covers.splice(COVERS);
   covers.forEach((c, i) => {
     const img = document.createElement('img');
     img.alt = '';
@@ -167,12 +189,14 @@
 
   const intro = document.createElement('div');
   intro.className = 'ps-hero-text';
-  const title = section.querySelector(':scope > .title-assembly');
+  // A page's title sits beside its text rather than in it.
+  const title = section.querySelector(':scope > .title-assembly') ||
+    section.parentElement.querySelector(':scope > .title-assembly');
   if (title) intro.append(title);
 
   // The section's own words, if it has any (everything between its title and its lists).
   [...section.children].forEach(el => {
-    if (el === list || el.matches('script, link, style, #es-track-widget, #es-section-track-config')) return;
+    if (el === list || el.matches('script, link, style, #es-track-widget, .es-track-modal, #es-section-track-config')) return;
     intro.append(el);
   });
 
@@ -206,6 +230,7 @@
   function fitHero() {
     const top = hero.getBoundingClientRect().top + scrollY;
     hero.style.setProperty('--ps-hero-height', Math.max(innerHeight - top, innerHeight * 0.6) + 'px');
+    hero.classList.toggle('ps-long', intro.getBoundingClientRect().height > innerHeight - top - 96);
   }
   addEventListener('resize', () => { if (WIDE.matches) fitHero(); });
 
@@ -224,24 +249,25 @@
   }
 
   // ------------------------------------------------------------ the rail
-  // A dot per story down the window's right edge, the current one lit: where the reader is, and a way to any story.
+  // A dot per story down the window's left edge, the current one lit: where the reader is, and a way to any story.
+  // A long list (the countries) goes without.
   const rail = document.createElement('nav');
   rail.className = 'ps-rail';
   rail.setAttribute('aria-label', 'Stories on this page');
-  const dots = cards.map(card => {
+  const dots = cards.length > RAIL ? [] : cards.map(card => {
     const a = document.createElement('a');
-    a.href = card.dataset.permalink || '#';
-    a.title = card.dataset.title || '';
-    a.setAttribute('aria-label', card.dataset.title || 'Story');
+    a.href = linkOf(card);
+    a.title = titleOf(card);
+    a.setAttribute('aria-label', titleOf(card) || 'Story');
     a.addEventListener('click', e => { e.preventDefault(); go(card); });
     rail.append(a);
     return a;
   });
-  document.body.append(rail);
+  if (dots.length) document.body.append(rail);
 
   // ------------------------------------------------------------ while scrolling
-  // The story that holds the middle of the window is current: its text rises into place and its dot lights. Its
-  // photo is on show from then until the next story takes the middle; before the first story, the first photo
+  // The story that holds the focus line is current: its text rises into place and its dot lights. Its photo is on
+  // show from then until the next story takes the line; before the first story, the first photo
   // waits under the opening, and past the last, the last photo stays under the page's foot (whose arrival puts the
   // last story's text away). Each photo drifts a little as its story passes, for depth.
   let foot = null;  // Not yet parsed when this script runs.
@@ -250,12 +276,13 @@
     ticking = false;
     if (!WIDE.matches) return;
     const h = innerHeight;
+    const line = h * FOCUS_LINE;
     let current = -1;
     let pictured = 0;
     cards.forEach((card, i) => {
       const r = card.getBoundingClientRect();
-      if (r.top <= h * 0.5) pictured = i;
-      if (r.top <= h * 0.5 && r.bottom > h * 0.5) current = i;
+      if (r.top <= line) pictured = i;
+      if (r.top <= line && r.bottom > line) current = i;
       if (r.top < 2 * h && r.bottom > -h) wake(card);
       if (r.bottom < -h || r.top > 2 * h) return;
 
@@ -269,7 +296,7 @@
     cards.forEach((card, i) => {
       card.classList.toggle('is-pictured', i === pictured);
       card.classList.toggle('is-current', i === current);
-      dots[i].classList.toggle('is-current', i === current);
+      if (dots[i]) dots[i].classList.toggle('is-current', i === current);
     });
     wake(cards[pictured]);
     rail.classList.toggle('is-shown', current >= 0);

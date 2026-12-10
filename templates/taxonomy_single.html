@@ -1,9 +1,49 @@
 {#- A country's or state's page: the theme's list of its posts, with a corner map of the place that follows the reader and
-    shows the track of each post that has one (static/common/place-map.js). -#}
+    shows the track of each post that has one (static/common/place-map.js).
+
+    On a wide screen, the page takes the section pages' photo-forward layout (static/photo-section.js): it opens on
+    the place's photo from the countries page, under its name and the years I was there, and then each story gets a
+    window of its own. Elsewhere, it keeps the theme's list of cards. -#}
 {% extends "zola-es-theme/templates/taxonomy_single.html" -%}
+
+{%- block extraheaders -%}
+{{ super() }}
+{%- if taxonomy.name == "country" or taxonomy.name == "state" %}
+<link rel="stylesheet" href="/photo-section.css">
+{%- endif -%}
+{%- endblock extraheaders -%}
 
 {% block pages -%}
 {{ super() }}
+{%- if taxonomy.name == "country" or taxonomy.name == "state" -%}
+{#- The place's card on the countries page, if it has one: its photo and the years I was there. The card's tag ends
+    with the link to this page, and its photo follows before the next card starts. -#}
+{%- set_global place_crop = "" -%}
+{%- set_global place_years = "" -%}
+{%- set countries_page = get_page(path = "countries/index.md") -%}
+{%- set place_key = 'data-href="/' ~ taxonomy.name ~ '/' ~ term.slug ~ '/"' -%}
+{%- set place_parts = countries_page.content | split(pat = place_key) -%}
+{%- if place_parts | length > 1 -%}
+{%- set before = place_parts | first -%}
+{%- set before = before | split(pat = 'data-years="') | last -%}
+{%- set_global place_years = before | split(pat = '"') | first -%}
+{%- set after = place_parts | nth(n = 1) -%}
+{%- set card = after | split(pat = 'class="card"') | first -%}
+{%- set img = card | split(pat = 'src="') -%}
+{%- if img | length > 1 -%}
+{%- set img = img | nth(n = 1) -%}
+{%- set_global place_crop = img | split(pat = '"') | first -%}
+{%- endif -%}
+{%- endif %}
+<script src="/photo-section.js"
+  data-noun="travel story"
+  {%- if place_years %}
+  data-dates="Visited {{ place_years }}"
+  {%- endif %}
+  {%- if place_crop %}
+  data-cover-crop="{{ place_crop }}"
+  {%- endif %}></script>
+{%- endif -%}
 {%- if config.extra.track_map and (taxonomy.name == "country" or taxonomy.name == "state") -%}
   {%- set_global has_tracks = false -%}
   {%- for page in term.pages -%}

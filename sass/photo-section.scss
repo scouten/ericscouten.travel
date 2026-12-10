@@ -148,7 +148,7 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
     z-index: 2;
     align-self: flex-start;
     max-width: min(56rem, 70vw);
-    padding: 4rem 6vw 2.5rem;
+    padding: 7rem 6vw 2.5rem;  // Clear of the header, should the opening's text outgrow the window.
 
     .title-assembly {
       margin: 0;
@@ -181,13 +181,20 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
       }
     }
 
+    // The opening's words: the first paragraph as a lead, and any after it at reading size.
     > p:not(.ps-meta), > div:not(.title-assembly) > p {
       max-width: 42rem;
       margin-top: 1.25rem;
       color: rgba(255, 255, 255, .92);
-      font-size: clamp(1.35rem, 1.8vw, 1.65rem);
-      line-height: 1.45;
+      font-size: clamp(1.1rem, 1.3vw, 1.25rem);
+      line-height: 1.55;
       text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
+
+      // Over the theme's own lead, which it marks important.
+      &:first-of-type {
+        font-size: clamp(1.35rem, 1.8vw, 1.65rem) !important;
+        line-height: 1.45;
+      }
 
       a { color: $accent; }
       a:hover { color: $accent-hover; }
@@ -245,6 +252,13 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
       outline: 2px solid $accent;
       outline-offset: 3px;
     }
+  }
+
+  // An opening whose text runs well past the window (the countries page's) would hold the pill over it; there, the
+  // pill waits at the text's end instead.
+  .ps-hero.ps-long .ps-hero-more {
+    position: relative;
+    bottom: auto;
   }
 
   // ---------------------------------------------------------- the stories
@@ -400,6 +414,17 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
       }
 
       .content > p ~ p { display: none; }
+
+      // A country's photo caption (on the countries page) runs under its name, in line with it.
+      .card-image-caption {
+        margin: .5rem 0 0;
+        color: rgba(255, 255, 255, .75);
+        font-family: expo-sans-pro, sans-serif;
+        font-style: normal;
+        font-size: .9rem;
+        text-align: left;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, .55);
+      }
 
       // Links in the summary stand out in amber, as in the stories' text.
       .content > p a { color: $accent; }
