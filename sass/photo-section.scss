@@ -524,7 +524,7 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
     left: auto;
     right: 16px;
 
-    &.over-photo:not(:hover):not(:focus-within) { opacity: .57; }
+    &.over-photo:not(:hover):not(:focus-within) { opacity: .75; }
   }
 }
 
