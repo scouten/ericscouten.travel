@@ -2,6 +2,9 @@
     West Wendover filling the window, under a big "404" at the size of the home page's count of countries. -#}
 {% extends "base.html" %}
 
+{#- A lost address is no place to ask a reader to subscribe (the theme's templates/follow.html). -#}
+{%- block follow -%}{%- endblock follow -%}
+
 {%- block extraheaders -%}
 <link rel="stylesheet" href="/home.css">
 {%- endblock extraheaders -%}
