@@ -27,10 +27,28 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
 
 .ps-meta, .ps-next, .ps-hero-more, .ps-summary { display: none; }
 
+// The states' index (templates/taxonomy_list.html) builds a card per state, and a line to open on, for this layout
+// alone; elsewhere it keeps the theme's list of the states' names.
+.ps-places, .ps-place-intro { display: none; }
+
 // ------------------------------------------------------------ the photo-forward layout (wide screens)
 .es-photo-section {
   section.section { padding: 0 !important; }
-  div.section { padding: 0; }
+  div.section, div.taxonomy { padding: 0; }
+
+  // On the states' index, the cards stand in for the list of names.
+  ul.ps-places, .ps-place-intro { display: block; }
+  .ps-hero-text ul.terms { display: none; }
+
+  // A top-level page's breadcrumb (just the way home) sits inside its title; set it on a line of its own, as the
+  // other pages' breadcrumbs are.
+  .ps-hero-text .top-section-home {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: 1rem;
+    line-height: 1;
+    opacity: .8;
+  }
 
   .ps-meta {
     display: block;

@@ -24,7 +24,9 @@
 
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const WIDE = matchMedia('(min-width: 1000px) and (min-aspect-ratio: 5/4)');
-  const CDN_COVER = /^(https:\/\/img\.ericscouten\.com\/.+)\/cover-(.+)-1000w\.jpg$/;
+
+  // A cover's crop, or (on the states' index) a photo from inside a story, in the size the page names.
+  const CDN_COVER = /^(https:\/\/img\.ericscouten\.com\/.+)\/((?:cover-)?.+)-1000w\.jpg$/;
   const noun = me.dataset.noun || 'story';
   const plural = n => n + ' ' + (n === 1 ? noun : noun.endsWith('y') ? noun.slice(0, -1) + 'ies' : noun + 's');
   const COVERS = 8;  // The most photos the opening shows in turn.

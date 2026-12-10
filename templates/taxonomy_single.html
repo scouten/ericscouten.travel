@@ -2,9 +2,11 @@
     shows the track of each post that has one (static/common/place-map.js).
 
     On a wide screen, the page takes the section pages' photo-forward layout (static/photo-section.js): it opens on
-    the place's photo from the countries page, under its name and the years I was there, and then each story gets a
-    window of its own. Elsewhere, it keeps the theme's list of cards. -#}
+    the place's photo from the countries page, under its name and the years I was there (from its stories' dates, for
+    a place the countries page doesn't list), and then each story gets a window of its own. Elsewhere, it keeps the
+    theme's list of cards. -#}
 {% extends "zola-es-theme/templates/taxonomy_single.html" -%}
+{% import "place_macros.html" as place -%}
 
 {%- block extraheaders -%}
 {{ super() }}
@@ -34,7 +36,8 @@
 {%- set img = img | nth(n = 1) -%}
 {%- set_global place_crop = img | split(pat = '"') | first -%}
 {%- endif -%}
-{%- endif %}
+{%- endif -%}
+{%- if not place_years -%}{%- set_global place_years = place::years(pages = term.pages) -%}{%- endif %}
 <script src="/photo-section.js"
   data-noun="travel story"
   {%- if place_years %}

@@ -1,0 +1,16 @@
+# The photo that stands for each state on the states' index (templates/taxonomy_list.html), by the state's slug: the id
+# of a photo in one of the state's stories. A state not named here takes the cover of its newest story whose cover was
+# taken in the state, as its caption says. "none" leaves a state without a photo.
+
+alabama = "es-4521-048"         # Above Rainbow City.
+connecticut = "es-4341-018p"    # Oyster River Beach, West Haven.
+delaware = "es-4647-120"        # Wilmington.
+illinois = "es-4647-012"        # Above Palos Park.
+massachusetts = "none"          # Its one photo is an airport sign.
+michigan = "es-4658-035"        # Above Lake Michigan, near Macatawa.
+missouri = "es-4598-003"        # Above Santa Fe.
+ohio = "none"                   # Its one photo is of an in-flight map.
+oklahoma = "es-4191-035"        # South of Boise City.
+pennsylvania = "es-3785-023"    # Penn Square, Philadelphia.
+texas = "es-4191-001p"          # Palo Duro Canyon State Park.
+west-virginia = "es-2350-102"   # Train Station, Harpers Ferry.
