@@ -992,7 +992,8 @@ I visited all 10 provinces as of 2000.
     title = "Snow Cap Root Beer Stand"
     caption = "Seligman, Arizona, 2011"
     drive = true
-    link = "/state"
+    link = "/state/"
+    link_text = "See travel stories by state"
     alt = "Black-and-white view of the Delgadillo’s Snow Cap Drive-In on historic Route 66 in Seligman, Arizona, with hand-painted signs reading “Snow Cap,” “Creamy Root Beer,” “Malts” and “Shakes,” ice cream cone cutouts on the roof, and whimsical painted decorations and seating along the storefront under leafy trees.") %}
 
 I visited all 48 mainland states as of 1994.

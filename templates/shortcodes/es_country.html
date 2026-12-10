@@ -20,6 +20,9 @@
 {% if not caption -%}
   {% set caption = "" -%}
 {% endif -%}
+{% if not link_text -%}
+  {% set link_text = "" -%}
+{% endif -%}
 
 <div class="card" data-country="{{ name | slugify }}" data-name="{{ name }}" data-flag="{{ flag }}" data-years="{{ years }}" data-seq="{{ seq }}"{% if country_link %} data-href="{{ country_link | safe }}"{% endif %}>
   <card-header class="card-header">
@@ -69,7 +72,7 @@
     </div>
     {% endif -%}
     {% if country_link -%}
-    <div class="read-more"><a href="{{ country_link | safe }}">See travel stories from {{ article }} {{ name }} &rarr;</a></div>
+    <div class="read-more"><a href="{{ country_link | safe }}">{% if link_text %}{{ link_text }}{% else %}See travel stories from {{ article }} {{ name }}{% endif %} &rarr;</a></div>
     {% endif -%}
     </div>
     {% endif -%}

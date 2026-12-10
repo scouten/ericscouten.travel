@@ -34,6 +34,10 @@
     years: el.dataset.years,
     seq: +el.dataset.seq,
     stories: (CFG.stories || {})[el.dataset.href] || 0,
+
+    // A card can link somewhere other than its country's page (the mainland United States, to the states' index),
+    // where there's no count to give; its link stays as written.
+    listed: !el.dataset.href || el.dataset.href in (CFG.stories || {}),
     href: el.dataset.href || '',
   }));
   if (!cards.length) return;
@@ -53,6 +57,7 @@
       return inner;
     })();
     let line = content.querySelector('.read-more');
+    if (!c.listed) return;
     if (c.stories) {
       const link = line && line.querySelector('a');
       if (link) link.textContent = link.textContent.replace('See travel stories', `See ${c.stories} travel ${c.stories === 1 ? 'story' : 'stories'}`);
@@ -157,6 +162,11 @@
         const link = document.createElement('a');
         link.href = c.href;
         link.textContent = `${c.stories} travel ${c.stories === 1 ? 'story' : 'stories'}`;
+        detail.append(link);
+      } else if (!c.listed) {
+        const link = document.createElement('a');
+        link.href = c.href;
+        link.textContent = 'Travel stories by state';
         detail.append(link);
       } else {
         detail.append(c.stories ? `${c.stories} travel stories` : 'No travel stories yet');
