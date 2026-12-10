@@ -5,6 +5,7 @@
 
 $ink: #0b0b0d;
 $accent: #f2a65a;  // The track map's traveled amber, as in the split layout.
+$accent-hover: #f8c38d;
 $text: #f3f3f5;
 $reveal: .9s;
 $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
@@ -187,6 +188,9 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
       font-size: clamp(1.35rem, 1.8vw, 1.65rem);
       line-height: 1.45;
       text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
+
+      a { color: $accent; }
+      a:hover { color: $accent-hover; }
     }
 
     .subsections a { color: rgba(255, 255, 255, .85); }
@@ -396,6 +400,10 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
       }
 
       .content > p ~ p { display: none; }
+
+      // Links in the summary stand out in amber, as in the stories' text.
+      .content > p a { color: $accent; }
+      .content > p a:hover { color: $accent-hover; }
 
       // The link to the story (or the trip's stories), as an amber-outlined pill that fills in on hover.
       .read-more {
