@@ -40,14 +40,27 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
   ul.ps-places, .ps-place-intro { display: block; }
   .ps-hero-text ul.terms { display: none; }
 
-  // A top-level page's breadcrumb (just the way home) sits inside its title; set it on a line of its own, as the
-  // other pages' breadcrumbs are.
-  .ps-hero-text .top-section-home {
+  // A top-level page's breadcrumb (just the way home, and a "≻" after it) sits inside its title; set it as the
+  // other pages' breadcrumbs are, on a line of its own: the house alone, small and gray.
+  .ps-hero .ps-hero-text h1.title .top-section-home {
     display: block;
-    margin-bottom: .5rem;
-    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0;  // Hides the "≻", which is bare text.
     line-height: 1;
-    opacity: .8;
+
+    a { font-size: 0; }
+
+    // The theme's icon box is narrower than the glyph, which then hangs past the page's left edge.
+    .icon {
+      width: auto;
+      height: auto;
+      justify-content: flex-start;
+    }
+
+    i {
+      color: #6f6f82;
+      font-size: 1rem;
+    }
   }
 
   .ps-meta {
@@ -182,7 +195,7 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
         color: #fff;
         font-family: expo-sans-pro, sans-serif;
         font-weight: 400;
-        font-size: clamp(3.5rem, 8vw, 7.5rem);
+        font-size: clamp(3rem, 6vw, 5.75rem);
         line-height: .95;
         letter-spacing: -.01em;
         text-shadow: 0 2px 24px rgba(0, 0, 0, .45);

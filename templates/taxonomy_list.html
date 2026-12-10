@@ -17,7 +17,7 @@
 {% block terms -%}
 {{ super() }}
 {%- if taxonomy.name == "state" and terms | length > 0 -%}
-<p class="ps-place-intro">The {{ terms | length }} US states and territories I've told travel stories from so far.</p>
+<p class="ps-place-intro">I’ve been to all 50 states and some of the territories, but so far I’ve told travel stories from only the {{ terms | length }} below.</p>
 {%- set picks = load_data(path = "data/state-photos.toml") %}
 <ul class="ps-places">
   {%- for term in terms | sort(attribute = "slug") -%}
