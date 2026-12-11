@@ -89,9 +89,7 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
     padding: 0;
     border: 1.5px solid rgba(255, 255, 255, .55);
     border-radius: 50%;
-    background: rgba(0, 0, 0, .25);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, .45);
     color: #fff;
     cursor: pointer;
     animation: ps-bob 2.6s ease-in-out infinite;
@@ -250,9 +248,7 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
     padding: .6rem 1rem .6rem 1.3rem;
     border: 1.5px solid rgba(255, 255, 255, .55);
     border-radius: 999px;
-    background: rgba(0, 0, 0, .25);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, .45);
     color: #fff;
     font-family: expo-sans-pro, sans-serif;
     font-weight: 600;
@@ -476,9 +472,7 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
           padding: .55rem 1.15rem .5rem;
           border: 1.5px solid $accent;
           border-radius: 999px;
-          background: rgba(10, 10, 12, .35);
-          backdrop-filter: blur(6px);
-          -webkit-backdrop-filter: blur(6px);
+          background: rgba(10, 10, 12, .55);
           color: $accent;
           transition: background .2s ease, color .2s ease;
         }

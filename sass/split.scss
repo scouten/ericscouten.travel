@@ -558,9 +558,7 @@ $opening-text: #f3f3f5;
     padding: .6rem 1rem .6rem 1.3rem;
     border: 1.5px solid rgba(255, 255, 255, .55);
     border-radius: 999px;
-    background: rgba(0, 0, 0, .25);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, .45);
     color: #fff;
     font-family: expo-sans-pro, sans-serif;
     font-weight: 600;
@@ -648,9 +646,10 @@ $opening-text: #f3f3f5;
     position: absolute;
     z-index: 1;
     border-radius: 10px 0 0 10px;  // Square against the window's edge.
-    background: rgba(8, 8, 10, .5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+
+    // A plain, darker ground rather than a blurred one: a backdrop blur is redrawn on every frame the shade scrolls,
+    // which older GPUs can't keep up with.
+    background: rgba(8, 8, 10, .64);
     opacity: 0;
     pointer-events: none;
     transition: opacity $fade ease;
@@ -691,8 +690,7 @@ $opening-text: #f3f3f5;
     clip-path: inset(0 0 0 0 round 10px 0 0 0);
   }
 
-  // The text sits over the stage and over its own ground. (Sharing the ground's layer, it would end up under the
-  // ground's blur.)
+  // The text sits over the stage and over its own ground, which is positioned, so the text needs a layer above it.
   #es-content > * {
     position: relative;
     z-index: 2;
@@ -760,9 +758,7 @@ $opening-text: #f3f3f5;
     // A soft, dark ground of its own, tucked into the photo's corner, keeps it legible over any photo.
     padding: .3rem .75rem .35rem;
     border-radius: 0 6px 0 0;
-    background: rgba(8, 8, 10, .5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(8, 8, 10, .64);
 
     color: rgba(255, 255, 255, .92);
     font-family: expo-sans-pro, sans-serif;
@@ -794,13 +790,13 @@ $opening-text: #f3f3f5;
     bottom: 0;
     width: var(--split-col);  // As wide as the text's shade above it.
 
-    // The same soft, dark, blurred ground as the text's shade above it.
+    // The same soft, dark ground as the text's shade above it.
     border: 0;
     border-radius: 10px 0 0 0;
     box-shadow: none;
-    background: rgba(8, 8, 10, .5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(8, 8, 10, .64);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 
     opacity: 1 !important;
     clip-path: inset(var(--split-map-height) 0 0 0 round 10px 0 0 0);

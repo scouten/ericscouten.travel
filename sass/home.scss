@@ -127,8 +127,7 @@ $sans: expo-sans-pro, sans-serif;
   margin: 0 0 1.4rem;
   padding: .4rem .9rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .14);
-  backdrop-filter: blur(6px);
+  background: linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)), rgba(8, 8, 10, .35);
   color: $text;
   font-family: $sans;
   font-weight: 600;
@@ -573,7 +572,7 @@ $sans: expo-sans-pro, sans-serif;
   justify-content: center;
   gap: .8rem;
 
-  .hm-pill { backdrop-filter: blur(6px); background: rgba(8, 8, 10, .3); }
+  .hm-pill { background: rgba(8, 8, 10, .5); }
 
   .hm-pill:hover, .hm-pill:focus-visible { background: $accent; }
 
