@@ -320,8 +320,8 @@
 
   // A video stops when the stage scrolls out of the window, and starts again when it comes back.
   let stageWasInView = null;
-  function watchStage() {
-    const inView = stageInView();
+  function watchStage(box) {
+    const inView = box.bottom > 0 && box.top < innerHeight;
     if (inView === stageWasInView) return;
     stageWasInView = inView;
     const s = scenes[current];
@@ -330,40 +330,81 @@
     else if (AUTOPLAY) playVideo(s);
   }
 
+  // Runs once per frame while the reader scrolls, so it reads what it needs from the layout before it writes
+  // anything to it (a read after a write makes the browser lay the page out again), and takes what doesn't move
+  // with the scroll from `geo` (see `measure`).
   function update() {
     if (!root.classList.contains('es-split')) return;
-    const storyTop = hero ? hero.getBoundingClientRect().bottom : story.getBoundingClientRect().top;
+    if (!measured) measure();
+
+    const box = stage.getBoundingClientRect();
+    const headerHeight = readHeader();
+    const barHeight = readMapBar();
+    const clipEdge = readClipEdge();
+
+    const storyTop = (hero ? geo.heroBottom : geo.storyTop) - scrollY;
     root.classList.toggle('es-split-engaged', storyTop < innerHeight * ENGAGED_LINE);
 
     // While the stage reaches up to the header, its edge runs on up behind the header to the top of the window.
-    const box = stage.getBoundingClientRect();
-    const pinTop = parseFloat(getComputedStyle(stage).top) || 0;
-    root.classList.toggle('es-split-pinned', box.top <= pinTop + 1 && box.bottom > pinTop);
+    root.classList.toggle('es-split-pinned', box.top <= geo.stageTop + 1 && box.bottom > geo.stageTop);
 
     show(sceneAtReadingLine());
     showNext();
-    watchStage();
-    watchMap();
-    watchHeader();
-    placeShades();
-    clipText();
-    placeCaption();
+    watchStage(box);
+    const mapChanged = watchMap(barHeight);
+    watchHeader(headerHeight);
+    clipText(clipEdge);
+    followCaption();
+
+    // The map's size, which the text's clip follows, was read before it changed; take it again next frame.
+    if (mapChanged) onScroll();
   }
 
   // In full bleed, the caption lies in the photo's lower left corner, wherever its letter-boxing puts it. Over a
   // video, it rises just above the player's controls while they show, which it would otherwise cover, and settles
   // back as they fade away (`--split-caption-lift`, eased in split.scss).
   function placeCaption() {
-    caption.style.left = caption.style.bottom = '';
-    caption.style.setProperty('--split-caption-lift', '0px');
-    if (!root.classList.contains('es-split-opening') || !(current >= 0)) return;
-    const photo = scenes[current].frame.querySelector('.split-photo, .video-wrapper');
-    if (!photo) return;
-    const p = shownBox(photo);
-    const st = stage.getBoundingClientRect();
-    caption.style.left = (p.left - st.left) + 'px';
-    caption.style.bottom = (st.bottom - p.bottom) + 'px';
-    caption.style.setProperty('--split-caption-lift', controlsHeight(photo) + 'px');
+    let left = '', bottom = '', lift = 0;
+    const scene = bleed() && scenes[current];
+    const photo = scene && scene.frame.querySelector('.split-photo, .video-wrapper');
+    if (photo) {
+      const p = shownBox(photo);
+      const st = stage.getBoundingClientRect();
+      left = (p.left - st.left) + 'px';
+      bottom = (st.bottom - p.bottom) + 'px';
+      lift = controlsHeight(photo);
+    }
+    caption.style.left = left;
+    caption.style.bottom = bottom;
+    caption.style.setProperty('--split-caption-lift', lift + 'px');
+  }
+
+  // The caption moves only when the photo does, not with the scroll: when the stage takes another photo, or the
+  // photo's frame changes shape (making room for the next story's link, a video's map, the header), or the window
+  // does. A frame eases into its new shape (`$settle` in split.scss), so the caption follows it there.
+  const CAPTION_FOLLOW = 500;  // In ms; a little longer than `$settle`.
+  let captionKey = '';
+  let captionUntil = 0;
+  let captionFollowing = false;
+
+  function followCaption() {
+    const s = scenes[current];
+
+    const key = [current, root.classList.contains('es-split-last'), mapBar, headerSolid, !!(s && s.logged),
+      innerWidth, innerHeight].join();
+
+    if (key === captionKey) return;
+    captionKey = key;
+    placeCaption();
+    captionUntil = performance.now() + CAPTION_FOLLOW;
+    if (captionFollowing) return;
+    captionFollowing = true;
+
+    requestAnimationFrame(function step(now) {
+      placeCaption();
+      if (now < captionUntil) requestAnimationFrame(step);
+      else captionFollowing = false;
+    });
   }
 
   // The height of a video's controls while they show, else 0. Video.js shows them once the video has started,
@@ -400,11 +441,44 @@
     story.insertBefore(sc.shade, content);
   });
 
-  function placeShades() {
-    if (!root.classList.contains('es-split-opening')) return;
+  // In full bleed, the text keeps above the map's info line: each line fades out as it nears the info line's top
+  // edge, rather than running on behind it.
+  const CLIP_GAP = 24;   // Room between the text and the map.
+  const CLIP_FADE = 48;  // How far the text takes to fade out above that.
+  const textEls = rest.filter(el => !isMedia(el));
+
+  // ------------------------------------------------------------ the layout, measured
+  // Where things sit on the page (not in the window). The text doesn't move against the page as the reader scrolls,
+  // so this is measured only when the layout changes (`remeasure`), and a frame of scrolling takes each one's place in
+  // the window as its place on the page less `scrollY`. The shades are placed here too, since they only follow the
+  // text.
+  const geo = { stageTop: 0, storyTop: 0, heroBottom: 0, starts: [], clip: [] };
+  let measured = false;
+
+  function remeasure() {
+    measured = false;
+    onScroll();
+  }
+
+  function measure() {
+    measured = true;
+    const y = scrollY;
     const base = story.getBoundingClientRect();
-    scenes.forEach(sc => {
-      if (!sc.shade) return;
+    geo.stageTop = parseFloat(getComputedStyle(stage).top) || 0;
+    geo.storyTop = base.top + y;
+    geo.heroBottom = hero ? hero.getBoundingClientRect().bottom + y : 0;
+    geo.starts = scenes.map(s => s.start.getBoundingClientRect().top + y);
+    geo.clip = [];
+    if (!bleed()) return;
+
+    textEls.forEach(el => {
+      const r = el.getBoundingClientRect();
+      geo.clip.push({ el, top: r.top + y, bottom: r.bottom + y });
+    });
+
+    // Each scene's shade spans its text, measured for all of them before any is moved.
+    const boxes = scenes.map(sc => {
+      if (!sc.shade) return null;
       let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
       sc.text.forEach(el => {
         const r = el.getBoundingClientRect();
@@ -414,45 +488,64 @@
         left = Math.min(left, r.left);
         right = Math.max(right, r.right);
       });
-      if (top === Infinity) return;
+
+      if (top === Infinity) return null;
+
+      return {
+        top: top - base.top - SHADE_PAD_Y,
+        left: left - base.left - SHADE_PAD_X,
+        width: right - left + 2 * SHADE_PAD_X,
+        height: bottom - top + 2 * SHADE_PAD_Y,
+      };
+    });
+
+    scenes.forEach((sc, i) => {
+      const b = boxes[i];
+      if (!b) return;
       const st = sc.shade.style;
-      st.top = (top - base.top - SHADE_PAD_Y) + 'px';
-      st.left = (left - base.left - SHADE_PAD_X) + 'px';
-      st.width = (right - left + 2 * SHADE_PAD_X) + 'px';
-      st.height = (bottom - top + 2 * SHADE_PAD_Y) + 'px';
+      st.top = b.top + 'px';
+      st.left = b.left + 'px';
+      st.width = b.width + 'px';
+      st.height = b.height + 'px';
+      geo.clip.push({ el: sc.shade, top: geo.storyTop + b.top, bottom: geo.storyTop + b.top + b.height });
     });
   }
 
-  // In full bleed, the text keeps above the map's info line: each line fades out as it nears the info line's top
-  // edge, rather than running on behind it.
-  const CLIP_GAP = 24;   // Room between the text and the map.
-  const CLIP_FADE = 48;  // How far the text takes to fade out above that.
-  const textEls = rest.filter(el => !isMedia(el));
-  let clipped = [];
-
-  function unclip(el) {
-    el.style.maskImage = el.style.webkitMaskImage = '';
-  }
-
-  function clipText() {
-    clipped.forEach(unclip);
-    clipped = [];
-    if (!root.classList.contains('es-split-opening')) return;
-
-    map = map || document.querySelector('.es-track-widget.is-corner');
-    const bar = map && (root.classList.contains('es-split-tracked') ? map : map.querySelector('.es-track-bar'));
+  // Where the text's clip ends in the window (see `clipText`): above the map's info line, or above the whole map
+  // where it stands open beside a video. Null for no clip.
+  function readClipEdge() {
+    if (!bleed() || !map) return null;
+    const bar = root.classList.contains('es-split-tracked') ? map : map.querySelector('.es-track-bar');
     const m = bar && bar.getBoundingClientRect();
-    if (!m || !m.height || m.top >= innerHeight) return;
-    const edge = m.top - CLIP_GAP;
+    if (!m || !m.height || m.top >= innerHeight) return null;
+    return m.top - CLIP_GAP;
+  }
 
-    textEls.concat(scenes.map(sc => sc.shade).filter(Boolean)).forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom <= edge - CLIP_FADE || r.top >= innerHeight) return;
-      const end = edge - r.top;
-      const mask = 'linear-gradient(to bottom, #000 ' + (end - CLIP_FADE) + 'px, transparent ' + end + 'px)';
-      el.style.maskImage = el.style.webkitMaskImage = mask;
-      clipped.push(el);
-    });
+  // Each element's mask is written only when it changes, and rounded to the pixel, so a frame of scrolling touches
+  // only the few lines fading out above the map.
+  let masks = new Map();
+
+  function setMask(el, mask) {
+    el.style.maskImage = el.style.webkitMaskImage = mask;
+  }
+
+  function clipText(edge) {
+    const wanted = new Map();
+    if (edge !== null && bleed()) {
+      const y = scrollY;
+
+      geo.clip.forEach(({ el, top, bottom }) => {
+        top -= y;
+        bottom -= y;
+        if (bottom <= edge - CLIP_FADE || top >= innerHeight) return;
+        const end = Math.round(edge - top);
+        wanted.set(el, 'linear-gradient(to bottom, #000 ' + (end - CLIP_FADE) + 'px, transparent ' + end + 'px)');
+      });
+    }
+
+    masks.forEach((_, el) => { if (!wanted.has(el)) setMask(el, ''); });
+    wanted.forEach((mask, el) => { if (masks.get(el) !== mask) setMask(el, mask); });
+    masks = wanted;
   }
 
   // The part of an element the reader sees: for a letter-boxed photo, the picture within its box.
@@ -474,10 +567,10 @@
   const COLLAPSED_KEY = 'es-track-collapsed';
   let mapReadied = false;
   function readyMap() {
-    if (mapReadied || !map || map.hidden || !root.classList.contains('es-split-opening')) return;
+    if (mapReadied || !map || map.hidden || !root.classList.contains('es-split-opening')) return false;
     mapReadied = true;
     const button = map.querySelector('.es-track-collapse');
-    if (!button || !map.classList.contains('is-collapsed')) return;
+    if (!button || !map.classList.contains('is-collapsed')) return false;
     let chosen = null;
     try { chosen = localStorage.getItem(COLLAPSED_KEY); } catch (e) { /* Private mode. */ }
     button.click();
@@ -485,6 +578,7 @@
       if (chosen === null) localStorage.removeItem(COLLAPSED_KEY);
       else localStorage.setItem(COLLAPSED_KEY, chosen);
     } catch (e) { /* Private mode. */ }
+    return true;
   }
 
   let map = null;  // The theme's map widget, once it has been set up.
@@ -492,9 +586,12 @@
   // stylesheet keeps it below `--split-header-solid`, the header's height but for that foot.
   const HEADER_FADE = 0.3;  // The share of the header's height its background takes to fade out.
   let headerSolid = -1;
-  function watchHeader() {
+  function readHeader() {
     const header = document.getElementById('header');
-    const height = header ? Math.round(header.getBoundingClientRect().height * (1 - HEADER_FADE)) : 0;
+    return header ? Math.round(header.getBoundingClientRect().height * (1 - HEADER_FADE)) : 0;
+  }
+
+  function watchHeader(height) {
     if (height === headerSolid) return;
     headerSolid = height;
     root.style.setProperty('--split-header-solid', height + 'px');
@@ -534,25 +631,36 @@
   }
 
   let mapBar = -1;
-  function watchMap() {
+  function readMapBar() {
     map = map || document.querySelector('.es-track-widget.is-corner');
-    readyMap();
     const bar = map && !map.hidden && map.querySelector('.es-track-bar');
-    root.classList.toggle('es-split-tracked', bleed() && current >= 0 && !!scenes[current].logged);
-    const height = bar && current >= 0 ? Math.round(bar.getBoundingClientRect().height) : 0;
-    if (height === mapBar) return;
-    mapBar = height;
-    root.style.setProperty('--split-map-bar', height + 'px');
+    return bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+  }
+
+  // Whether the map has changed its size or shape since it was read this frame.
+  function watchMap(barHeight) {
+    const opened = readyMap();
+    const tracked = bleed() && current >= 0 && !!scenes[current].logged;
+    const changed = opened || tracked !== root.classList.contains('es-split-tracked');
+    root.classList.toggle('es-split-tracked', tracked);
+    const height = current >= 0 ? barHeight : 0;
+    if (height !== mapBar) {
+      mapBar = height;
+      root.style.setProperty('--split-map-bar', height + 'px');
+    }
+
+    return changed;
   }
 
   // The scene whose text has reached the reading line: the last one to start above it. Until the opening has
   // scrolled up past it, the opening holds the stage.
   function sceneAtReadingLine() {
-    const y = innerHeight * readingLine();
-    if (hero && hero.getBoundingClientRect().bottom > innerHeight * BLEED_OPENING_LINE) return -1;
+    if (!measured) measure();
+    const y = scrollY + innerHeight * readingLine();
+    if (hero && geo.heroBottom - scrollY > innerHeight * BLEED_OPENING_LINE) return -1;
     let k = 0;
     for (let i = 1; i < scenes.length; i++) {
-      if (scenes[i].start.getBoundingClientRect().top > y) break;
+      if (geo.starts[i] > y) break;
       k = i;
     }
     return k;
@@ -565,7 +673,7 @@
     let on = !!next && current === last;
     if (on && root.classList.contains('es-split-opening')) {
       const y = innerHeight * (readingLine() - LAST_LINGER);
-      on = scenes[last].start.getBoundingClientRect().top <= y;
+      on = geo.starts[last] - scrollY <= y;
     }
     root.classList.toggle('es-split-last', on);
   }
@@ -805,7 +913,7 @@
     clearTimeout(paceTimer);
     paceTimer = setTimeout(() => {
       pace();
-      onScroll();
+      remeasure();
     }, 150);
   }
 
@@ -823,7 +931,8 @@
     placeTitle(on);
     placeVideos(on);
     pace();
-    clipText();
+    measured = false;
+    clipText(null);
     if (on) {
       current = null;
       update();
@@ -909,10 +1018,18 @@
   wide.addEventListener('change', apply);
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => {
-    onScroll();
+    remeasure();
     repace();
     if (root.classList.contains('es-split')) placeTitle(true);
   });
+
+  // The text moves against the page only when the layout changes: as its photos, fonts, and videos load, as the
+  // script makes room for a short scene, or as the window changes size.
+  if ('ResizeObserver' in window) {
+    const watch = new ResizeObserver(remeasure);
+    watch.observe(page);
+    watch.observe(content);
+  }
 
   // The text's height settles once its web fonts have loaded.
   if (document.fonts) document.fonts.ready.then(repace);
