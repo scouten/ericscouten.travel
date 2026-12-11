@@ -9,6 +9,7 @@ hide_from_section = true
 country_map = true
 cover = "es-3359-003"
 cover_cdn_key = "img/v1/2016/11/es-3359-003"
+cover_alt = "A tall coconut palm rises above a lush, misty valley of tropical rainforest along the Micoud Highway in Saint Lucia, with low clouds drifting across the green hillsides and a rugged mountain peak partly veiled under an overcast sky."
 +++
 
 I'll admit it. I'm a travel addict.
