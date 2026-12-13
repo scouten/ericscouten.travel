@@ -10,7 +10,7 @@ state = ["Colorado", "Utah"]
 distance = "520 km / 323 mi"
 route = "Denver, Colorado, to Vernal, Utah"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/08/2022-08-22-back-to-utah.kml"
+track_key = "track/v2/2022/08/2022-08-22.json"
 bounds = {sw = [39.501, -109.511], ne = [40.456, -105.100]}
 cover = "es-4404-012"
 cover_cdn_key = "img/v1/2022/08/es-4404-012"

@@ -7,10 +7,10 @@ updated = 2022-10-18T19:14:09-07:00
 state = ["Utah", "Washington"]
 
 [extra]
-distance = "1422 km / 883 mi"
+distance = "1,423 km / 884 mi"
 route = "Vernal, Utah, to Seattle, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/08/2022-08-23-back-to-seattle.kml"
+track_key = "track/v2/2022/08/2022-08-23.json"
 bounds = {sw = [40.152, -122.319], ne = [47.460, -109.532]}
 cover = "es-4405-035"
 cover_cdn_key = "img/v1/2022/08/es-4405-035"
