@@ -7,10 +7,10 @@ updated = 2022-12-10T12:44:59-07:00
 state = ["Louisiana"]
 
 [extra]
-distance = "385 km / 239 mi"
+distance = "387 km / 240 mi"
 route = "New Orleans to Grand Isle, Louisiana, and back"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/10/2022-10-15-grand-isle.kml"
+track_key = "track/v2/2022/10/2022-10-15a.json"
 bounds = {sw = [29.113, -90.573], ne = [30.010, -89.954]}
 cover = "es-4426-066"
 cover_cdn_key = "img/v1/2022/10/es-4426-066"

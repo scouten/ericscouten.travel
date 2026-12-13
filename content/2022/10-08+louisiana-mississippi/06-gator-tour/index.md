@@ -7,10 +7,10 @@ updated = 2022-11-25T16:14:52-07:00
 state = ["Louisiana"]
 
 [extra]
-distance = "133 km / 83 mi"
+distance = "134 km / 83 mi"
 route = "New Orleans to Slidell, Louisiana, and back"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/10/2022-10-13-gator-tour.kml"
+track_key = "track/v2/2022/10/2022-10-13.json"
 bounds = {sw = [29.941, -90.086], ne = [30.271, -89.659]}
 cover = "es-4423-362"
 cover_cdn_key = "img/v1/2022/10/es-4423-362"

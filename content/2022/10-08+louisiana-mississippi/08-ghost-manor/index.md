@@ -7,11 +7,13 @@ updated = 2022-12-11T17:47:50-07:00
 state = ["Louisiana"]
 
 [extra]
+distance = "2.8 km / 1.7 mi"
 markers = "markers.js"
 bounds = {sw = [29.918, -90.09], ne = [29.938, -90.07]}
 cover = "es-4428-045"
 cover_cdn_key = "img/v1/2022/10/es-4428-045"
 cover_alt = "A three-story Victorian house elaborately decorated for Halloween at night, lit in dramatic blue, purple, and red lights, with skeletons, mummies, giant spiders, oversized cobwebs, jack-o’-lanterns, and a sign reading “Ghost Manor” across its balconies and porch, partly framed by dark tree branches."
+track_key = "track/v2/2022/10/2022-10-15b.json"
 +++
 
 Friends told us that we should walk down a certain street in the Garden District at night and there would be a show to behold. Mind you, New Orleans in general does not disappoint when it comes to Halloween decor, but our friends were right. This house stood out.
