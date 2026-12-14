@@ -9,12 +9,14 @@ aliases = ["2022/05-27-ensign-peak"]
 state = ["Utah"]
 
 [extra]
+distance = "1,215 km / 755 mi"
 route = "Ensign Peak, Salt Lake City, Utah"
 markers = "markers.js"
 bounds = {sw = [40.785, -111.9], ne = [40.805, -111.88]}
 cover = "es-4358-054"
 cover_cdn_key = "img/v1/2022/05/es-4358-054"
 cover_alt = "A green foothill landscape under a broad, cloudy sky, with sagebrush-covered slopes framing a winding dirt trail edged by a wooden rail fence in the lower left. Rocky, grassy ridges lead toward distant mountains, with a portion of a valley town visible in the middle distance."
+track_key = "track/v2/2022/05/2022-05-27.json"
 +++
 
 I'm in Utah for a few days for a family visit. I had a few hours to myself upon arrival and decided to check out the [Ensign Peak Trail](https://www.visitsaltlake.com/listing/ensign-peak/55163/), which offered some nice views from above the city.

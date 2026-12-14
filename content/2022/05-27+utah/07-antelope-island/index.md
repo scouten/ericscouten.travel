@@ -7,10 +7,11 @@ updated = 2022-06-19T12:41:49-07:00
 state = ["Utah"]
 
 [extra]
-distance = "282 km / 175 mi"
+distance = "272 km / 169 mi"
 route = "Salt Lake City to Antelope Island State Park, west of Syracuse, Utah"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/06/2022-06-03-antelope-island.kml"
+track_key = "track/v2/2022/06/2022-06-03.json"
+parks = ["relation/3984835"]  # Antelope Island State Park
 bounds = {sw = [40.756, -112.252], ne = [41.283, -111.871]}
 cover = "es-4361-169"
 cover_cdn_key = "img/v1/2022/06/es-4361-169"

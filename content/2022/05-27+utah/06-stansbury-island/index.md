@@ -10,7 +10,7 @@ state = ["Utah"]
 distance = "195 km / 121 mi"
 route = "Salt Lake City to Stansbury Island, Utah, and back"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/06/2022-06-02-stansbury-island.kml"
+track_key = "track/v2/2022/06/2022-06-02.json"
 bounds = {sw = [40.548, -112.550], ne = [40.914, -111.896]}
 cover = "es-4361-148"
 cover_cdn_key = "img/v1/2022/06/es-4361-148"
