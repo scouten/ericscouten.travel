@@ -7,10 +7,10 @@ updated = 2022-05-06T19:58:14-07:00
 state = ["Washington", "Idaho"]
 
 [extra]
-distance = "1217 km / 756 mi"
+distance = "1,218 km / 757 mi"
 route = "Salt Lake City, Utah, to Pullman, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/04/2022-04-20-salt-lake-city-to-pullman.kml"
+track_key = "track/v2/2022/04/2022-04-20.json"
 bounds = {sw = [40.750, -117.541], ne = [47.737, -111.902]}
 cover = "es-4334-002"
 cover_cdn_key = "img/v1/2022/04/es-4334-002"
