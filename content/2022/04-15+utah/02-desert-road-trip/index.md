@@ -7,10 +7,10 @@ updated = 2022-05-03T08:27:58-07:00
 state = ["Utah", "Nevada"]
 
 [extra]
-distance = "886 km / 551 mi"
+distance = "887 km / 551 mi"
 route = "Salt Lake City to Park City, Utah"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/04/2022-04-16-desert-road-trip.kml"
+track_key = "track/v2/2022/04/2022-04-16.json"
 bounds = {sw = [39.020, -114.874], ne = [40.823, -111.509]}
 cover = "es-4330-081"
 cover_cdn_key = "img/v1/2022/04/es-4330-081"

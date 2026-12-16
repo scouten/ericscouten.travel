@@ -7,10 +7,10 @@ updated = 2022-05-02T12:43:58-07:00
 state = ["Washington", "Idaho", "Utah"]
 
 [extra]
-distance = "1476 km / 917 mi"
+distance = "1,476 km / 917 mi"
 route = "Olympia, Washington, to Salt Lake City, Utah"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/04/2022-04-15-spokane-and-salt-lake-city.kml"
+track_key = "track/v2/2022/04/2022-04-15.json"
 bounds = {sw = [40.534, -122.869], ne = [47.642, -111.894]}
 cover = "es-4329-013"
 cover_cdn_key = "img/v1/2022/04/es-4329-013"
