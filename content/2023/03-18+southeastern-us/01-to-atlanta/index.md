@@ -21,7 +21,7 @@ Here goes a great new adventure! I flew today to Atlanta, Georgia, as part of a 
 
 <!-- more -->
 
-I'll spend most of this time with my partner, Lisa Rozmyn, but the first few days are mostly solo travel while she and her daughter enjoy some mom:daughter time.
+I'll spend most of this time with Lisa but the first few days are mostly solo travel while she and her daughter enjoy some mom:daughter time.
 
 The day started, as many of my days do, in search of coffee. I had spent the night in Seattle's Ballard neighborhood before heading to the airport.
 

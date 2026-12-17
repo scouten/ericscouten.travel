@@ -17,7 +17,7 @@ cover_cdn_key = "img/v1/2022/01/es-4308-127"
 cover_alt = "View along a waterfront building’s wooden pier deck at dusk, with a railing and moss-covered pilings in the foreground overlooking choppy river water; the long span of a bridge and distant hills sit under a soft orange and blue sunset sky."
 +++
 
-My partner and I took an impromptu trip to Portland and Astoria this weekend. We discovered two great hotels and added three new parks to the [146 Parks](https://146parks.blog) project.
+Lisa and I took an impromptu trip to Portland and Astoria this weekend. We discovered two great hotels and added three new parks to the [146 Parks](https://146parks.blog) project.
 
 <!-- more -->
 

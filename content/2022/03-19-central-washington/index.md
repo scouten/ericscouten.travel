@@ -17,7 +17,7 @@ cover_cdn_key = "img/v1/2022/03/es-4321-096"
 cover_alt = "An empty two-lane asphalt road runs straight through flat, dry grassland toward the massive flat-topped basalt butte of Steamboat Rock under a heavily overcast gray sky."
 +++
 
-The idea, [again](../01-14-eastern-washington/) was to visit some more parks for the [146 Parks](https://146parks.blog) project. Weather intervened and my plans had to change a bit, but a good trip was had nonetheless.
+The idea, [again](../01-14-eastern-washington/), was to visit some more parks for the [146 Parks](https://146parks.blog) project. Weather intervened and my plans had to change a bit, but a good trip was had nonetheless.
 
 <!-- more -->
 

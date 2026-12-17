@@ -17,7 +17,7 @@ cover = "es-4530-057"
 cover_cdn_key = "img/v1/2023/04/es-4530-057"
 +++
 
-After 43 days on the road, I am happy to be back home. Today's travels took me from San Jose, California, over the Cascades, and to my partner's home in the south Sound.
+After 43 days on the road, I am happy to be back home. Today's travels took me from San Jose, California, over the Cascades, and to Lisa's home in the south Sound.
 
 <!-- more -->
 

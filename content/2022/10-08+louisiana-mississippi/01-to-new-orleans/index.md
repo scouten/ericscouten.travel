@@ -17,7 +17,7 @@ bounds = {sw = [29.949, -122.390], ne = [38.519, -90.062]}
 comments = true
 +++
 
-After a few days meeting with my team in our Bay Area offices, I flew to New Orleans to meet my partner who would be attending a conference here for a few days.
+After a few days meeting with my team in our Bay Area offices, I flew to New Orleans to meet Lisa who would be attending a conference here for a few days.
 
 <!-- more -->
 

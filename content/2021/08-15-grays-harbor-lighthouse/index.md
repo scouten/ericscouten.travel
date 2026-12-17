@@ -15,7 +15,7 @@ cover_cdn_key = "img/v1/2021/08/es-4244-002"
 cover_alt = "A tall white octagonal lighthouse with a dark lantern room rises above a grassy meadow and a border of evergreen and leafy trees under an overcast gray sky. RVs, a white pop-up tent and a flagpole stand near the base of the tower at Grays Harbor Lighthouse in Westport, Washington."
 +++
 
-My partner and I visited the Grays Harbor Lighthouse in Westport recently.
+Lisa and I visited the Grays Harbor Lighthouse in Westport recently.
 
 <!-- more -->
 
