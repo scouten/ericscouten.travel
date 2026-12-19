@@ -578,6 +578,37 @@
     return true;
   }
 
+  // In full bleed, two things tell the reader that there is a map to open: a button on the info line, and the map
+  // opening by itself for a moment as the first story of a visit begins.
+  //
+  // A click on the button, as anywhere on the corner map, opens the theme's large map.
+  let mapButton = null;
+  function addMapButton() {
+    const caption = !mapButton && map && map.querySelector('.es-track-caption');
+    if (!caption) return;
+    mapButton = document.createElement('button');
+    mapButton.type = 'button';
+    mapButton.className = 'split-map-hint';
+    mapButton.setAttribute('aria-label', 'Open the map');
+    mapButton.innerHTML = 'Map<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    caption.append(mapButton);
+  }
+
+  const PEEKED_KEY = 'split-map-peeked';
+  const PEEK_TIME = 3000;  // In ms.
+  let peeked = false;
+  try { peeked = !!sessionStorage.getItem(PEEKED_KEY); } catch (e) { /* Private mode. */ }
+
+  function peekMap() {
+    if (peeked || reduceMotion.matches || !bleed() || current < 0) return;
+    if (!map || map.hidden || !map.matches('.is-corner') || !map.querySelector('canvas')) return;
+    peeked = true;
+    try { sessionStorage.setItem(PEEKED_KEY, '1'); } catch (e) { /* Private mode. */ }
+    root.classList.add('es-split-map-peek');
+    setTimeout(() => root.classList.remove('es-split-map-peek'), PEEK_TIME);
+  }
+
   let map = null;  // The theme's map widget, once it has been set up.
   // In full bleed, a photo or video tucks under only the site header's fading foot, not its solid top: the
   // stylesheet keeps it below `--split-header-solid`, the header's height but for that foot.
@@ -637,6 +668,8 @@
   // Whether the map has changed its size or shape since it was read this frame.
   function watchMap(barHeight) {
     const opened = readyMap();
+    addMapButton();
+    peekMap();
     const tracked = bleed() && current >= 0 && !!scenes[current].logged;
     const changed = opened || tracked !== root.classList.contains('es-split-tracked');
     root.classList.toggle('es-split-tracked', tracked);
@@ -920,7 +953,8 @@
     root.classList.toggle('es-split', on);
     if (!on) root.classList.remove('es-split-pinned');
     if (!on) {
-      root.classList.remove('es-split-engaged', 'es-split-last', 'es-split-past', 'es-split-at-opening', 'es-split-tracked', 'es-split-leaving');
+      root.classList.remove('es-split-engaged', 'es-split-last', 'es-split-past', 'es-split-at-opening', 'es-split-tracked', 'es-split-leaving',
+        'es-split-map-peek');
       root.style.removeProperty('--split-map-bar');
       root.style.removeProperty('--split-header-solid');
       mapBar = headerSolid = -1;

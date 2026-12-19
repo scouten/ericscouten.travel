@@ -14,7 +14,7 @@ $next-background-hover: #1c1c21;
 $next-height: 4.5rem;
 
 #split-stage, .split-stage-track, .split-rule, .split-tail, .split-next, .split-hero, .split-caption, .split-text-shade, .split-rail,
-.split-onward { display: none; }
+.split-onward, .split-map-hint { display: none; }
 
 // Outside the split layout, the story's box is transparent to the page's layout.
 .split-story { display: contents; }
@@ -860,6 +860,39 @@ $opening-text: #f3f3f5;
     .es-track-collapse { display: none; }
 
     &:hover, &:focus-within { clip-path: inset(0 0 0 0 round 10px 0 0 0); }
+  }
+
+  // A button at the end of the info line hints that there is a map to open. It steps aside while the map is open.
+  .es-track-widget.is-corner .split-map-hint {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .6rem .35rem .75rem;
+    border: 1px solid rgba(242, 166, 90, .55);
+    border-radius: 999px;
+    background: transparent;
+    color: $chip-accent;
+    font: 600 .72rem/1 expo-sans-pro, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity .3s ease;
+
+    svg {
+      width: .9rem;
+      height: .9rem;
+    }
+  }
+
+  &.es-split-tracked .es-track-widget.is-corner .split-map-hint { visibility: hidden; }
+
+  &:not(.es-split-tracked) .es-track-widget.is-corner:is(:hover, :focus-within) .split-map-hint { opacity: .35; }
+
+  // The map opens by itself for a moment as a visit's first story begins (see `peekMap` in the script).
+  &.es-split-map-peek .es-track-widget.is-corner {
+    clip-path: inset(0 0 0 0 round 10px 0 0 0);
+    transition: transform $settle ease, clip-path .7s ease;
   }
 
   // A dot for each photo or video down the window's left edge, the current one lit, as on the sections' pages; each
