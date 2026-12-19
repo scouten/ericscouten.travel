@@ -30,16 +30,11 @@ $next-height: 4.5rem;
   // Without an opening to run under it, the page starts below the site's fixed header, as the theme's pages do.
   &:not(.es-split-opening) section.section { padding-top: 5rem !important; }
 
-  // Everything outside the story (the title above it; the map's own slot, the end mark, and the comments
-  // below it) runs the full width, as on the regular page, with its gutter.
-  .page > :not(.split-story):not(.split-hero) {
+  // Everything outside the story (the title above it; the map's own slot, and the end mark) runs the full
+  // width, as on the regular page, with its gutter. The comments keep the theme's own narrower, centered column.
+  .page > :not(.split-story):not(.split-hero):not(.comments) {
     margin-left: 1rem;
     margin-right: 1rem;
-  }
-
-  .page > .comments {
-    margin-left: auto;
-    margin-right: auto;
   }
 
   // The story's text lays itself out in the story's grid: the summary across the full width, as on the regular
