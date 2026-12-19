@@ -30,14 +30,14 @@ $next-height: 4.5rem;
   // Without an opening to run under it, the page starts below the site's fixed header, as the theme's pages do.
   &:not(.es-split-opening) section.section { padding-top: 5rem !important; }
 
-  // Everything outside the story (the title above it; the map's own slot, the end mark, the links to the next and
-  // previous pages, and the comments below it) runs the full width, as on the regular page, with its gutter.
+  // Everything outside the story (the title above it; the map's own slot, the end mark, and the comments
+  // below it) runs the full width, as on the regular page, with its gutter.
   .page > :not(.split-story):not(.split-hero) {
     margin-left: 1rem;
     margin-right: 1rem;
   }
 
-  .page > #next_prev, .page > .comments {
+  .page > .comments {
     margin-left: auto;
     margin-right: auto;
   }
@@ -80,32 +80,61 @@ $next-height: 4.5rem;
     height: 45vh;
   }
 
-  // The link to the next story closes the split view under the stage, set apart by a darker ground and drawn in the
-  // site's header face. It stops at the divider, so the corner map, which keeps to the text column, never covers it.
+  // The links to the next story and the previous one lie in a bar along the foot of the window, set apart by a darker
+  // ground and drawn in the site's header face. The bar stops at the divider, so the corner map, which keeps to the
+  // text column, never covers it.
   //
-  // It holds at the foot of the window, out of sight below it until the last photo arrives on the stage; then it
-  // slides up, the stage's photo making room for it, and rides there until the story's end brings it to its place.
+  // It waits out of sight below the window until the last photo arrives on the stage; then it slides up with the next
+  // story's link, the stage's photo making room for it. As that photo starts to scroll away, the previous story's link
+  // comes in beside it, and both stay there through the rest of the page (the day's map, the comments, and the
+  // footer), so the way on is always in view. While the day's map is in view, the corner map has moved into it, and
+  // the bar takes the window's full width.
   .split-next {
     display: flex;
-    grid-column: stage;
-    position: sticky;
+    position: fixed;
+    left: 0;
+    right: var(--split-col);
     bottom: 0;
-    z-index: 4;
-    box-sizing: border-box;
+    z-index: 640;  // Over the page, under the photos' dots (650) and the corner map (700).
     height: $next-height;
+    background: $next-background;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform $settle ease, visibility 0s linear $settle;
+  }
+
+  &.es-split-last .split-next, &.es-split-past .split-next {
+    transform: none;
+    visibility: visible;
+    transition: transform $settle ease, right $settle ease;
+  }
+
+  &.es-split-leaving .split-next { right: 0; }
+
+  // Room at the page's very end for its last lines to scroll up clear of the bar.
+  &:has(.split-next) footer { padding-bottom: calc(1em + #{$next-height}); }
+
+  // The bar does the work of the links after the end mark.
+  .page > #next_prev { display: none; }
+
+  // Each link's label, title, and arrow sit centered in its share of the bar.
+  .split-next-link {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    box-sizing: border-box;
     align-items: center;
+    justify-content: center;
     gap: .6rem;
     padding: 0 2rem;
-    background: $next-background;
+    overflow: hidden;
     color: #e6e6ea;
     font-family: expo-sans-pro, sans-serif;  // The Adobe Fonts kit serves it at 200, 400, and 600 only.
     font-weight: 400;
     font-size: 1.3rem;
     line-height: 1.3;
     text-decoration: none;
-    transform: translateY(100%);
-    visibility: hidden;
-    transition: background .2s ease, transform $settle ease, visibility 0s linear $settle;
+    transition: background .2s ease;
 
     &:hover, &:focus-visible { background: $next-background-hover; }
 
@@ -115,24 +144,44 @@ $next-height: 4.5rem;
     }
   }
 
-  &.es-split-last .split-next {
-    transform: none;
+  // The previous story's link takes no room until the last photo starts to scroll away; then it opens to half the bar.
+  .split-next-link.is-prev {
+    flex: 0 1 0;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: background .2s ease, flex-grow $settle ease, padding $settle ease, opacity $settle ease,
+      visibility 0s linear $settle;
+  }
+
+  &.es-split-past .split-next-link { flex: 1 1 0; }
+
+  &.es-split-past .split-next-link.is-prev {
+    padding: 0 2rem;
+    opacity: 1;
     visibility: visible;
-    transition: background .2s ease, transform $settle ease;
+    transition: background .2s ease, flex-grow $settle ease, padding $settle ease, opacity $settle ease;
   }
 
-  // The label and the title share one line of text, so they share its baseline; only that line and the arrow are
-  // centered in the bar.
-  // The label, title, and arrow sit centered under the photo.
+  // The label and the title run on as one text, so they share its baseline. Where the two links are short of room,
+  // beside the corner map, a long title takes a second line.
   .split-next-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     min-width: 0;
-    margin-left: auto;
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    text-wrap: balance;
   }
 
-  .split-next-arrow { flex-shrink: 0; }
+  // A title on two lines keeps to its arrow's side.
+  .split-next-link.is-next .split-next-text { text-align: right; }
+
+  @media (max-width: 1280px) {
+    .split-next-link { font-size: 1.05rem; }
+    &.es-split-past .split-next-link, &.es-split-past .split-next-link.is-prev { padding: 0 1.2rem; }
+  }
 
   .split-next-label {
     margin-right: .35em;
@@ -144,19 +193,23 @@ $next-height: 4.5rem;
   }
 
   .split-next-arrow {
-    margin-right: auto;
-    padding-left: .4rem;
+    flex-shrink: 0;
     color: $chip-accent;
     font-size: 1.4em;
     line-height: 1;
     transition: transform .2s ease;
   }
 
-  .split-next:hover .split-next-arrow, .split-next:focus-visible .split-next-arrow { transform: translateX(.3rem); }
+  .split-next-link.is-next:hover .split-next-arrow, .split-next-link.is-next:focus-visible .split-next-arrow {
+    transform: translateX(.3rem);
+  }
+
+  .split-next-link.is-prev:hover .split-next-arrow, .split-next-link.is-prev:focus-visible .split-next-arrow {
+    transform: translateX(-.3rem);
+  }
 
   // The stage's track spans the rows the stage holds still over, from the summary's rule to the column's foot. A
-  // sticky box holds still only within its parent, so the track (not the whole story) is what lets the stage scroll
-  // away above the next-story link rather than sliding down over it.
+  // sticky box holds still only within its parent, so the stage scrolls away with the track's end.
   .split-stage-track {
     display: block;
     grid-column: stage;
@@ -388,7 +441,12 @@ $next-height: 4.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .split-frame, .split-frame.is-current, .es-split .es-track-widget.is-corner, .split-next, .split-next-arrow { transition: none; }
+  .split-frame, .split-frame.is-current, .es-split .es-track-widget.is-corner, .es-split .split-next-arrow { transition: none; }
+
+  // These match the weight of the rules that set the bar's motion, so they win over them.
+  .es-split .split-next, .es-split.es-split-last .split-next, .es-split.es-split-past .split-next,
+  .es-split .split-next-link, .es-split .split-next-link.is-prev, .es-split.es-split-past .split-next-link.is-prev,
+  .es-split-opening .split-next::before { transition: none; }
 }
 
 // The divider between the stage and the text column runs on up behind the header while the stage is pinned beneath
@@ -730,16 +788,17 @@ $opening-text: #f3f3f5;
   // The opening's text scrolls well away, up under the header, before the story's text comes up after it.
   #es-content > .split-first { margin-top: 75vh; }
 
-  .split-next { z-index: 4; }
-
   // The photo is centered in the whole window, and the link's bar stops at the map, so the bar keeps room for the
   // map's width at its left to center the link under the photo. Where that's too tight, the room gives way first,
   // and the link moves over against the map.
   .split-next::before {
     content: '';
     flex: 0 1000 var(--split-col);
-    margin-right: -.6rem;  // Less the bar's gap.
+    transition: flex-basis $settle ease;
   }
+
+  // Once the photo scrolls away, the two links share the whole bar.
+  &.es-split-past .split-next::before { flex-basis: 0; }
 
   // Room after the story's text for its last photo to hold the whole window a while (`LAST_LINGER` in the script)
   // and then to make room for the link to the next story, before the stage scrolls away.

@@ -199,14 +199,11 @@
   if (rest.length) rest[0].classList.add('split-first');
   tail.style.gridRow = row++;
 
-  // The link to the next story (when there is one) closes the split view, beside the map, over the foot of the
-  // stage's track: the stage ends with it, so the photo, which makes room for it, always meets it. It holds at the
-  // foot of the window from the last photo on (see split.scss).
-  const next = document.getElementById('split-next');
-  if (next) {
-    story.appendChild(next);
-    next.style.gridRow = row++;
-  }
+  // The links to the next and previous stories are fixed to the foot of the window, beside the map, from the last
+  // photo on to the end of the page (see split.scss), so they take no row of their own.
+  const bar = document.getElementById('split-next');
+  const next = bar && bar.querySelector('.is-next');
+  if (bar) story.appendChild(bar);
   track.style.gridRow = firstRow + ' / ' + row;
 
   scenes.forEach((s, i) => {
@@ -349,7 +346,7 @@
     root.classList.toggle('es-split-pinned', box.top <= geo.stageTop + 1 && box.bottom > geo.stageTop);
 
     show(sceneAtReadingLine());
-    showNext();
+    showNext(box);
     watchStage(box);
     const mapChanged = watchMap(barHeight);
     watchHeader(headerHeight);
@@ -667,8 +664,8 @@
   }
 
   // The link to the next story comes up as the last photo arrives; in full bleed, once that photo has had the whole
-  // window for a while.
-  function showNext() {
+  // window for a while. The link to the previous story joins it once that photo starts to scroll away.
+  function showNext(box) {
     const last = scenes.length - 1;
     let on = !!next && current === last;
     if (on && root.classList.contains('es-split-opening')) {
@@ -676,6 +673,7 @@
       on = geo.starts[last] - scrollY <= y;
     }
     root.classList.toggle('es-split-last', on);
+    root.classList.toggle('es-split-past', current === last && box.bottom < innerHeight - 4);
   }
 
   // The track map follows the stage's photo rather than its own guess from the column, which moves on a little
@@ -922,7 +920,7 @@
     root.classList.toggle('es-split', on);
     if (!on) root.classList.remove('es-split-pinned');
     if (!on) {
-      root.classList.remove('es-split-engaged', 'es-split-last', 'es-split-at-opening', 'es-split-tracked', 'es-split-leaving');
+      root.classList.remove('es-split-engaged', 'es-split-last', 'es-split-past', 'es-split-at-opening', 'es-split-tracked', 'es-split-leaving');
       root.style.removeProperty('--split-map-bar');
       root.style.removeProperty('--split-header-solid');
       mapBar = headerSolid = -1;
