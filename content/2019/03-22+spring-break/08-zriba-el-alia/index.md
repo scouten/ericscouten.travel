@@ -11,7 +11,7 @@ first_published_on = "ericscouten.com"
 distance = "166 km / 103 mi"
 route = "La Marsa to Zriba El Alia to Tunis, Tunisia"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-30-zriba-el-alia.kml"
+track_key = "track/v2/2019/03/2019-03-30a.json"
 bounds = {sw = [36.314, 10.050], ne = [36.885, 10.332]}
 cover = "es-3922-032"
 cover_cdn_key = "img/v1/2019/03/es-3922-032"
@@ -36,7 +36,7 @@ We drove an hour or so south from Tunis ...
 
 Knowing my penchant for outdoor and cultural scenery, Sam chose to take me to the hillside settlement of Zriba El Alia, which is mostly abandoned, mostly well-preserved, and _entirely_ scenic.
 
-Herewith, a photo walk through Zriba El Alia:
+Herewith, a photo walk through Zriba El Alia ...
 
 {{ es_cdn_image(id = "es-3922-002", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3922-002", caption = "Zriba El Alia, Tunisia", alt = "A rocky hillside at Zriba El Alia, Tunisia, where weathered stone ruins of old buildings sit atop a massive outcrop of reddish-brown rock, with a dark cave-like opening carved into the rock on the right and green shrubs and small trees scattered across the slope under a clear blue sky.") }}
 
@@ -86,7 +86,7 @@ Herewith, a photo walk through Zriba El Alia:
 
 {{ es_cdn_image(id = "es-3922-075", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3922-075", caption = "Zriba El Alia, Tunisia", alt = "The ruins of an old stone village at Zriba El Alia in Tunisia, with crumbling dry-stone walls and a standing section featuring a recessed window, set on a hillside under a clear blue sky. Beyond the ruins, scattered whitewashed buildings, olive-dotted slopes, and distant hills and plains stretch to the horizon.") }}
 
-One last video of what driving through the countryside on our way back to the airport:
+One last video of what driving through the countryside on our way back to the airport ...
 
 {{ es_cdn_video(id = "es-3921-021", cdn_version = "v1", cdn_key = "vid/v1/2019/03/es-3921-021", caption = "Zaghouan, Tunisia") }}
 

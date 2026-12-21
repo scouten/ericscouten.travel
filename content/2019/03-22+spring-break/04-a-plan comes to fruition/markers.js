@@ -1,5 +1,6 @@
 function addGpxMarkers(map) {
     return [
+        addCdnGpxMarker(map, "es-3904-001", 35.085641, 33.380175, "img/v1/2019/03/es-3904-001"),
         addCdnGpxMarker(map, "es-3908-004", 35.816528, 14.528389, "img/v1/2019/03/es-3908-004"),
         addCdnGpxMarker(map, "es-3908-012", 35.849445, 14.495753, "img/v1/2019/03/es-3908-012"),
         addCdnGpxMarker(map, "es-3908-017", 35.888645, 14.410003, "img/v1/2019/03/es-3908-017"),

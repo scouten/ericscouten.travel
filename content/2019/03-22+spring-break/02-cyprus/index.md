@@ -8,10 +8,10 @@ country = ["Cyprus"]
 
 [extra]
 first_published_on = "ericscouten.com"
-distance = "3218 km / 2000 mi"
+distance = "3,216 km / 1,998 mi"
 route = "Dubai, United Arab Emirates, to Larnaca, Cyprus"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-24-cyprus.kml"
+track_key = "track/v2/2019/03/2019-03-24.json"
 bounds = {sw = [25.142, 32.399], ne = [35.039, 55.448]}
 cover = "es-3900-013"
 cover_cdn_key = "img/v1/2019/03/es-3900-013"

@@ -8,10 +8,10 @@ country = ["Malta"]
 
 [extra]
 first_published_on = "ericscouten.com"
-distance = "1927 km / 1197 mi"
+distance = "1,928 km / 1,198 mi"
 route = "Pyla, Cyprus, to Senglea, Malta"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-26-a-plan-comes-to-fruition.kml"
+track_key = "track/v2/2019/03/2019-03-26.json"
 bounds = {sw = [34.680, 14.328], ne = [35.987, 33.701]}
 cover = "es-3909-009"
 cover_cdn_key = "img/v1/2019/03/es-3909-009"
@@ -26,9 +26,11 @@ This plan had been in the works for years.
 
 But unlike the last two days, this plan came to fruition.
 
-{{ es_cdn_image(id = "es-3908-004", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3908-004", caption = "above Birżebbuġa, Malta", alt = "Aerial view from an airplane window over the patchwork farmland and coastal landscape near Birżebbuġa, Malta, with winding roads, scattered buildings, and the Mediterranean Sea stretching to the horizon. The aircraft’s wing is visible in the upper right against a hazy blue sky.") }}
+Before leaving Cyprus, I came back for one more look at that Turkish flag on the hills north of Nicosia that I mentioned yesterday.
 
-{{ es_cdn_image(id = "es-3908-012", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3908-012", caption = "28 🇲🇹 🇪🇺 · Malta International Airport, Luqa, Malta") }}
+{{ es_cdn_image(id = "es-3904-001", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3904-001", caption = "Latsia, Cyprus") }}
+
+{{ es_cdn_image(id = "es-3908-004", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3908-004", caption = "above Birżebbuġa, Malta", alt = "Aerial view from an airplane window over the patchwork farmland and coastal landscape near Birżebbuġa, Malta, with winding roads, scattered buildings, and the Mediterranean Sea stretching to the horizon. The aircraft’s wing is visible in the upper right against a hazy blue sky.") }}
 
 20 years ago, I had my first opportunity to visit Europe. From that first visit, to Germany, for work, I fell in love. I have enjoyed returning many times in the years since.
 
@@ -49,6 +51,8 @@ And ... ummm ... oops.
 What I wrote above back in 2019 and moved over to this site in 2023 is all still true, except ... as it turns out, I've not been to all 28 EU countries. Nor all 27, as they are now.
 
 Someday I shall visit Bulgaria and properly complete my 🇪🇺 exploration.
+
+{{ es_cdn_image(id = "es-3908-012", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3908-012", caption = "28 🇲🇹 🇪🇺 · Malta International Airport, Luqa, Malta") }}
 
 Meanwhile ... let's go back to Malta and what I wrote in 2019:
 

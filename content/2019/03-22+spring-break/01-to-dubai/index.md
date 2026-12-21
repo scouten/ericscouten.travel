@@ -9,10 +9,10 @@ country = ["United Arab Emirates"]
 
 [extra]
 first_published_on = "ericscouten.com"
-distance = "12,717 km / 7908 mi"
+distance = "12,694 km / 7,888 mi"
 route = "Seattle, Washington, to Dubai, United Arab Emirates"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-22-to-dubai.kml"
+track_key = "track/v2/2019/03/2019-03-22.json"
 bounds = {sw = [25.242, -122.509], ne = [70.041, 55.376]}
 cover = "es-3896-003"
 cover_cdn_key = "img/v1/2019/03/es-3896-003"

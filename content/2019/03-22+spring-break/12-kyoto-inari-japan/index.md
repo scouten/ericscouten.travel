@@ -7,10 +7,10 @@ updated = 2023-06-06T20:05:11-07:00
 country = ["Japan"]
 
 [extra]
-distance = "23 km / 14 mi"
+distance = "21 km / 13 mi"
 route = "around Kyōto, Japan"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/04/2019-04-03-kyoto-inari-japan.kml"
+track_key = "track/v2/2019/04/2019-04-03.json"
 bounds = {sw = [34.966, 135.756], ne = [35.012, 135.781]}
 cover = "es-3928-021"
 cover_cdn_key = "img/v1/2019/04/es-3928-021"
@@ -21,7 +21,7 @@ We spent today exploring the city of Kyōto.
 
 <!-- more -->
 
-We started with a simple walk around our immediate neighborhood:
+We started with a simple walk around our immediate neighborhood ...
 
 {{ es_cdn_image(id = "es-3927-004", cdn_version = "v1", cdn_key = "img/v1/2019/04/es-3927-004", title = "BooBoo Park", caption = "Would you park here? · I probably wouldn’t … · Kyōto, Japan") }}
 
@@ -31,7 +31,7 @@ We started with a simple walk around our immediate neighborhood:
 
 {{ es_cdn_image(id = "es-3932-019", cdn_version = "v1", cdn_key = "img/v1/2019/04/es-3932-019", title = "Just for a Moment", caption = "Kyōto, Japan", alt = "Cherry blossom branches in full bloom hang over a shallow stream in Kyōto, with a traditional wooden fence and moss-covered stone embankment lining the far bank. Morning light falls softly on the pale pink sakura petals and the gently rippling water below.") }}
 
-The [Yasaka Shrine](https://en.wikipedia.org/wiki/Yasaka_Shrine) is just a few minutes' walk from where we're staying:
+The [Yasaka Shrine](https://en.wikipedia.org/wiki/Yasaka_Shrine) is just a few minutes' walk from where we're staying ...
 
 {{ es_cdn_image(id = "es-3932-027", cdn_version = "v1", cdn_key = "img/v1/2019/04/es-3932-027", caption = "Yasaka Shrine, Kyōto, Japan", alt = "The vermilion two-story West Romon gate of Yasaka Shrine in Kyoto, with its curved grey tiled roof, white walls and green-shuttered side buildings, flanked by stone guardian lion-dogs and backed by tall trees. Groups of visitors gather on the stone steps and along the railing in the foreground under a bright overcast sky.") }}
 
@@ -67,7 +67,7 @@ The [Yasaka Shrine](https://en.wikipedia.org/wiki/Yasaka_Shrine) is just a few m
 
 {{ es_cdn_image(id = "es-3928-016", cdn_version = "v1", cdn_key = "img/v1/2019/04/es-3928-016", caption = "Kyōto, Japan", alt = "A Japanese greengrocer’s streetside display with a pyramid of red-and-yellow Jonagold apples priced at 98 yen, handwritten price signs in Japanese, and boxes of produce including oranges, eggplants, strawberries (amaou), bananas, and herbs arranged in cardboard boxes and green crates.") }}
 
-Ayla had done some research that suggested the Inari shrine would be worth visiting. She was _so_ right about that! We took a short train ride and spent the afternoon there:
+Ayla had done some research that suggested the Inari shrine would be worth visiting. She was _so_ right about that! We took a short train ride and spent the afternoon there ...
 
 {{ es_cdn_image(id = "as-3935-085", cdn_version = "v1", cdn_key = "img/v1/2019/04/as-3935-085", caption = "Inari, Kyōto, Japan", creator = "Ayla Scouten") }}
 
