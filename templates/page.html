@@ -81,6 +81,7 @@
 </nav>
 {%- endif %}
 {#- The page's cover leads the photos in its opening (see static/split-page.js). #}
+<script src="/dot-rail.js"></script>
 <script src="/split-page.js"
   {%- if page.extra.cover and page.extra.cover_cdn_key %} data-cover="https://img.ericscouten.com/{{ page.extra.cover_cdn_key }}/{{ page.extra.cover }}"{% endif -%}
 ></script>
@@ -90,6 +91,7 @@
     it opens on its cover and the countries' photos under its title and words, and each country gets a window of
     its own. Elsewhere, it keeps its list of cards. #}
 {%- if page.extra.country_map %}
+<script src="/dot-rail.js"></script>
 <script src="/photo-section.js"
   data-list="#es-content > ul.countries"
   data-noun="country"

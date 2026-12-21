@@ -3,6 +3,8 @@
 // canvas and its few lines of text laid over it. Every rule for that waits on the `es-photo-section` class, which the
 // script sets only on a wide screen; elsewhere, the rules at the foot keep the theme's own list of cards.
 
+@import 'dot-rail';
+
 $ink: #0b0b0d;
 $accent: #f2a65a;  // The track map's traveled amber, as in the split layout.
 $accent-hover: #f8c38d;
@@ -517,16 +519,10 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
   }
 
   // ---------------------------------------------------------- the rail
-  // A dot for each story down the window's left edge, the current one lit; each names its story on hover.
+  // A dot for each story down the window's left edge (sass/_dot-rail.scss), the current one lit. It comes up
+  // once the first story takes the focus line, and goes past the last.
   .ps-rail {
-    display: flex;
-    flex-direction: column;
-    gap: .7rem;
-    position: fixed;
-    z-index: 650;
-    left: 1.6rem;
-    top: 50%;
-    transform: translateY(-50%);
+    @include dot-rail($accent);
     opacity: 0;
     pointer-events: none;
     transition: opacity .4s ease;
@@ -534,45 +530,6 @@ $fade: .9s;  // How long one story's photo takes to cross-fade into the next.
     &.is-shown {
       opacity: 1;
       pointer-events: auto;
-    }
-
-    a {
-      position: relative;
-      display: block;
-      width: 9px;
-      height: 9px;
-      border: 1.5px solid rgba(255, 255, 255, .7);
-      border-radius: 50%;
-      box-shadow: 0 0 6px rgba(0, 0, 0, .5);
-      transition: background .25s ease, border-color .25s ease, transform .25s ease;
-
-      &::after {
-        content: attr(title);
-        position: absolute;
-        left: 1.3rem;
-        top: 50%;
-        transform: translateY(-50%);
-        padding: .25rem .55rem;
-        border-radius: 4px;
-        background: rgba(10, 10, 12, .75);
-        color: #fff;
-        font-family: expo-sans-pro, sans-serif;
-        font-size: .8rem;
-        white-space: nowrap;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity .2s ease;
-      }
-
-      &:hover::after, &:focus-visible::after { opacity: 1; }
-
-      &:hover { border-color: #fff; }
-
-      &.is-current {
-        background: $accent;
-        border-color: $accent;
-        transform: scale(1.3);
-      }
     }
   }
 

@@ -264,11 +264,12 @@
       s.frame.classList.toggle('is-current', i === k);
       s.media.classList.toggle('is-current', i === k);
       if (s.shade) s.shade.classList.toggle('is-current', i === k);
-      dots[i].classList.toggle('is-current', i === k);
 
       // The text of the scenes already behind the reader fades back, as their chips do.
       s.els.forEach(el => el.classList.toggle('is-past', i < k));
     });
+
+    rail.setCurrent(k);
 
     // A video stops when the reader moves on from it, and starts when the reader arrives at it.
     if (prev && prev.videoId) pauseVideo(prev);
@@ -980,28 +981,20 @@
     });
   });
 
-  // In full bleed, a dot for each photo or video down the window's left edge, as on the sections' pages, the
-  // current one lit: where the reader is, and a way to any photo. Each names its photo's place on hover.
-  const rail = document.createElement('nav');
-  rail.className = 'split-rail';
-  rail.setAttribute('aria-label', 'Photos on this page');
-  const dots = scenes.map((sc, i) => {
+  // In full bleed, a dot for each photo or video down the window's left edge (static/dot-rail.js), as on the
+  // sections' pages, the current one lit. Each names its photo's place on hover.
+  const rail = window.esDotRail('split-rail', 'Photos on this page', scenes.map((sc, i) => {
     const caption = sc.media.querySelector(':scope > .caption');
     const place = caption ? caption.textContent.trim().replace(/\s+/g, ' ').replace(CREDIT, '') : '';
-    const label = place || (sc.videoId ? 'Video ' : 'Photo ') + (i + 1);
-    const a = document.createElement('a');
-    a.href = '#';
-    a.title = label;
-    a.setAttribute('aria-label', label);
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      const top = sc.start.getBoundingClientRect().top + scrollY - innerHeight * goToLine() + 2;
-      scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    });
-    rail.append(a);
-    return a;
-  });
-  if (scenes.length > 1) document.body.append(rail);  // A lone dot would say nothing.
+    return {
+      label: place || (sc.videoId ? 'Video ' : 'Photo ') + (i + 1),
+      go: () => {
+        const top = sc.start.getBoundingClientRect().top + scrollY - innerHeight * goToLine() + 2;
+        scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      },
+    };
+  }));
+  if (scenes.length > 1) document.body.append(rail.el);  // A lone dot would say nothing.
 
   // A chip brings its photo back to the stage, its text well up in the window.
   scenes.forEach(s => {
