@@ -7,11 +7,13 @@ updated = 2022-11-24T18:22:25-07:00
 state = ["Louisiana"]
 
 [extra]
+distance = "11 km / 7 mi"
 markers = "markers.js"
 bounds = {sw = [29.939, -90.076], ne = [29.959, -90.056]}
 cover = "es-4421-006"
 cover_cdn_key = "img/v1/2022/10/es-4421-006"
 cover_alt = "The illuminated stone facade of a historic hotel in New Orleans at dusk, with a lit marquee spelling HOTEL over a dark canopied entrance, three arched bays with hanging lantern lights, and carved lettering reading ‘Grand Lodge of Louisiana’ above. Two men and a woman stand outside on the sidewalk looking at their phones, with flags projecting from the upper floors."
+track_key = "track/v2/2022/10/2022-10-09.json"
 +++
 
 On Sunday, we mostly laid low and explored the immediate area around our hotel.

@@ -8,10 +8,10 @@ country = ["Malta"]
 
 [extra]
 first_published_on = "ericscouten.com"
-distance = "124 km / 77 mi"
+distance = "123 km / 77 mi"
 route = "Senglea to Gozo, Malta and back"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-27-a-rainy-day-in-gozo.kml"
+track_key = "track/v2/2019/03/2019-03-27.json"
 bounds = {sw = [35.844, 14.215], ne = [36.076, 14.522]}
 cover = "es-3910-079"
 cover_cdn_key = "img/v1/2019/03/es-3910-079"
@@ -40,7 +40,9 @@ Upon arrival, I drove up to Gozo's main city of Victoria and walked around for a
 
 {{ es_cdn_image(id = "es-3910-046", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3910-046", caption = "Victoria, Gozo, Malta", alt = "A grand entrance of a weathered pale limestone building in Victoria, Gozo, framed by two classical columns supporting a balustraded balcony above. The double doors feature leaded glass panels marked with the monogram “SDC,” flanked by louvered shutters, with a wet road and crosswalk markings in the foreground.") }}
 
-{{ es_cdn_image(id = "es-3910-049", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3910-049", caption = "Somebody lost their umbrella on this rainy day. · Victoria, Gozo, Malta", alt = "A black folded umbrella lies abandoned on a wet tiled sidewalk outside a greengrocer in Victoria, Gozo, where crates of fresh produce — kiwis, oranges, bananas, carrots and peppers — are stacked in Coca-Cola crates and cardboard boxes beside the shop’s open door. Cars are parked along the rain-soaked street under overcast skies.") }}
+Somebody lost their umbrella on this rainy day.
+
+{{ es_cdn_image(id = "es-3910-049", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3910-049", caption = "Victoria, Gozo, Malta", alt = "A black folded umbrella lies abandoned on a wet tiled sidewalk outside a greengrocer in Victoria, Gozo, where crates of fresh produce — kiwis, oranges, bananas, carrots and peppers — are stacked in Coca-Cola crates and cardboard boxes beside the shop’s open door. Cars are parked along the rain-soaked street under overcast skies.") }}
 
 {{ es_cdn_image(id = "es-3910-054", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3910-054", caption = "Victoria, Gozo, Malta", alt = "A narrow, wet backstreet in Victoria, Gozo, lined with weathered limestone buildings featuring wrought-iron balconies and double yellow lines painted along the left kerb, with a red car and a few figures parked in the distance under an overcast sky.") }}
 

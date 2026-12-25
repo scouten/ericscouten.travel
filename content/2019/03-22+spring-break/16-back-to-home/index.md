@@ -7,10 +7,10 @@ updated = 2023-06-11T15:37:37-07:00
 country = ["Japan"]
 
 [extra]
-distance = "9148 km / 5684 mi"
+distance = "9,124 km / 5,670 mi"
 route = "Tōkyō, Japan, to Seattle, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/04/2019-04-07-back-to-home.kml"
+track_key = "track/v2/2019/04/2019-04-07.json"
 bounds = {sw = [33.657, 134.975], ne = [49.100, -122.294]}
 cover = "es-3940-019"
 cover_cdn_key = "img/v1/2019/04/es-3940-019"

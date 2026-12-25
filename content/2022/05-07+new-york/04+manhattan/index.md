@@ -13,6 +13,7 @@ bounds = {sw = [40.721, -74], ne = [40.741, -73.98]}
 cover = "es-4344-009"
 cover_cdn_key = "img/v1/2022/05/es-4344-009"
 cover_alt = "A leafy urban park on a bright spring morning, with green trees, low hedges atop a stone retaining wall, and granite steps with a black iron handrail leading up to a paved plaza. City buildings, including a tall skyscraper, rise beyond the trees under a clear blue sky."
+track_key = "track/v2/2022/05/2022-05-12+manhattan.json"
 +++
 
 And now to business ...

@@ -7,17 +7,19 @@ updated = 2022-11-25T11:37:36-07:00
 state = ["Louisiana"]
 
 [extra]
+distance = "5.2 km / 3.2 mi"
 markers = "markers.js"
 bounds = {sw = [29.95, -90.073], ne = [29.97, -90.053]}
 cover = "es-4422-011"
 cover_cdn_key = "img/v1/2022/10/es-4422-011"
+track_key = "track/v2/2022/10/2022-10-11.json"
 +++
 
 With the conference nearly over, we decided to take an evening walking tour of the French Quarter and to learn about the city's ghostly history.
 
 <!-- more -->
 
-This being New Orleans, we were walking with drinks in our hands (yes, that's legal there, unlike most of the US) and we were asked not to make audio or video recordings during the tour. So the ghost stories didn't really come home with us. My advice: Go see the tour on your own!
+This being New Orleans, we were walking with drinks in our hands (yes, that's legal here, unlike most of the US) and we were asked not to make audio or video recordings during the tour. So the ghost stories didn't really come home with us. My advice: Go see the tour on your own!
 
 Haunted or not, the tour served as an excuse to admire the well-preserved history of the city. Here are a few of our favorites:
 

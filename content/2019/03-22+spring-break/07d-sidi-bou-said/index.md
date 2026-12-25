@@ -11,7 +11,7 @@ first_published_on = "ericscouten.com"
 distance = "56 km / 35 mi"
 route = "Mohammedia to Sidi Bou Said, Tunisia"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-29-d-sidi-bou-said.kml"
+track_key = "track/v2/2019/03/2019-03-29d.json"
 bounds = {sw = [36.605, 10.166], ne = [36.874, 10.352]}
 cover = "es-3918-203"
 cover_cdn_key = "img/v1/2019/03/es-3918-203"

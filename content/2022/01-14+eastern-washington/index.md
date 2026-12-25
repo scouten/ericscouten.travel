@@ -7,10 +7,10 @@ updated = 2022-01-17T19:41:43-08:00
 state = ["Washington"]
 
 [extra]
-distance = "1351 km / 840 mi"
+distance = "1,274 km / 792 mi"
 route = "to Spokane, Washington, and back over 3.5 days"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/01/2022-01-17-eastern-washington.kml"
+track_key = "track/v2/2022/01/2022-01-14.json"
 bounds = {sw = [46.937, -122.713], ne = [47.921, -117.094]}
 cover = "es-4305-052"
 cover_cdn_key = "img/v1/2022/01/es-4305-052"

@@ -11,7 +11,7 @@ first_published_on = "ericscouten.com"
 distance = "346 km / 215 mi"
 route = "around Cyprus"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-25-im-sorry-boss.kml"
+track_key = "track/v2/2019/03/2019-03-25.json"
 bounds = {sw = [34.695, 32.897], ne = [35.175, 34.081]}
 cover = "es-3902-023"
 cover_cdn_key = "img/v1/2019/03/es-3902-023"
@@ -59,9 +59,7 @@ It's fascinating and a bit macabre to drive through a tourist area in off-season
 
 ## Step 3: Nicosia
 
-I made it to Nicosia, where I spotted this Turkish flag on the hills north of Nicosia — presumably a bit of a jab to Greek Cypriot commuters on their way into their capitol.
-
-{{ es_cdn_image(id = "es-3904-001", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3904-001", caption = "Latsia, Cyprus") }}
+I made it to Nicosia, where I spotted a Turkish flag on the hills north of Nicosia — presumably a bit of a jab to Greek Cypriot commuters on their way into their capitol. Wish I'd captured a photo of it.
 
 I parked and walked a bit around the old city. This was on my way to the border crossing ...
 
@@ -140,6 +138,8 @@ And, for that, I’m thankful. If the Turkish authorities were going to have a p
 ## Road Trip Therapy
 
 A little frazzled from that unexpected encounter, I left Nicosia and went for a longish drive back to my hotel by way of the mountains west of the city. That was welcome therapy, and you’ll find below some photos taken from the South, looking across the border to the North.
+
+_Edit from 2026:_ I've been redoing the map technology on my site. As I do so, I'm sad to report that the updated satellite view shows that this idyllic if frought view is now the site of a recently-constructed motorway. The peaceful view is at least saved for posterity ...
 
 {{ es_cdn_image(id = "es-3902-011", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3902-011", caption = "Kato Koutrafas, Cyprus", alt = "A solitary dark-green tree stands at the edge of a green field under a vast clear blue sky near Kato Koutrafas, Cyprus, with a dirt track in the foreground and distant plains and a utility pole with power lines overhead.") }}
 

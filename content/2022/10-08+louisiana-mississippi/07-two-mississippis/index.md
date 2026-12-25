@@ -7,10 +7,10 @@ updated = 2022-12-10T09:42:49-08:00
 state = ["Louisiana", "Mississippi"]
 
 [extra]
-distance = "490 km / 305 mi"
+distance = "497 km / 309 mi"
 route = "New Orleans to Venice, Louisiana to Pass Christian, Mississippi, and back"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/10/2022-10-14-two-mississippis.kml"
+track_key = "track/v2/2022/10/2022-10-14.json"
 bounds = {sw = [29.237, -90.086], ne = [30.346, -89.144]}
 cover = "es-4425-153"
 cover_cdn_key = "img/v1/2022/10/es-4425-153"

@@ -7,17 +7,17 @@ updated = 2022-02-02T19:30:00-08:00
 state = ["Oregon", "Washington"]
 
 [extra]
-distance = "780 km / 485 mi"
+distance = "774 km / 481 mi"
 route = "to Portland and Astoria, Oregon, and back over three days"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/01/2022-01-23-portland-astoria.kml"
+track_key = "track/v2/2022/01/2022-01-21.json"
 bounds = {sw = [45.516, -124.064], ne = [47.754, -122.461]}
 cover = "es-4308-127"
 cover_cdn_key = "img/v1/2022/01/es-4308-127"
 cover_alt = "View along a waterfront building’s wooden pier deck at dusk, with a railing and moss-covered pilings in the foreground overlooking choppy river water; the long span of a bridge and distant hills sit under a soft orange and blue sunset sky."
 +++
 
-My partner and I took an impromptu trip to Portland and Astoria this weekend. We discovered two great hotels and added three new parks to the [146 Parks](https://146parks.blog) project.
+Lisa and I took an impromptu trip to Portland and Astoria this weekend. We discovered two great hotels and added three new parks to the [146 Parks](https://146parks.blog) project.
 
 <!-- more -->
 

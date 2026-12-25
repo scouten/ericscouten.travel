@@ -199,14 +199,11 @@
   if (rest.length) rest[0].classList.add('split-first');
   tail.style.gridRow = row++;
 
-  // The link to the next story (when there is one) closes the split view, beside the map, over the foot of the
-  // stage's track: the stage ends with it, so the photo, which makes room for it, always meets it. It holds at the
-  // foot of the window from the last photo on (see split.scss).
-  const next = document.getElementById('split-next');
-  if (next) {
-    story.appendChild(next);
-    next.style.gridRow = row++;
-  }
+  // The links to the next and previous stories are fixed to the foot of the window, beside the map, from the last
+  // photo on to the end of the page (see split.scss), so they take no row of their own.
+  const bar = document.getElementById('split-next');
+  const next = bar && bar.querySelector('.is-next');
+  if (bar) story.appendChild(bar);
   track.style.gridRow = firstRow + ' / ' + row;
 
   scenes.forEach((s, i) => {
@@ -267,11 +264,12 @@
       s.frame.classList.toggle('is-current', i === k);
       s.media.classList.toggle('is-current', i === k);
       if (s.shade) s.shade.classList.toggle('is-current', i === k);
-      dots[i].classList.toggle('is-current', i === k);
 
       // The text of the scenes already behind the reader fades back, as their chips do.
       s.els.forEach(el => el.classList.toggle('is-past', i < k));
     });
+
+    rail.setCurrent(k);
 
     // A video stops when the reader moves on from it, and starts when the reader arrives at it.
     if (prev && prev.videoId) pauseVideo(prev);
@@ -349,7 +347,7 @@
     root.classList.toggle('es-split-pinned', box.top <= geo.stageTop + 1 && box.bottom > geo.stageTop);
 
     show(sceneAtReadingLine());
-    showNext();
+    showNext(box);
     watchStage(box);
     const mapChanged = watchMap(barHeight);
     watchHeader(headerHeight);
@@ -581,6 +579,37 @@
     return true;
   }
 
+  // In full bleed, two things tell the reader that there is a map to open: a button on the info line, and the map
+  // opening by itself for a moment as the first story of a visit begins.
+  //
+  // A click on the button, as anywhere on the corner map, opens the theme's large map.
+  let mapButton = null;
+  function addMapButton() {
+    const caption = !mapButton && map && map.querySelector('.es-track-caption');
+    if (!caption) return;
+    mapButton = document.createElement('button');
+    mapButton.type = 'button';
+    mapButton.className = 'split-map-hint';
+    mapButton.setAttribute('aria-label', 'Open the map');
+    mapButton.innerHTML = 'Map<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    caption.append(mapButton);
+  }
+
+  const PEEKED_KEY = 'split-map-peeked';
+  const PEEK_TIME = 3000;  // In ms.
+  let peeked = false;
+  try { peeked = !!sessionStorage.getItem(PEEKED_KEY); } catch (e) { /* Private mode. */ }
+
+  function peekMap() {
+    if (peeked || reduceMotion.matches || !bleed() || current < 0) return;
+    if (!map || map.hidden || !map.matches('.is-corner') || !map.querySelector('canvas')) return;
+    peeked = true;
+    try { sessionStorage.setItem(PEEKED_KEY, '1'); } catch (e) { /* Private mode. */ }
+    root.classList.add('es-split-map-peek');
+    setTimeout(() => root.classList.remove('es-split-map-peek'), PEEK_TIME);
+  }
+
   let map = null;  // The theme's map widget, once it has been set up.
   // In full bleed, a photo or video tucks under only the site header's fading foot, not its solid top: the
   // stylesheet keeps it below `--split-header-solid`, the header's height but for that foot.
@@ -640,6 +669,8 @@
   // Whether the map has changed its size or shape since it was read this frame.
   function watchMap(barHeight) {
     const opened = readyMap();
+    addMapButton();
+    peekMap();
     const tracked = bleed() && current >= 0 && !!scenes[current].logged;
     const changed = opened || tracked !== root.classList.contains('es-split-tracked');
     root.classList.toggle('es-split-tracked', tracked);
@@ -667,8 +698,8 @@
   }
 
   // The link to the next story comes up as the last photo arrives; in full bleed, once that photo has had the whole
-  // window for a while.
-  function showNext() {
+  // window for a while. The link to the previous story joins it once that photo starts to scroll away.
+  function showNext(box) {
     const last = scenes.length - 1;
     let on = !!next && current === last;
     if (on && root.classList.contains('es-split-opening')) {
@@ -676,6 +707,7 @@
       on = geo.starts[last] - scrollY <= y;
     }
     root.classList.toggle('es-split-last', on);
+    root.classList.toggle('es-split-past', current === last && box.bottom < innerHeight - 4);
   }
 
   // The track map follows the stage's photo rather than its own guess from the column, which moves on a little
@@ -922,7 +954,8 @@
     root.classList.toggle('es-split', on);
     if (!on) root.classList.remove('es-split-pinned');
     if (!on) {
-      root.classList.remove('es-split-engaged', 'es-split-last', 'es-split-at-opening', 'es-split-tracked', 'es-split-leaving');
+      root.classList.remove('es-split-engaged', 'es-split-last', 'es-split-past', 'es-split-at-opening', 'es-split-tracked', 'es-split-leaving',
+        'es-split-map-peek');
       root.style.removeProperty('--split-map-bar');
       root.style.removeProperty('--split-header-solid');
       mapBar = headerSolid = -1;
@@ -948,28 +981,20 @@
     });
   });
 
-  // In full bleed, a dot for each photo or video down the window's left edge, as on the sections' pages, the
-  // current one lit: where the reader is, and a way to any photo. Each names its photo's place on hover.
-  const rail = document.createElement('nav');
-  rail.className = 'split-rail';
-  rail.setAttribute('aria-label', 'Photos on this page');
-  const dots = scenes.map((sc, i) => {
+  // In full bleed, a dot for each photo or video down the window's left edge (static/dot-rail.js), as on the
+  // sections' pages, the current one lit. Each names its photo's place on hover.
+  const rail = window.esDotRail('split-rail', 'Photos on this page', scenes.map((sc, i) => {
     const caption = sc.media.querySelector(':scope > .caption');
     const place = caption ? caption.textContent.trim().replace(/\s+/g, ' ').replace(CREDIT, '') : '';
-    const label = place || (sc.videoId ? 'Video ' : 'Photo ') + (i + 1);
-    const a = document.createElement('a');
-    a.href = '#';
-    a.title = label;
-    a.setAttribute('aria-label', label);
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      const top = sc.start.getBoundingClientRect().top + scrollY - innerHeight * goToLine() + 2;
-      scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    });
-    rail.append(a);
-    return a;
-  });
-  if (scenes.length > 1) document.body.append(rail);  // A lone dot would say nothing.
+    return {
+      label: place || (sc.videoId ? 'Video ' : 'Photo ') + (i + 1),
+      go: () => {
+        const top = sc.start.getBoundingClientRect().top + scrollY - innerHeight * goToLine() + 2;
+        scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      },
+    };
+  }));
+  if (scenes.length > 1) document.body.append(rail.el);  // A lone dot would say nothing.
 
   // A chip brings its photo back to the stage, its text well up in the window.
   scenes.forEach(s => {

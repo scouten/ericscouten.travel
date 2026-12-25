@@ -7,10 +7,10 @@ updated = 2022-10-07T22:28:07-07:00
 state = ["Utah", "Washington"]
 
 [extra]
-distance = "1236 km / 768 mi"
+distance = "1,236 km / 768 mi"
 route = "Seattle, Washington, to Salt Lake City, Utah"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/08/2022-08-17-to-salt-lake.kml"
+track_key = "track/v2/2022/08/2022-08-17.json"
 bounds = {sw = [40.594, -122.308], ne = [47.620, -111.854]}
 cover = "es-4400-001"
 cover_cdn_key = "img/v1/2022/08/es-4400-001"

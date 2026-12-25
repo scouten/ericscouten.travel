@@ -7,10 +7,10 @@ updated = 2022-10-08T07:43:36-07:00
 state = ["Wyoming", "Colorado"]
 
 [extra]
-distance = "824 km / 512 mi"
+distance = "825 km / 512 mi"
 route = "Salt Lake City, Utah, to Denver, Colorado over two days"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/08/2022-08-20-long-way-to-denver.kml"
+track_key = "track/v2/2022/08/2022-08-19+20.json"
 bounds = {sw = [39.733, -111.842], ne = [41.793, -104.979]}
 cover = "es-4403-005"
 cover_cdn_key = "img/v1/2022/08/es-4403-005"

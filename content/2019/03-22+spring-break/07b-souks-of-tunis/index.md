@@ -11,7 +11,7 @@ first_published_on = "ericscouten.com"
 distance = "27 km / 17 mi"
 route = "La Marsa to Tunis, Tunisia"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-29-b-souks-of-tunis.kml"
+track_key = "track/v2/2019/03/2019-03-29b.json"
 bounds = {sw = [36.796, 10.169], ne = [36.906, 10.332]}
 cover = "es-3918-041"
 cover_cdn_key = "img/v1/2019/03/es-3918-041"
@@ -92,7 +92,7 @@ From here, we were in the narrow walkways of the souk markets.
 
 {{ es_cdn_image(id = "es-3918-073", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3918-073", alt = "A narrow cobblestone street in the medina of Tunis, with a tall octagonal minaret topped by a green roof rising in the background against a bright blue sky. Pedestrians, including a man in a blue suit walking away from the camera, move along the lane flanked by a whitewashed sandstone building with arched detailing on the right and shopfronts on the left.") }}
 
-Sam was able to get us access to a rooftop from which I captured these views of the central city:
+Sam was able to get us access to a rooftop from which I captured these views of the central city ...
 
 {{ es_cdn_image(id = "es-3918-078", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3918-078", alt = "A whitewashed rooftop terrace in Tunis framed by a tiled archway, its walls covered in blue, white, and ochre ceramic tiles with a green scalloped roof edge; beyond a low parapet and blue scrollwork railing, a tiled arcade and the hazy city skyline stretch out under a bright blue sky dotted with clouds.") }}
 

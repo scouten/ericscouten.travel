@@ -11,7 +11,7 @@ first_published_on = "ericscouten.com"
 distance = "2.1 km / 1.3 mi"
 route = "around La Marsa, Tunisia"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-29-a-la-marsa.kml"
+track_key = "track/v2/2019/03/2019-03-29a.json"
 bounds = {sw = [36.874, 10.323], ne = [36.894, 10.343]}
 cover = "es-3916-015"
 cover_cdn_key = "img/v1/2019/03/es-3916-015"

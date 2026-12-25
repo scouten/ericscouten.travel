@@ -7,10 +7,10 @@ updated = 2022-12-26T17:47:12-08:00
 state = ["Washington"]
 
 [extra]
-distance = "45 km / 28 mi"
+distance = "69 km / 43 mi"
 route = "around Lopez Island, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/11/2022-11-10-lopez-island-intro.kml"
+track_key = "track/v2/2022/11/2022-11-09.json"
 bounds = {sw = [48.426, -122.942], ne = [48.527, -122.814]}
 cover = "es-4432-044"
 cover_cdn_key = "img/v1/2022/11/es-4432-044"

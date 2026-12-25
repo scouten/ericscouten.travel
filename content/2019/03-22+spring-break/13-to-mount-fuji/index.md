@@ -7,10 +7,10 @@ updated = 2023-06-07T21:40:39-07:00
 country = ["Japan"]
 
 [extra]
-distance = "421 km / 262 mi"
+distance = "421 km / 261 mi"
 route = "Kyōto to Yamanakako, Japan"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/04/2019-04-04-to-mount-fuji.kml"
+track_key = "track/v2/2019/04/2019-04-04.json"
 bounds = {sw = [34.687, 135.758], ne = [35.436, 138.948]}
 cover = "es-3932-152"
 cover_cdn_key = "img/v1/2019/04/es-3932-152"
@@ -21,7 +21,7 @@ Any trip to Japan _must_ include a ride on the famously-fast Shinkansen trains.
 
 <!-- more -->
 
-We started today with a photo walk through [Heian Shrine](https://en.wikipedia.org/wiki/Heian_Shrine), near where we were staying:
+We started today with a photo walk through [Heian Shrine](https://en.wikipedia.org/wiki/Heian_Shrine), near where we were staying ...
 
 {{ es_cdn_image(id = "es-3932-132", cdn_version = "v1", cdn_key = "img/v1/2019/04/es-3932-132", caption = "Heian Shrine, Kyōto, Japan", alt = "A white paper lantern bearing a chrysanthemum crest hangs from a wooden stand within a vermilion-pillared gate at Heian Shrine in Kyōto, with white plaster walls behind and a thick straw shimenawa rope with paper streamers visible at upper right.") }}
 

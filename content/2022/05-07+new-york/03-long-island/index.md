@@ -7,10 +7,10 @@ updated = 2022-05-16T21:02:49-07:00
 state = ["New York"]
 
 [extra]
-distance = "278 km / 173 mi"
+distance = "266 km / 165 mi"
 route = "Port Jefferson to New York City, New York"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/05/2022-05-09-long-island.kml"
+track_key = "track/v2/2022/05/2022-05-09.json"
 bounds = {sw = [40.654, -73.990], ne = [41.160, -72.233]}
 cover = "es-4343-011"
 cover_cdn_key = "img/v1/2022/05/es-4343-011"

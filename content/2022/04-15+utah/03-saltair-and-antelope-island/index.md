@@ -7,10 +7,11 @@ updated = 2022-05-03T20:55:01-07:00
 state = ["Utah"]
 
 [extra]
-distance = "338 km / 210 mi"
+distance = "285 km / 177 mi"
 route = "Park City to Salt Lake City, Utah"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/04/2022-04-17-saltair-and-antelope-island.kml"
+track_key = "track/v2/2022/04/2022-04-17.json"
+parks = ["relation/3984835"]  # Antelope Island State Park
 bounds = {sw = [40.577, -112.253], ne = [41.089, -111.498]}
 cover = "es-4331-008"
 cover_cdn_key = "img/v1/2022/04/es-4331-008"

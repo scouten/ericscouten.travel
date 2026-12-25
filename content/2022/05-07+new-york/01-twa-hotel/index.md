@@ -7,10 +7,10 @@ updated = 2022-05-08T22:32:59-04:00
 state = ["Washington", "New York"]
 
 [extra]
-distance = "4120 km / 2560 mi"
+distance = "4,135 km / 2,570 mi"
 route = "Seattle, Washington, to New York, New York"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/05/2022-05-07-twa-hotel.kml"
+track_key = "track/v2/2022/05/2022-05-07.json"
 bounds = {sw = [40.344, -122.541], ne = [47.816, -73.519]}
 cover = "es-4340-035"
 cover_cdn_key = "img/v1/2022/05/es-4340-035"

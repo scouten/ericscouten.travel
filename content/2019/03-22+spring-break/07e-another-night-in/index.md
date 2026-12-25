@@ -7,10 +7,10 @@ updated = 2023-05-29T18:18:15-07:00
 country = ["Tunisia"]
 
 [extra]
-distance = "4.1 km / 2.5 mi"
+distance = "3.7 km / 2.3 mi"
 route = "Sidi Bou Said to La Marsa, Tunisia"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-29-e-another-night-in.kml"
+track_key = "track/v2/2019/03/2019-03-29e.json"
 bounds = {sw = [36.869, 10.329], ne = [36.889, 10.349]}
 cover = "es-3921-006"
 cover_cdn_key = "img/v1/2019/03/es-3921-006"
@@ -35,6 +35,6 @@ And ... what did I do? Went for yet another photo walk at sunset. This place is 
 
 Friday night and there’s a dance happening across the street from me:
 
-{{ es_cdn_video(id = "es-3917-004", cdn_version = "v1", cdn_key = "vid/v1/2019/03/es-3917-004", caption = "Douar el Houch, Tunisia") }}
+{{ es_cdn_video(id = "es-3921-004", cdn_version = "v1", cdn_key = "vid/v1/2019/03/es-3921-004", caption = "Douar el Houch, Tunisia") }}
 
 {{ es_cdn_image(id = "es-3921-006", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3921-006", alt = "A seaside promenade in La Marsa, Tunisia at dusk, with palm trees, glowing orange streetlights, and crowds of pedestrians strolling along a railing-lined walkway beside the Mediterranean, while a line of cars crawls through traffic on the road. The sky fades from deep blue to warm orange over the distant coastline and bay.") }}

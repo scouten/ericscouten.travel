@@ -10,7 +10,7 @@ state = ["Washington"]
 distance = "8.2 km / 5.1 mi"
 route = "Green Mountain State Forest, west of Bremerton, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/04/2022-04-30-green-mountain-hike.kml"
+track_key = "track/v2/2022/04/2022-04-30.json"
 bounds = {sw = [47.551, -122.823], ne = [47.571, -122.803]}
 cover = "es-4336-019"
 cover_cdn_key = "img/v1/2022/04/es-4336-019"

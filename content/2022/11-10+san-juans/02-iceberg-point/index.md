@@ -10,7 +10,7 @@ state = ["Washington"]
 distance = "4.1 km / 2.6 mi"
 route = "Iceberg Point, Lopez Island, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/11/2022-11-11-iceberg-point.kml"
+track_key = "track/v2/2022/11/2022-11-11.json"
 bounds = {sw = [48.412, -122.896], ne = [48.432, -122.876]}
 cover = "es-4433-009"
 cover_cdn_key = "img/v1/2022/11/es-4433-009"

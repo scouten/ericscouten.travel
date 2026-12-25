@@ -7,10 +7,12 @@ updated = 2022-12-12T20:10:13-07:00
 state = ["Louisiana"]
 
 [extra]
+distance = "2.8 km / 1.7 mi"
 markers = "markers.js"
 bounds = {sw = [29.928, -90.091], ne = [29.958, -90.065]}
 cover = "es-4428-031"
 cover_cdn_key = "img/v1/2022/10/es-4428-031"
+track_key = "track/v2/2022/10/2022-10-15+garden-district.json"
 +++
 
 These photos are mostly from our random evening walks around the Garden District and a few from when we went back to the French Quarter.

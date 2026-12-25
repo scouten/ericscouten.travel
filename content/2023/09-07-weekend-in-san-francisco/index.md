@@ -16,7 +16,7 @@ cover_cdn_key = "img/v1/2023/09/es-4572-019"
 track_key = "track/v2/2023/09/2023-09-07.json"
 +++
 
-My fiancé and I took a short trip to San Francisco this weekend. This was partly so I could have a couple of work-related meetings and partly just for fun.
+Lisa and I took a short trip to San Francisco this weekend. This was partly so I could have a couple of work-related meetings and partly just for fun.
 
 <!-- more -->
 

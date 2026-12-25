@@ -7,10 +7,10 @@ updated = 2026-09-03T22:03:40-07:00
 state = ["Minnesota"]
 
 [extra]
-distance = "1178 km / 732 mi"
+distance = "3,329 km / 2,068 mi"
 route = "around Minnesota over a week"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/06/2022-06-26+sanitized-3.kml"
+track_key = "track/v2/2022/06/2022-06-26.json"
 bounds = {sw = [44.878, -95.213], ne = [47.520, -91.196]}
 cover = "es-4381-033"
 cover_cdn_key = "img/v1/2022/07/es-4381-033"

@@ -8,4 +8,4 @@ cover = "es-4334-026"
 cover_cdn_key = "img/v1/2022/04/es-4334-026"
 +++
 
-After my [Utah family visit](../04-15+utah), I flew back to Eastern Washington for a few days with my partner.
+After my [Utah family visit](../04-15+utah), I flew back to Eastern Washington for a few days with Lisa.

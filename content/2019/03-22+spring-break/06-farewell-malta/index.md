@@ -8,10 +8,10 @@ country = ["Malta", "Tunisia"]
 
 [extra]
 first_published_on = "ericscouten.com"
-distance = "554 km / 344 mi"
+distance = "553 km / 344 mi"
 route = "Senglea, Malta, to La Marsa, Tunisia"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-28-farewell-malta.kml"
+track_key = "track/v2/2019/03/2019-03-28.json"
 bounds = {sw = [35.837, 10.052], ne = [36.885, 14.570]}
 cover = "es-3914-004"
 cover_cdn_key = "img/v1/2019/03/es-3914-004"
@@ -28,7 +28,7 @@ This trip is about exploring new places. Maybe some of them I will return to for
 
 {{ es_cdn_image(id = "es-3915-002", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3915-002", title = "Pages of Imperfection", caption = "Senglea, Malta", alt = "A black-and-white interior with a freestanding white bathtub set against a rough textured wall beneath an open window with a sheer curtain, soft morning light streaming in; a small round mirrored side table stands in the shadowed foreground under an arched ceiling.") }}
 
-I started this morning with a walk around the neighborhood where I've been staying:
+I started this morning with a walk around the neighborhood where I've been staying ...
 
 {{ es_cdn_image(id = "es-3914-004", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3914-004", caption = "Bormla, Malta", alt = "A sheltered harbour in Bormla, Malta, lined with moored white motor yachts and a small blue fishing boat, set against grand honey-coloured limestone fortifications and a historic building topped with a clock tower, under a bright blue sky with large white clouds.") }}
 
@@ -60,7 +60,7 @@ I started this morning with a walk around the neighborhood where I've been stayi
 
 {{ es_cdn_image(id = "es-3913-007", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3913-007", caption = "Senglea, Malta", alt = "A weathered pair of wooden double doors with peeling green and yellow paint, set in a rough stone doorway in Senglea, Malta. The doors bear faded signs and painted markings including “STORE No.15”, “STORE 15” and “SHED 5” in yellow paint, along with a red circled scrawl.") }}
 
-And then, since I had some time to spare, I drove a meandering route through the south of the island to the airport:
+And then, since I had some time to spare, I drove a meandering route through the south of the island to the airport ...
 
 {{ es_cdn_image(id = "es-3914-037", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3914-037", caption = "Marsaskala, Malta", alt = "A wide view across the turquoise waters of a bay in Marsaskala, Malta, with low-rise buildings and apartment blocks lining the distant shoreline under a bright blue sky dotted with puffy white clouds.") }}
 
@@ -82,7 +82,9 @@ We arrived near sunset, which made for some fun cloud- and sun-scapes on the way
 
 {{ es_cdn_image(id = "es-3913-018", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3913-018", caption = "above Manzil Bu Zalafah, Tunisia", alt = "An aerial view from above a layer of fluffy white cumulus clouds stretching to the horizon, lit by low afternoon sun, beneath a clear gradient blue sky.") }}
 
-{{ es_cdn_image(id = "es-3913-020", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3913-020", caption = "On approach to Tunis Airport, above Manzil Bu Zalafah, Tunisia", alt = "View from an airplane window showing the plane’s gray wing with a red-tipped winglet below towering white cumulus clouds, with the hazy brown-green landscape of Tunisia visible far below and clear blue sky above.") }}
+On approach to Tunis Airport ...
+
+{{ es_cdn_image(id = "es-3913-020", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3913-020", caption = "above Manzil Bu Zalafah, Tunisia", alt = "View from an airplane window showing the plane’s gray wing with a red-tipped winglet below towering white cumulus clouds, with the hazy brown-green landscape of Tunisia visible far below and clear blue sky above.") }}
 
 {{ es_cdn_image(id = "es-3913-029", cdn_version = "v1", cdn_key = "img/v1/2019/03/es-3913-029", caption = "above Lake of Tunis, Tunis, Tunisia", alt = "View from an airplane window of the wing silhouetted against a golden sun low on the horizon, with the Lake of Tunis shimmering below and hazy coastline and city stretching into the distance.") }}
 

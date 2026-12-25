@@ -8,10 +8,10 @@ country = ["Tunisia"]
 
 [extra]
 first_published_on = "ericscouten.com"
-distance = "27 km / 16 mi"
+distance = "28 km / 17 mi"
 route = "Tunisia to Mohammedia, Tunisia"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/03/2019-03-29-c-archaeological-site-uthina.kml"
+track_key = "track/v2/2019/03/2019-03-29c.json"
 bounds = {sw = [36.605, 10.166], ne = [36.802, 10.233]}
 cover = "es-3918-134"
 cover_cdn_key = "img/v1/2019/03/es-3918-134"

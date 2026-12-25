@@ -10,7 +10,7 @@ state = ["Colorado"]
 distance = "188 km / 117 mi"
 route = "Denver, Colorado, to Guanella Pass Summit and back"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/08/2022-08-21-guanella-pass.kml"
+track_key = "track/v2/2022/08/2022-08-21.json"
 bounds = {sw = [39.405, -105.731], ne = [39.767, -105.062]}
 cover = "es-4403-045"
 cover_cdn_key = "img/v1/2022/08/es-4403-045"

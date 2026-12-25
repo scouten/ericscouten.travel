@@ -7,10 +7,10 @@ updated = 2022-12-15T15:12:51-08:00
 state = ["Louisiana"]
 
 [extra]
-distance = "3652 km / 2269 mi"
+distance = "3,662 km / 2,276 mi"
 route = "New Orleans, Louisiana, to Seattle, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/10/2022-10-16-and-scene.kml"
+track_key = "track/v2/2022/10/2022-10-16.json"
 bounds = {sw = [29.940, -90.451], ne = [30.444, -90.073]}
 cover = "es-4429-081"
 cover_cdn_key = "img/v1/2022/10/es-4429-081"

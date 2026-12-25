@@ -7,10 +7,10 @@ updated = 2023-06-11T10:34:08-07:00
 country = ["Japan"]
 
 [extra]
-distance = "17 km / 10 mi"
+distance = "13 km / 8 mi"
 route = "around Tōkyō, Japan"
 markers = "markers.js"
-track_log_key = "kml/v1/2019/04/2019-04-06-tokyo.kml"
+track_key = "track/v2/2019/04/2019-04-06.json"
 bounds = {sw = [35.692, 139.665], ne = [35.715, 139.697]}
 cover = "es-3937-010"
 cover_cdn_key = "img/v1/2019/04/es-3937-010"

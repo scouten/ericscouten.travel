@@ -7,10 +7,10 @@ updated = 2022-05-14T20:08:12-07:00
 state = ["Washington"]
 
 [extra]
-distance = "468 km / 291 mi"
+distance = "467 km / 290 mi"
 route = "Richland to Winthrop, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/04/2022-04-23-to-sun-mountain-lodge.kml"
+track_key = "track/v2/2022/04/2022-04-23.json"
 bounds = {sw = [46.248, -120.261], ne = [48.559, -118.990]}
 cover = "es-4334-140"
 cover_cdn_key = "img/v1/2022/04/es-4334-140"

@@ -30,7 +30,6 @@
   const noun = me.dataset.noun || 'story';
   const plural = n => n + ' ' + (n === 1 ? noun : noun.endsWith('y') ? noun.slice(0, -1) + 'ies' : noun + 's');
   const COVERS = 8;  // The most photos the opening shows in turn.
-  const RAIL = 30;  // The most cards that get a dot each; past that, the dots would run off the window.
 
   // The story whose window crosses this line, as a fraction of the window's height, is current. The corner maps
   // (the theme's section-track-map.js, and the site's corner-map.js) follow the card that crosses the same line, so
@@ -251,21 +250,14 @@
   }
 
   // ------------------------------------------------------------ the rail
-  // A dot per story down the window's left edge, the current one lit: where the reader is, and a way to any story.
-  // A long list (the countries) goes without.
-  const rail = document.createElement('nav');
-  rail.className = 'ps-rail';
-  rail.setAttribute('aria-label', 'Stories on this page');
-  const dots = cards.length > RAIL ? [] : cards.map(card => {
-    const a = document.createElement('a');
-    a.href = linkOf(card);
-    a.title = titleOf(card);
-    a.setAttribute('aria-label', titleOf(card) || 'Story');
-    a.addEventListener('click', e => { e.preventDefault(); go(card); });
-    rail.append(a);
-    return a;
-  });
-  if (dots.length) document.body.append(rail);
+  // A dot per story down the window's left edge (static/dot-rail.js), the current one lit: where the reader is,
+  // and a way to any story. A long list (the countries) scrolls.
+  const rail = window.esDotRail('ps-rail', 'Stories on this page', cards.map(card => ({
+    label: titleOf(card) || 'Story',
+    href: linkOf(card),
+    go: () => go(card),
+  })));
+  document.body.append(rail.el);
 
   // ------------------------------------------------------------ while scrolling
   // The story that holds the focus line is current: its text rises into place and its dot lights. Its photo is on
@@ -298,10 +290,10 @@
     cards.forEach((card, i) => {
       card.classList.toggle('is-pictured', i === pictured);
       card.classList.toggle('is-current', i === current);
-      if (dots[i]) dots[i].classList.toggle('is-current', i === current);
     });
     wake(cards[pictured]);
-    rail.classList.toggle('is-shown', current >= 0);
+    rail.setCurrent(current);
+    rail.el.classList.toggle('is-shown', current >= 0);
   }
   function onScroll() {
     if (ticking) return;

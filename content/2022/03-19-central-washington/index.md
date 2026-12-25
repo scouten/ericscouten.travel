@@ -7,17 +7,17 @@ updated = 2022-04-03T20:16:44-07:00
 state = ["Washington"]
 
 [extra]
-distance = "422 km / 262 mi"
+distance = "989 km / 615 mi"
 route = "Ellensburg to Winthrop, Washington"
 markers = "markers.js"
-track_log_key = "kml/v1/2022/03/2022-03-19-central-washington.kml"
+track_key = "track/v2/2022/03/2022-03-18.json"
 bounds = {sw = [46.996, -120.549], ne = [48.478, -119.142]}
 cover = "es-4321-096"
 cover_cdn_key = "img/v1/2022/03/es-4321-096"
 cover_alt = "An empty two-lane asphalt road runs straight through flat, dry grassland toward the massive flat-topped basalt butte of Steamboat Rock under a heavily overcast gray sky."
 +++
 
-The idea, [again](../01-14-eastern-washington/) was to visit some more parks for the [146 Parks](https://146parks.blog) project. Weather intervened and my plans had to change a bit, but a good trip was had nonetheless.
+The idea, [again](../01-14-eastern-washington/), was to visit some more parks for the [146 Parks](https://146parks.blog) project. Weather intervened and my plans had to change a bit, but a good trip was had nonetheless.
 
 <!-- more -->
 
